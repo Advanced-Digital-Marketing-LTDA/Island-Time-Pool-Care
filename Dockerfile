@@ -47,7 +47,6 @@ ARG SOURCE_COMMIT=local
 # --skip-cloud-checks keeps a Tina Cloud problem from failing the deploy.
 ARG TINA_CLIENT_ID=
 ARG TINA_TOKEN=
-ARG GITHUB_BRANCH=main
 # Canonical links, the sitemap, robots.txt and the structured data all use this address, so a missing or localhost value must stop the build.
 RUN case "$SITE_URL" in https://*) ;; *) echo "SITE_URL build argument must be the public https address, for example https://www.islandtimepoolcare.com" >&2; exit 1;; esac
 RUN if [ -n "$TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then npx tinacms build --skip-cloud-checks; fi \

@@ -36,7 +36,7 @@ Posts to `/api/quote` and emails the lead through Proton SMTP. Runtime variables
 
 ## Deploy
 
-In Coolify: Dockerfile build pack, repository root as context, `/Dockerfile`, exposed port 3000 (the Dockerfile sets `HOST=0.0.0.0` and `PORT=3000`). Build variables: `SITE_URL` (the https address; the build stops without it), source commit available during build, and for the editor `TINA_CLIENT_ID`, `TINA_TOKEN`, `GITHUB_BRANCH=main` (without them there is no `/admin`). Check the home page, a missing page, `/healthz` and `/build.json` after deploying.
+In Coolify: Dockerfile build pack, repository root as context, `/Dockerfile`, exposed port 3000 (the Dockerfile sets `HOST=0.0.0.0` and `PORT=3000`). Build variables: `SITE_URL` (the https address; the build stops without it), source commit available during build, and for the editor `TINA_CLIENT_ID`, `TINA_TOKEN` (without them there is no `/admin`). Check the home page, a missing page, `/healthz` and `/build.json` after deploying.
 
 ```sh
 docker build --build-arg SITE_URL=https://www.islandtimepoolcare.com \
