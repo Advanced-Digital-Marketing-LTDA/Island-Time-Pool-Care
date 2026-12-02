@@ -1,0 +1,142 @@
+---
+import { lcpImage } from '../lib/lcpImage';
+import Icon from '../components/Icon.astro';
+import CallLink from '../components/CallLink.astro';
+import { escapeHtml, reviewUrl } from '../lib/content';
+
+interface Props {
+  image?: string; imageAlt?: string; video?: string; videoMobile?: string; videoPoster?: string; kicker?: string; line1?: string; line2?: string; line3?: string; intro?: string;
+  cta?: string; ctaHref?: string; scrollLabel?: string; scrollHref?: string; foot?: string[]; scrim?: boolean;
+  trust?: { text?: string; highlight?: string; icon?: string; stars?: boolean; review?: boolean; image?: string; imageAlt?: string }[];
+  anchor?: string; headingId: string;
+}
+const {
+  image = '', imageAlt = '', video = '', videoMobile = '', videoPoster = '', kicker = '', line1 = '', line2 = '', line3 = '', intro = '', cta = '', ctaHref = '#quote',
+  scrollLabel = '', scrollHref = '', foot = [], scrim = false, trust = [], anchor, headingId,
+} = Astro.props;
+const heroImage = image && !video ? await lcpImage(image) : {};
+const poster = video && (videoPoster || image) ? (await lcpImage(videoPoster || image)).src : '';
+---
+<section class:list={['hero', { 'hero--video': !!video, 'hero--scrim': scrim, 'hero--trust': trust.length > 0 }]} id={anchor || undefined} aria-labelledby={headingId}>
+  {video ? (
+    // The video is decoration: it plays muted and loops. Visitors who prefer reduced motion get the still instead (see the script).
+    // MP4 only: every current browser plays H.264, and one small file beats two formats. Phones get the smaller portrait file.
+    // The file is not fetched until the page has loaded (see the script), so it never competes with the headline and the poster.
+    <video class="hero__image" muted loop playsinline preload="none" poster={poster} aria-hidden="true" tabindex="-1" data-alt={imageAlt} style="transform: translate3d(0px, 0%, 0px) scale(1.04);">
+      {videoMobile && <source src={videoMobile} type="video/mp4" media="(max-width: 767px)" />}
+      <source src={video} type="video/mp4" />
+    </video>
+  ) : (
+    image && <img class="hero__image" {...heroImage} alt={imageAlt} fetchpriority="high" style="transform: translate3d(0px, 0%, 0px) scale(1.04);" />
+  )}
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__content page-shell" style="transform: translate3d(0px, 0px, 0px); opacity: 1;">
+    <p class="hero__kicker">{kicker}</p>
+    <h1 id={headingId} class="hero__title">
+      <span>{line1}</span>{' '}
+      <span><em>{line2}</em></span>{' '}
+      <span>{line3}</span>
+    </h1>
+    <div class="hero__intro">
+      <p>{intro}</p>
+      <div class="hero-actions">
+        <a class="button button--light" href={ctaHref}>
+          <span class="button__label">{cta}</span>
+          <span class="button__wash" aria-hidden="true"></span>
+          <Icon name="arrow-up-right" size={18} strokeWidth={1.7} />
+        </a>
+        <CallLink />
+      </div>
+    </div>
+  </div>
+  {trust.length > 0 && (
+    <div class="hero__trust">
+      <ul class="page-shell" aria-label="Why homeowners choose us">
+        {trust.map((item) => (
+          <li>
+            {item.image && <img class="hero__trust-badge" src={item.image} alt={item.imageAlt || ''} width="146" height="141" />}
+            {item.icon && <span class="hero__trust-icon" aria-hidden="true"><Icon name={item.icon as any} size={20} strokeWidth={1.5} /></span>}
+            {item.review && reviewUrl ? (
+              <a class="hero__trust-link" href={reviewUrl} target="_blank" rel="noopener">
+                {item.stars && <span class="hero__trust-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} strokeWidth={1.2} fill />)}</span>}
+                <span class="hero__trust-text">{item.highlight && <strong>{item.highlight}</strong>}{item.highlight && ' '}{item.text}<span class="sr-only">. Leave a Google review (opens in a new tab)</span></span>
+              </a>
+            ) : (
+              <Fragment>
+                {item.stars && <span class="hero__trust-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} strokeWidth={1.2} fill />)}</span>}
+                <span class="hero__trust-text">{item.highlight && <strong>{item.highlight}</strong>}{item.highlight && ' '}{item.text}</span>
+              </Fragment>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {(scrollHref || foot.length > 0) && (
+    <div class="hero__foot page-shell">
+      {scrollHref && (
+        <a class="hero__scroll" href={scrollHref}>
+          <Icon name="arrow-down" size={17} strokeWidth={1.5} />
+          <span>{scrollLabel}</span>
+        </a>
+      )}
+      {foot.length > 0 && <p set:html={foot.map(escapeHtml).join(' <span>·</span> ')} />}
+    </div>
+  )}
+</section>
+
+<script>
+  // Parallax as the React site had it (framer-motion useScroll): progress runs from 0 when a hero's top
+  // meets the viewport top to 1 when its bottom does, and drives four linear ranges.
+  // The content fades from the first pixel of scroll, so the headline and the quote button show in full brand color at rest
+  // (a fade that started below the page's scroll-padding-top left them at about 85% opacity on load).
+  // A hero video becomes its poster still for visitors who prefer reduced motion, as it did in the React site.
+  const stillMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const swapVideoForStill = () => document.querySelectorAll<HTMLVideoElement>('video.hero__image').forEach((video) => {
+    if (!stillMotion.matches) return;
+    const still = document.createElement('img');
+    still.className = 'hero__image';
+    still.src = video.poster;
+    still.alt = video.dataset.alt || '';
+    still.setAttribute('fetchpriority', 'high');
+    video.pause();
+    video.replaceWith(still);
+  });
+  swapVideoForStill();
+  stillMotion.addEventListener('change', swapVideoForStill);
+
+  // Start the video once the page has loaded. Visitors who asked to save data keep the poster still.
+  const heroVideo = document.querySelector<HTMLVideoElement>('video.hero__image');
+  if (heroVideo && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+    const play = () => { heroVideo.play().catch(() => {}); };
+    if (document.readyState === 'complete') play();
+    else window.addEventListener('load', play, { once: true });
+  }
+
+  const heroes = [...document.querySelectorAll<HTMLElement>('.hero')].map((hero) => ({
+    hero, image: hero.querySelector<HTMLElement>('.hero__image'), content: hero.querySelector<HTMLElement>('.hero__content')!,
+  }));
+  if (heroes.length) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = (n: number) => Math.min(Math.max(n, 0), 1);
+    const lerp = (progress: number, from: number, to: number) => from + (to - from) * progress;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (reducedMotion.matches) return;
+      for (const { hero, image, content } of heroes) {
+        const { top, height } = hero.getBoundingClientRect();
+        const progress = clamp(-top / height);
+        if (image) image.style.transform = `translate3d(0px, ${lerp(progress, 0, 16)}%, 0px) scale(${lerp(progress, 1.04, 1.09)})`;
+        content.style.transform = `translate3d(0px, ${lerp(progress, 0, -90)}px, 0px)`;
+        content.style.opacity = String(1 - clamp(-top / height / 0.82));
+      }
+    };
+    const request = () => { frame ||= requestAnimationFrame(update); };
+
+    update();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+  }
+</script>

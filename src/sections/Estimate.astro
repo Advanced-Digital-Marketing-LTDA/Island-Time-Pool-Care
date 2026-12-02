@@ -1,0 +1,26 @@
+---
+import QuoteForm from '../components/QuoteForm.astro';
+import { settings } from '../lib/content';
+
+interface Props { anchor?: string; headingId?: string }
+const { anchor = 'quote', headingId = 'estimate-title' } = Astro.props;
+const { phone, phoneHref, quote } = settings;
+---
+<section class="estimate section" id={anchor} aria-labelledby={headingId}>
+  <div class="page-shell estimate__grid">
+    <div class="estimate__intro">
+      <p class="section-label section-label--light">{quote.label}</p>
+      <h2 id={headingId}>{quote.titleLine}{' '}<em>{quote.titleEm}</em></h2>
+      <p>{quote.intro}</p>
+      <div class="estimate__contact">
+        <span>{quote.callLabel}</span>
+        <a href={phoneHref}>{phone}</a>
+      </div>
+      {quote.discount && <p class="estimate__discount">{quote.discount}</p>}
+    </div>
+
+    <div class="estimate__form-wrap">
+      <QuoteForm />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+{
+  "name": "Island Time Pool Care",
+  "logo": "/images/island-time-pool-care-logo.webp",
+  "ogImage": "/images/og-share.jpg",
+  "phone": "(346) 536-9395",
+  "phoneHref": "tel:+13465369395",
+  "gtmId": "",
+  "recaptchaSiteKey": "",
+  "foundingDate": "",
+  "awards": [],
+  "nav": [
+    {
+      "label": "Weekly maintenance",
+      "href": "/weekly-pool-maintenance/"
+    },
+    {
+      "label": "Calcium & scale removal",
+      "href": "/calcium-scale-removal/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "headerCta": "Free quote",
+  "menuCta": "Get a free quote",
+  "footer": {
+    "blurbLine1": "Pool service for the Northwest Houston area.",
+    "blurbLine2": "Owner operated.",
+    "nav": [
+      {
+        "label": "Weekly maintenance",
+        "href": "/weekly-pool-maintenance/"
+      },
+      {
+        "label": "Calcium & scale removal",
+        "href": "/calcium-scale-removal/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Free quote",
+        "href": "#quote"
+      }
+    ],
+    "areasTitle": "Service areas",
+    "areasNote": "Serving the Northwest Houston area.",
+    "areas": [],
+    "hoursTitle": "Hours",
+    "hours": [],
+    "copyright": "Island Time Pool Care",
+    "tagline": "Reliable, hands on pool service you can trust.",
+    "credit": "Website Designed by Advanced Digital Marketing LTDA",
+    "creditHref": "https://advanceddigitalmarketingltda.com/"
+  },
+  "social": [],
+  "quote": {
+    "label": "Get a free quote",
+    "titleLine": "Request a",
+    "titleEm": "free quote.",
+    "intro": "A member of our team will be in touch shortly to confirm your contact details or address questions you may have.",
+    "callLabel": "Prefer to talk?",
+    "discount": "",
+    "interests": [
+      "Weekly pool maintenance",
+      "Commercial pool service",
+      "Pool equipment repair",
+      "Calcium & scale removal",
+      "Leak detection",
+      "Pool renovations",
+      "Not sure yet"
+    ],
+    "submitLabel": "Send my request",
+    "submitPendingLabel": "Sending your request",
+    "note": "We will be in touch shortly to confirm your details.",
+    "errorText": "We couldn’t send your request. Please check your details and try again, or call {phone}."
+  }
+}

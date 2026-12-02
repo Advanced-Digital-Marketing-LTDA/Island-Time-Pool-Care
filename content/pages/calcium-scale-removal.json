@@ -1,0 +1,36 @@
+{
+  "seoTitle": "Calcium Buildup Removal & Pool Tile Cleaning | Island Time Pool Care",
+  "seoDescription": "Calcium buildup removal and pool tile cleaning in the Northwest Houston area, starting at $599. Restore a clean tile line. Get your free quote from Island Time Pool Care.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Pool tile care",
+      "title": "Calcium buildup removal",
+      "titleEm": "& pool tile cleaning.",
+      "intro": "White calcium buildup around your pool tile can make your entire pool look older, cloudy, and neglected. Our calcium buildup removal and pool tile cleaning service helps restore that clean, high-end look by removing stubborn white deposits from the tile line."
+    },
+    {
+      "_template": "overview",
+      "anchor": "included",
+      "label": "Starting at $599",
+      "title": "What’s included",
+      "lede": "This service is ideal for pools with visible calcium rings, hard-water buildup, or dull-looking tile that needs a refresh.",
+      "checklist": [
+        "Removal of white calcium buildup around pool tile",
+        "Pool tile cleaning for a cleaner, refreshed appearance",
+        "Helps restore your pool’s polished, high-end look",
+        "Great for homeowners preparing for guests, photos, or summer use"
+      ]
+    },
+    {
+      "_template": "callToAction",
+      "label": "Free quote",
+      "title": "Done dealing with",
+      "titleEm": "your pool?",
+      "text": "Get a free quote today.",
+      "button": "Get a free quote",
+      "buttonHref": "/#quote",
+      "callLabel": "Prefer to talk?"
+    }
+  ]
+}
