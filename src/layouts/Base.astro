@@ -6,14 +6,11 @@ import MobileBar from '../components/MobileBar.astro';
 import { settings, pages, mapUrl } from '../lib/content';
 import { services } from '../lib/services';
 import montserratFont from '../assets/fonts/montserrat-variable.woff2?url';
-import { indexable } from '../lib/indexing';
 
 interface Props { title: string; description: string; preload?: string; noindex?: boolean; extraLd?: object[] }
 // Coordinates are optional: without them the business schema simply has no map position.
 const coords = (settings.address ?? {}) as { latitude?: number; longitude?: number };
 const { title, description, preload, noindex = false, extraLd = [] } = Astro.props;
-// Until ALLOW_INDEXING=true is set for the build, every page asks search engines to stay away (see src/lib/indexing.ts).
-const robotsNoindex = noindex || !indexable;
 // Google Tag Manager's standard snippet, only for a well-formed container ID (the ID comes from Site settings and goes into a script).
 const gtmId = /^GTM-[A-Z0-9]{4,12}$/.test(settings.gtmId ?? '') ? settings.gtmId : '';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -53,7 +50,7 @@ const ld = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#03135e" />
     <meta name="description" content={description} />
-    {robotsNoindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

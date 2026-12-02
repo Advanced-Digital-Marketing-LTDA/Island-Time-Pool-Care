@@ -43,8 +43,6 @@ COPY --from=source /src/tina ./tina
 COPY --from=source /src/public ./public
 ARG SITE_URL=
 ARG SOURCE_COMMIT=local
-# Search engines are kept out of the site until this is true (see src/lib/indexing.ts).
-ARG ALLOW_INDEXING=false
 # The page editor (/admin) is built only when both Tina Cloud keys are set; without them the site builds without it.
 # --skip-cloud-checks keeps a Tina Cloud problem from failing the deploy.
 ARG TINA_CLIENT_ID=

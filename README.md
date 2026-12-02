@@ -38,8 +38,6 @@ Posts to `/api/quote` and emails the lead through Proton SMTP. Runtime variables
 
 In Coolify: Dockerfile build pack, repository root as context, `/Dockerfile`, exposed port 3000 (the Dockerfile sets `HOST=0.0.0.0` and `PORT=3000`). Build variables: `SITE_URL` (the https address; the build stops without it), source commit available during build, and for the editor `TINA_CLIENT_ID`, `TINA_TOKEN`, `GITHUB_BRANCH=main` (without them there is no `/admin`). Check the home page, a missing page, `/healthz` and `/build.json` after deploying.
 
-**Indexing:** every page is `noindex` and `robots.txt` disallows everything until the build variable `ALLOW_INDEXING=true` is set. Set it when the site goes live and the Duda site is switched off.
-
 ```sh
 docker build --build-arg SITE_URL=https://www.islandtimepoolcare.com \
   --build-arg SOURCE_COMMIT="$(git rev-parse HEAD)" -t island-time-pool-care .

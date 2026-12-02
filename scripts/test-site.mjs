@@ -11,8 +11,6 @@ const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const { blockNames, defaultAnchors, overlayBlocks, quoteBlocks } = await import(new URL('src/lib/blocks.ts', site));
 const { redirects } = await import(new URL('src/lib/redirects.mjs', site));
 const settings = json('content/settings.json');
-// Without ALLOW_INDEXING=true at build time every page is noindex and robots.txt disallows everything (src/lib/indexing.ts).
-const indexable = process.env.ALLOW_INDEXING === 'true';
 const { quote: { interests } } = settings;
 
 // The editor (Tina's block list) and the renderer must offer exactly the same section types.
@@ -75,7 +73,7 @@ for (const page of pages) {
   for (const [tag] of html.matchAll(/<a\b[^>]*href="https?:\/\/[^"]+"[^>]*>/g)) assert.ok(/target="_blank"/.test(tag) && /rel="[^"]*noopener/.test(tag), `External link without target="_blank" rel="noopener" on ${where}: ${tag.slice(0, 120)}`);
   // Canonical addresses end in a slash, like the old site's. Only a page marked noindex says so.
   assert.match(html, new RegExp(`<link rel="canonical" href="[^"]+${page.path ? `/${page.path}/` : '/'}"`), `Canonical on ${where} should end in a slash`);
-  assert.equal(/<meta name="robots" content="noindex"/.test(html), !!page.noindex || !indexable, `noindex is wrong on ${where}`);
+  assert.equal(/<meta name="robots" content="noindex"/.test(html), !!page.noindex, `noindex is wrong on ${where}`);
   // The phone number sits in the header, and a page with its own quote form keeps its buttons on that form.
   assert.equal(html.includes('<address class="footer__address">'), !!settings.address, `The footer address is wrong on ${where}`);
   // The service areas band lists every area once on the pages that carry it; the footer never repeats the list.
@@ -125,8 +123,7 @@ for (const page of pages) {
 const postSitemap = read('dist/client/post-sitemap.xml');
 for (const f of readdirSync(new URL('content/posts/', site)).filter((name) => name.endsWith('.json'))) assert.ok(postSitemap.includes(`/blog/${f.slice(0, -5)}/</loc>`), `post-sitemap.xml is missing the post ${f}`);
 const robots = read('dist/client/robots.txt');
-if (indexable) assert.match(robots, /^Sitemap: https?:\/\/.+\/sitemap_index\.xml$/m, 'robots.txt should point to the sitemap');
-else assert.match(robots, /^Disallow: \/$/m, 'robots.txt should disallow everything until ALLOW_INDEXING is true');
+assert.match(robots, /^Sitemap: https?:\/\/.+\/sitemap_index\.xml$/m, 'robots.txt should point to the sitemap');
 
 // Posts, and the 404 page.
 for (const f of readdirSync(new URL('content/posts/', site)).filter((name) => name.endsWith('.json'))) {
