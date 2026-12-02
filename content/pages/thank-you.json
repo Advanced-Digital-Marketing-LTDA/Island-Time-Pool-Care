@@ -1,0 +1,14 @@
+{
+  "seoTitle": "Thank You | Island Time Pool Care",
+  "seoDescription": "Thank you for contacting Island Time Pool Care. We will be in contact with you shortly.",
+  "noindex": true,
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Request received",
+      "title": "Thank you for submitting",
+      "titleEm": "your request.",
+      "intro": "We will be in contact with you shortly."
+    }
+  ]
+}

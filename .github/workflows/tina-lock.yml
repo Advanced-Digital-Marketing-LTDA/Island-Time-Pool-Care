@@ -1,0 +1,28 @@
+name: Tina lock check
+
+# Fails PRs that change the Tina schema (tina/config.ts) without regenerating tina/tina-lock.json. A stale lock makes Tina Cloud
+# index the branch with an outdated schema.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tina-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Regenerate the lock
+        run: npx tinacms build --local --skip-cloud-checks
+      - name: Fail if tina-lock.json changed
+        run: git diff --exit-code -- tina/tina-lock.json

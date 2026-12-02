@@ -1,0 +1,13 @@
+{
+  "backLabel": "Back to blog",
+  "tocLabel": "On this page",
+  "ctaPrompt": "Need pool service?",
+  "ctaLink": "Get a free quote",
+  "author": {
+    "label": "About the author",
+    "name": "Island Time Pool Care",
+    "role": "Pool service team",
+    "bio": "Island Time Pool Care provides weekly pool service, repairs, leak detection, and renovations across the Northwest Houston area.",
+    "link": "Get a free quote"
+  }
+}

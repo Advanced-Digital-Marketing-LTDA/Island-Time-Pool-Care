@@ -1,0 +1,95 @@
+---
+import '../styles/index.css';
+import '../styles/app.css';
+import SmoothScroll from '../components/SmoothScroll.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { settings, pages, mapUrl } from '../lib/content';
+import { services } from '../lib/services';
+import montserratFont from '../assets/fonts/montserrat-variable.woff2?url';
+import { indexable } from '../lib/indexing';
+
+interface Props { title: string; description: string; preload?: string; noindex?: boolean; extraLd?: object[] }
+// Coordinates are optional: without them the business schema simply has no map position.
+const coords = (settings.address ?? {}) as { latitude?: number; longitude?: number };
+const { title, description, preload, noindex = false, extraLd = [] } = Astro.props;
+// Until ALLOW_INDEXING=true is set for the build, every page asks search engines to stay away (see src/lib/indexing.ts).
+const robotsNoindex = noindex || !indexable;
+// Google Tag Manager's standard snippet, only for a well-formed container ID (the ID comes from Site settings and goes into a script).
+const gtmId = /^GTM-[A-Z0-9]{4,12}$/.test(settings.gtmId ?? '') ? settings.gtmId : '';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(settings.ogImage, Astro.site).href;
+// The business description is the same on every page: the home page's.
+const businessDescription = pages.find((page) => page.slug === '')?.seoDescription || description;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${Astro.site?.href}#business`,
+  name: settings.name,
+  url: Astro.site?.href,
+  logo: new URL(settings.logo, Astro.site).href,
+  image: ogImage,
+  telephone: settings.phone,
+  ...(settings.address ? {
+    address: { '@type': 'PostalAddress', streetAddress: settings.address.street, addressLocality: settings.address.city, addressRegion: settings.address.region, postalCode: settings.address.postalCode, addressCountry: 'US' },
+    ...(coords.latitude && coords.longitude ? { geo: { '@type': 'GeoCoordinates', latitude: coords.latitude, longitude: coords.longitude } } : {}),
+    hasMap: mapUrl,
+  } : {}),
+  description: businessDescription,
+  areaServed: [{ '@type': 'AdministrativeArea', name: 'Northwest Houston, TX' }, ...settings.footer.areas.map((area) => ({ '@type': 'City', name: `${area.name}, TX` }))],
+  ...(settings.foundingDate ? { foundingDate: settings.foundingDate } : {}),
+  ...(settings.awards.length ? { award: settings.awards } : {}),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: services.map((service) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.name, url: new URL(`/${service.slug}/`, Astro.site).href } })),
+  },
+  sameAs: settings.social.filter((link) => !link.label.toLowerCase().includes('review')).map((link) => link.href),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#03135e" />
+    <meta name="description" content={description} />
+    {robotsNoindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* GTM waits for the load event so its 200 KB does not compete with the hero image (the LCP element) on a slow phone. */}
+    {gtmId && <script is:inline set:html={`addEventListener('load',function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');});`} />}
+    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+    <link rel="preload" as="font" href={montserratFont} type="font/woff2" crossorigin />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={settings.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {extraLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    <title>{title}</title>
+  </head>
+  <body>
+    {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+    <div id="root">
+      <a class="skip-link" href="#top">Skip to main content</a>
+      <SmoothScroll />
+      <slot />
+      {!noindex && <MobileBar />}
+    </div>
+    <script>
+      // Lenis intercepts in-page links and scrolls itself, so move keyboard focus to the content explicitly.
+      document.querySelector('.skip-link')!.addEventListener('click', () => {
+        const target = document.getElementById('top');
+        if (!target) return;
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      });
+    </script>
+  </body>
+</html>

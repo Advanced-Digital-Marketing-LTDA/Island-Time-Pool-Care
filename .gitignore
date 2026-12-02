@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+tina/__generated__/
+public/admin/
+
+
+dist-test*/

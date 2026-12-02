@@ -1,0 +1,42 @@
+---
+import { lcpImage } from '../lib/lcpImage';
+import Icon from '../components/Icon.astro';
+import CallLink from '../components/CallLink.astro';
+
+interface Props {
+  homeLabel?: string; eyebrow?: string; title?: string; italicTitle?: string; introduction?: string; ctaLabel?: string; ctaHref?: string;
+  image?: string; imageAlt?: string; scrollLabel?: string; scrollHref?: string; photoFirst?: boolean; anchor?: string; headingId: string;
+}
+const {
+  homeLabel = 'Home', eyebrow = '', title = '', italicTitle = '', introduction = '', ctaLabel = '', ctaHref = '#quote',
+  image = '', imageAlt = '', scrollLabel = '', scrollHref = '', photoFirst = false, anchor, headingId,
+} = Astro.props;
+const heroImage = image ? await lcpImage(image, "(min-width: 1024px) 50vw, 100vw") : {};
+---
+<section class:list={['inner-hero', { 'inner-hero--photo-first': photoFirst }]} id={anchor || undefined} aria-labelledby={headingId}>
+  <div class="page-shell inner-hero__grid">
+    <div class="inner-hero__copy">
+      <p class="inner-hero__breadcrumb"><a href="/">{homeLabel}</a><span aria-hidden="true">/</span>{eyebrow}</p>
+      <h1 id={headingId}>{title}{italicTitle && <>{' '}<em>{italicTitle}</em></>}</h1>
+      <p class="inner-hero__intro">{introduction}</p>
+      {ctaLabel && (
+        <div class="hero-actions">
+          <a class="button button--dark" href={ctaHref}>
+            <span class="button__label">{ctaLabel}</span>
+            <span class="button__wash" aria-hidden="true"></span>
+            <Icon name="arrow-up-right" size={18} strokeWidth={1.7} />
+          </a>
+          <CallLink />
+        </div>
+      )}
+    </div>
+    <figure class="inner-hero__visual">
+      {image && <img {...heroImage} alt={imageAlt} fetchpriority="high" />}
+    </figure>
+  </div>
+  {scrollHref && (
+    <a class="inner-hero__scroll" href={scrollHref}>
+      {scrollLabel} <Icon name="arrow-down" size={17} />
+    </a>
+  )}
+</section>

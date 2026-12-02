@@ -1,0 +1,132 @@
+/* Tailwind preflight (base reset) only: the markup uses its own classes, not utilities. */
+@tailwind base;
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../assets/fonts/montserrat-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Stand-in for Montserrat while it downloads: Arial resized and re-spaced to the same widths and line heights, so the text
+   does not reflow when the real font arrives. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 112.72%;
+  ascent-override: 85.88%;
+  descent-override: 22.27%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  :root {
+    /* Client brand palette from the live site: navy #03135E, orange #F5A623, teal #0686B5. Tints and the darker teal for text are derived. */
+    --brand-blue: #0686b5;
+    --brand-aqua: #76bdd6;
+    --brand-sand: #fde9c8;
+    --brand-orange: #f5a623;
+    --brand-blue-text: #05729a;
+    --brand-ink: #03135e;
+    --brand-sand-light: #fff9ee; /* 8% orange on white */
+    --brand-aqua-light: #daedf4; /* 15% teal on white */
+    --primitive-navy: var(--brand-ink);
+    --primitive-navy-soft: #1b2f7a;
+    --primitive-taupe: var(--brand-blue-text);
+    --primitive-paper: var(--brand-sand-light);
+    --primitive-paper-deep: var(--brand-aqua-light);
+    --primitive-paper-light: #fffdf8;
+    --primitive-line: #b3dcec; /* teal tint */
+    --page-bg: var(--primitive-paper);
+    --page-text: var(--primitive-navy);
+    --surface-muted: var(--primitive-paper-deep);
+    --surface-dark: var(--primitive-navy);
+    --text-on-dark: var(--brand-sand);
+    --accent-earth: var(--brand-blue);
+    --fs-h1: clamp(30px, 3.4vw, 50px);
+    --fs-h2: clamp(26px, 3vw, 42px);
+    --fs-h3: clamp(20px, 2vw, 26px);
+    --type-label: 1rem;
+    --type-detail: 1rem;
+    --tracking-label: 0.05em;
+  --motion-feedback: 140ms;
+  --motion-state: 200ms;
+  --motion-view: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --background: 48 100% 98%;
+    --foreground: 201 100% 12%;
+    --card: 48 100% 98%;
+    --card-foreground: 201 100% 12%;
+    --popover: 48 100% 98%;
+    --popover-foreground: 201 100% 12%;
+    --primary: 204 98% 50%;
+    --primary-foreground: 201 100% 12%;
+    --secondary: 188 54% 64%;
+    --secondary-foreground: 201 100% 12%;
+    --muted: 188 52% 93%;
+    --muted-foreground: 201 100% 12%;
+    --accent: 47 100% 85%;
+    --accent-foreground: 201 100% 12%;
+    --destructive: 5 65% 42%;
+    --destructive-foreground: 47 100% 85%;
+    --border: 188 45% 81%;
+    --input: 188 45% 81%;
+    --ring: 204 98% 50%;
+    --radius: 0.3rem;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background: var(--page-bg);
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+    background: var(--page-bg);
+    color: var(--page-text);
+    font-family: "Montserrat", "Montserrat Fallback", sans-serif;
+    font-size: 16px;
+    font-synthesis: none;
+    line-height: 1.75;
+    font-feature-settings: "liga" 1;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, p, figure, blockquote { margin: 0; }
+  p { font-family: "Montserrat", "Montserrat Fallback", sans-serif; }
+  h1, h2, h3 {
+    font-family: "Montserrat", "Montserrat Fallback", sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  em { font-style: normal; }
+  strong, b { font-weight: 700; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { color: inherit; font: inherit; }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: wait; }
+  img { display: block; max-width: 100%; }
+  ::selection {
+    background: var(--brand-aqua);
+    color: var(--brand-ink);
+  }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  #root { min-height: 100dvh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, opacity, visibility !important;
+    transition-duration: 120ms !important;
+  }
+  .hero__image, .hero__content, .mobile-menu {
+    transform: none !important;
+  }
+  .hero__content { opacity: 1 !important; }
+}

@@ -1,0 +1,26 @@
+---
+import { responsive } from '../lib/assets';
+import Icon from '../components/Icon.astro';
+import Lines from '../components/Lines.astro';
+
+interface Props { title?: string; titleEm?: string; image?: string; imageAlt?: string; text?: string; cta?: string; ctaHref?: string; anchor?: string; headingId: string }
+const { title = '', titleEm = '', image = '', imageAlt = '', text = '', cta = '', ctaHref = '#quote', anchor, headingId } = Astro.props;
+---
+<section class="outdoor-life section" id={anchor || undefined} aria-labelledby={headingId}>
+  <div class="page-shell outdoor-life__heading">
+    <h2 id={headingId}><Lines text={title} />{titleEm && <Fragment>{' '}<em>{titleEm}</em></Fragment>}</h2>
+  </div>
+  <figure class="outdoor-life__visual">
+    {image && <img {...responsive(image)} alt={imageAlt} loading="lazy" />}
+  </figure>
+  <div class="page-shell outdoor-life__copy">
+    <p>{text}</p>
+    {cta && (
+      <a class="button button--light" href={ctaHref}>
+        <span class="button__label">{cta}</span>
+        <span class="button__wash" aria-hidden="true"></span>
+        <Icon name="arrow-up-right" size={18} strokeWidth={1.7} />
+      </a>
+    )}
+  </div>
+</section>

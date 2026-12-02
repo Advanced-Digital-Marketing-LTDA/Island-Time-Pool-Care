@@ -1,0 +1,44 @@
+{
+  "seoTitle": "Weekly Pool Maintenance Northwest Houston | Island Time Pool Care",
+  "seoDescription": "Weekly pool maintenance in the Northwest Houston area: water care and chemistry, cleaning, and an equipment check on every visit. Owner operated. Get your free quote.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Weekly pool maintenance",
+      "title": "Reliable weekly",
+      "titleEm": "pool service.",
+      "intro": "Consistent weekly service for your Northwest Houston pool: water care and chemistry, cleaning and maintenance, and an equipment check."
+    },
+    {
+      "_template": "overview",
+      "anchor": "included",
+      "label": "What’s included",
+      "title": "Everything your pool needs to stay clean, balanced, and running right.",
+      "lede": "We keep your pool clean, safe, and ready so you can actually enjoy it.",
+      "checklist": [
+        "Test and balance water levels",
+        "Keep chemicals safe and consistent",
+        "Prevent algae and water issues",
+        "Skim, brush, and vacuum every visit",
+        "Clean the tile line and remove debris",
+        "Empty baskets and keep flow strong",
+        "Inspect pumps, filters, and system performance",
+        "Monitor pressure as needed",
+        "Catch issues before they turn into repairs",
+        "Reliable weekly visits",
+        "Clear communication every time",
+        "Honest recommendations when needed"
+      ]
+    },
+    {
+      "_template": "callToAction",
+      "label": "Free quote",
+      "title": "Done dealing with",
+      "titleEm": "your pool?",
+      "text": "Get a free quote today.",
+      "button": "Get a free quote",
+      "buttonHref": "/#quote",
+      "callLabel": "Prefer to talk?"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+---
+import { lcpImage } from '../lib/lcpImage';
+import Icon from '../components/Icon.astro';
+import CallLink from '../components/CallLink.astro';
+import Lines from '../components/Lines.astro';
+
+interface Props {
+  homeLabel?: string; eyebrow?: string; title?: string; titleEm?: string; text?: string; buttonLabel?: string; buttonHref?: string;
+  image?: string; imageAlt?: string; anchor?: string; headingId: string;
+}
+const {
+  homeLabel = 'Home', eyebrow = '', title = '', titleEm = '', text = '', buttonLabel = '', buttonHref = '#quote',
+  image = '', imageAlt = '', anchor, headingId,
+} = Astro.props;
+const heroImage = image ? await lcpImage(image, "(min-width: 1024px) 50vw, 100vw") : {};
+---
+<section class="financing-hero" id={anchor || undefined} aria-labelledby={headingId}>
+  <div class="page-shell financing-hero__grid">
+    <div class="financing-hero__copy">
+      <p class="inner-hero__breadcrumb"><a href="/">{homeLabel}</a><span aria-hidden="true">/</span>{eyebrow}</p>
+      <h1 id={headingId}><Lines text={title} />{titleEm && <Fragment>{' '}<em>{titleEm}</em></Fragment>}</h1>
+      <p>{text}</p>
+      {buttonLabel && (
+        <div class="hero-actions">
+          <a class="button button--dark" href={buttonHref}>
+            <span class="button__label">{buttonLabel}</span>
+            <span class="button__wash" aria-hidden="true"></span>
+            <Icon name="arrow-down" size={18} strokeWidth={1.7} />
+          </a>
+          <CallLink />
+        </div>
+      )}
+    </div>
+    <figure class="financing-hero__visual">
+      {image && <img {...heroImage} alt={imageAlt} fetchpriority="high" />}
+    </figure>
+  </div>
+</section>
