@@ -172,7 +172,7 @@ const templates = [
 ];
 
 export default defineConfig({
-  branch: process.env.GITHUB_BRANCH || process.env.HEAD || 'main',
+  branch: 'main',
   clientId: process.env.TINA_CLIENT_ID,
   token: process.env.TINA_TOKEN,
   build: { outputFolder: 'admin', publicFolder: 'public' },
