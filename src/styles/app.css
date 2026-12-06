@@ -865,9 +865,9 @@
 /* Tailwind's utilities are not loaded here; the financing page's "opens in a new tab" note uses this one. */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-/* The designer credit sits in the footer's bottom row, linked, at 14px. */
-.footer__credit { flex-basis: 100%; font-size: 14px; text-align: center; }
-.footer__credit a { text-decoration: underline; text-underline-offset: 3px; }
+/* The designer credits sit in the footer's bottom row, one per line, linked, at 14px. */
+.footer__credits { flex-basis: 100%; margin: 0; padding: 0; list-style: none; font-size: 14px; text-align: center; }
+.footer__credits a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* An estimator that sits right after another sand-colored section is set apart with a white background. */
 .estimator--white { background: #fff; }
@@ -1114,7 +1114,7 @@
 }
 
 /* Tap targets: 44px minimum for links that sit alone on a line */
-.inner-hero__breadcrumb a, .footer__credit a, .service-row h3 a { display: inline-flex; min-height: 44px; align-items: center; }
+.inner-hero__breadcrumb a, .footer__credits a, .service-row h3 a { display: inline-flex; min-height: 44px; align-items: center; }
 .footer__credit a { padding-block: 6px; }
 .areas__list a, .areas__list span { min-height: 48px; }
 
