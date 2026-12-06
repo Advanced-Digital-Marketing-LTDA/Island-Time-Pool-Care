@@ -52,8 +52,20 @@
     "hours": [],
     "copyright": "Island Time Pool Care",
     "tagline": "Reliable, hands on pool service you can trust.",
-    "credit": "Website Designed by Advanced Digital Marketing LTDA",
-    "creditHref": "https://advanceddigitalmarketingltda.com/"
+    "credits": [
+      {
+        "label": "SEO Optimization by Advanced Digital Marketing LTDA",
+        "href": "https://advanceddigitalmarketingltda.com/"
+      },
+      {
+        "label": "GEO Optimization by Advanced Digital Marketing LTDA",
+        "href": "https://advanceddigitalmarketingltda.com/"
+      },
+      {
+        "label": "Website Designed by Advanced Digital Marketing LTDA",
+        "href": "https://advanceddigitalmarketingltda.com/"
+      }
+    ]
   },
   "social": [],
   "quote": {

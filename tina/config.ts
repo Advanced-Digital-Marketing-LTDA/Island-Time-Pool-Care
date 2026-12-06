@@ -204,8 +204,7 @@ export default defineConfig({
           items('hours', 'Hours', 'days', [str('days', 'Days'), str('time', 'Hours')]),
           str('copyright', 'Copyright name', 'Shown after © and the current year.'),
           str('tagline', 'Bottom line'),
-          str('credit', 'Credit line', 'Small text at the very bottom of every page. Leave empty to hide it.'),
-          str('creditHref', 'Credit link', 'Where the credit line goes when clicked. Leave empty for plain text.'),
+          links('credits', 'Credit lines', 'Small lines at the very bottom of every page, one per line. Leave the link empty for plain text.'),
         ]),
         links('social', 'Social and review links', 'Shown in the footer and given to search engines (links with "review" in the label are left out of the search-engine description).'),
         group('quote', 'Quote form (every page)', [

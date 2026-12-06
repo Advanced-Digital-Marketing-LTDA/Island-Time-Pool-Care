@@ -50,7 +50,11 @@ const glyph = (label: string) => (['google', 'facebook', 'instagram', 'houzz'] a
     <span>© <span data-year>{new Date().getFullYear()}</span> {footer.copyright}</span>
     {legal.map((item) => <a class="footer__legal" href={target(item.href)}>{item.label}</a>)}
     <span class="footer__tagline">{footer.tagline}</span>
-    {footer.credit && <span class="footer__credit">{footer.creditHref ? <a href={footer.creditHref} target="_blank" rel="noopener">{footer.credit}</a> : footer.credit}</span>}
+    {footer.credits.length > 0 && (
+      <ul class="footer__credits">
+        {footer.credits.map((credit) => <li>{credit.href ? <a href={credit.href} target="_blank" rel="dofollow noopener">{credit.label}</a> : credit.label}</li>)}
+      </ul>
+    )}
   </div>
 </footer>
 

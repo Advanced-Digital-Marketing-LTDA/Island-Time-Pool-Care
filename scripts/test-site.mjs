@@ -39,8 +39,9 @@ for (const page of pages) {
   assert.match(html, /<div id="root">/, `Missing #root on ${where}`);
   assert.match(html, /class="skip-link" href="#top"/, `Missing skip link on ${where}`);
   assert.match(html, /<main id="top">/, `Missing main#top on ${where}`);
-  const credit = escapeHtml(settings.footer.credit);
-  assert.ok(html.includes(`<span class="footer__credit"><a href="${settings.footer.creditHref}" target="_blank" rel="noopener">${credit}</a></span>`), `Missing footer credit link on ${where}`);
+  for (const credit of settings.footer.credits) {
+    assert.ok(html.includes(`<li><a href="${credit.href}" target="_blank" rel="dofollow noopener">${escapeHtml(credit.label)}</a></li>`), `Missing footer credit "${credit.label}" on ${where}`);
+  }
   assert.ok(!html.includes('footer__wordmark'), `The big footer wordmark should be gone from ${where}`);
 
   // One h1 for each section that carries the page title.
