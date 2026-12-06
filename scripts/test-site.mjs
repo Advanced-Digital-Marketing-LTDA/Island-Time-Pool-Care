@@ -40,7 +40,7 @@ for (const page of pages) {
   assert.match(html, /class="skip-link" href="#top"/, `Missing skip link on ${where}`);
   assert.match(html, /<main id="top">/, `Missing main#top on ${where}`);
   for (const credit of settings.footer.credits) {
-    assert.ok(html.includes(`<li><a href="${credit.href}" target="_blank" rel="noopener">${escapeHtml(credit.label)}</a></li>`), `Missing footer credit "${credit.label}" on ${where}`);
+    assert.ok(html.includes(`<li><a href="${credit.href}" target="_blank" rel="dofollow noopener">${escapeHtml(credit.label)}</a></li>`), `Missing footer credit "${credit.label}" on ${where}`);
   }
   assert.ok(!html.includes('footer__wordmark'), `The big footer wordmark should be gone from ${where}`);
 
