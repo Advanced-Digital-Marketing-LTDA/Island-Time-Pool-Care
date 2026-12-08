@@ -125,6 +125,17 @@ const postSitemap = read('dist/client/post-sitemap.xml');
 for (const f of readdirSync(new URL('content/posts/', site)).filter((name) => name.endsWith('.json'))) assert.ok(postSitemap.includes(`/blog/${f.slice(0, -5)}/</loc>`), `post-sitemap.xml is missing the post ${f}`);
 const robots = read('dist/client/robots.txt');
 assert.match(robots, /^Sitemap: https?:\/\/.+\/sitemap_index\.xml$/m, 'robots.txt should point to the sitemap');
+for (const agent of ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) assert.ok(robots.includes(`User-agent: ${agent}\n`), `robots.txt should name ${agent}`);
+assert.doesNotMatch(robots, /^Disallow: \/$/m, 'robots.txt must not block the whole site');
+
+// llms.txt lists every indexable page with its search description, and nothing kept out of search.
+const llmsTxt = read('dist/client/llms.txt');
+assert.match(llmsTxt, new RegExp(`^# ${settings.name}\n`), 'llms.txt should start with the business name');
+for (const page of pages) {
+  const loc = `/${page.path ? `${page.path}/` : ''})`;
+  assert.equal(llmsTxt.includes(loc), !page.noindex, `llms.txt should ${page.noindex ? 'leave out' : 'list'} /${page.path}`);
+  if (!page.noindex) assert.ok(llmsTxt.includes(page.seoDescription), `llms.txt is missing the description of /${page.path}`);
+}
 
 // Posts, and the 404 page.
 for (const f of readdirSync(new URL('content/posts/', site)).filter((name) => name.endsWith('.json'))) {
