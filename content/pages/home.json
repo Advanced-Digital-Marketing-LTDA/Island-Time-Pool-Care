@@ -1,14 +1,14 @@
 {
   "seoTitle": "Pool Service Northwest Houston | Island Time Pool Care",
-  "seoDescription": "Weekly pool maintenance, repairs, leak detection, and renovations across the Northwest Houston area. Owner operated, reliable, and hassle free. Get your free quote today.",
+  "seoDescription": "Weekly pool service, repairs, leak detection, and renovations in Northwest Houston. Owner operated and reliable. Get a free quote from Island Time Pool Care.",
   "blocks": [
     {
       "_template": "hero",
-      "kicker": "Trusted pool service in the Northwest Houston area",
-      "line1": "Stop worrying",
-      "line2": "about your pool.",
-      "line3": "We handle everything.",
-      "intro": "Weekly pool service, repairs, leak detection, and renovations across the Northwest Houston area — proudly owner operated, delivering reliable, hands on service you can trust.",
+      "kicker": "Northwest Houston’s trusted pool service",
+      "line1": "Stop worrying about your pool.",
+      "line2": "We handle everything.",
+      "line3": "",
+      "intro": "Weekly pool service, repairs, leak detection, and renovations across the Northwest Houston area. Owner operated, with reliable, hands-on service you can trust.",
       "cta": "Get a free quote",
       "ctaHref": "#quote",
       "scrollLabel": "",
@@ -16,70 +16,123 @@
       "foot": [],
       "trust": [
         {
-          "text": "Owner operated",
-          "icon": "user-check"
+          "text": "Owner operated"
         },
         {
-          "text": "Weekly service, repairs and leak detection",
-          "icon": "check"
+          "text": "Reliable service"
+        },
+        {
+          "text": "Worry-free care"
         }
-      ]
+      ],
+      "image": "/images/pool-at-dusk-northwest-houston.webp",
+      "imageAlt": "Backyard pool lit up at dusk beside a Northwest Houston home",
+      "mark": "/images/island-time-pool-care-mark.webp"
     },
     {
-      "_template": "overview",
-      "anchor": "about",
-      "label": "Northwest Houston pool service experts",
-      "title": "Your pool should be something you enjoy, not something you stress about.",
-      "lede": "At Island Time Pool Care, we handle everything from weekly maintenance and chemical balancing to repairs, leak detection, and renovations. As an owner operated company, we take pride in showing up on time, keeping your water crystal clear, and making sure your equipment runs exactly how it should. No guesswork, no hassle, just reliable service you can count on.",
-      "checklist": [
-        "Weekly pool maintenance",
-        "Commercial pool service",
-        "Pool equipment repair",
-        "Calcium & scale removal",
-        "Pool renovations"
+      "_template": "inclusions",
+      "anchor": "included",
+      "label": "What’s included in our pool service",
+      "title": "Northwest Houston pool service experts.",
+      "paragraphs": [
+        "Your pool should be something you enjoy, not something you stress about. We handle weekly maintenance, chemical balancing, repairs, leak detection, and renovations.",
+        "As an owner operated company, we show up on time, keep your water crystal clear, and make sure your equipment runs the way it should. You get reliable service without the guesswork."
       ],
-      "ctaLabel": "Get a free quote",
+      "items": [
+        {
+          "title": "Water care & chemistry",
+          "description": "We test and balance water levels, keep chemicals safe and consistent, and help prevent algae and water issues."
+        },
+        {
+          "title": "Cleaning & maintenance",
+          "description": "We skim, brush, and vacuum every visit, clean the tile line, remove debris, and empty baskets to keep flow strong."
+        },
+        {
+          "title": "Equipment check",
+          "description": "We inspect pumps, filters, and system performance, monitor pressure as needed, and catch issues before they turn into repairs."
+        },
+        {
+          "title": "Service you can count on",
+          "description": "Reliable weekly visits, clear communication on each one, and honest recommendations when you need them. We keep your pool clean, safe, and ready to swim."
+        }
+      ],
+      "image": "/images/pool-and-spa-at-sunset.webp",
+      "imageAlt": "Clean residential pool and spa at sunset",
+      "mark": "/images/island-time-pool-care-mark.webp",
+      "stamp": "Make every day\nisland time",
+      "caption": "Clean. Clear. Balanced.\nReady to enjoy.",
+      "cta": "",
       "ctaHref": "#quote"
     },
     {
-      "_template": "process",
-      "anchor": "included",
-      "label": "What’s included",
-      "title": "What’s included in",
-      "titleEm": "our pool service.",
-      "intro": "Everything your pool needs to stay clean, balanced, and running right.",
-      "cta": "Get a free quote",
-      "ctaHref": "#quote",
-      "steps": [
+      "_template": "services",
+      "anchor": "services",
+      "label": "Our services",
+      "title": "Pool care, handled.",
+      "intro": "Need steady weekly care or help with a problem? We keep pool care simple and reliable. Select a service to learn more.",
+      "items": [
         {
-          "title": "Water care & chemistry.",
-          "description": "Test and balance water levels. Keep chemicals safe and consistent. Prevent algae and water issues."
+          "title": "Weekly pool maintenance",
+          "image": "/images/clean-pool-waterline.webp",
+          "imageAlt": "Clear blue pool water at a clean tile waterline",
+          "href": "/weekly-pool-maintenance/"
         },
         {
-          "title": "Cleaning & maintenance.",
-          "description": "Skim, brush, and vacuum every visit. Clean the tile line and remove debris. Empty baskets and keep flow strong."
+          "title": "Commercial pool service",
+          "image": "/images/backyard-pool-at-sunset.webp",
+          "imageAlt": "Well-kept pool beside an outdoor living space",
+          "description": "Keep your commercial pool clean, clear, and ready for guests. We handle routine cleaning, water care, and equipment checks with the same hands-on approach we bring to every pool.",
+          "note": "Dependable visits and clear updates keep you informed, so we can handle issues before they disrupt your guests."
         },
         {
-          "title": "Equipment check.",
-          "description": "Inspect pumps, filters, and system performance. Monitor pressure as needed. Catch issues before they turn into repairs."
+          "title": "Pool equipment repair",
+          "image": "/images/pool-pump-system.webp",
+          "imageAlt": "Pool pump and filter system",
+          "description": "Pump, filter, or system not performing right? We inspect the equipment, find the issue, and give you an honest recommendation for the next step.",
+          "note": "Our routine equipment checks track system performance and pressure, so we catch issues before they turn into larger repairs."
         },
         {
-          "title": "Service you can count on.",
-          "description": "Reliable weekly visits. Clear communication every time. Honest recommendations when needed."
+          "title": "Calcium & scale removal",
+          "image": "/images/clean-pool-tile.webp",
+          "imageAlt": "Clean tile at a pool waterline",
+          "href": "/calcium-scale-removal/"
+        },
+        {
+          "title": "Pool renovations",
+          "image": "/images/pebble-finish-pool.webp",
+          "imageAlt": "Pool interior with a pebble finish",
+          "description": "When your pool needs more than routine maintenance, we refresh its look and fix worn or outdated features. Tell us what your pool needs and we’ll talk through the options.",
+          "note": "You work directly with an owner operated team that gives clear updates and honest recommendations."
         }
-      ]
+      ],
+      "noteLabel": "Service highlight",
+      "quoteLabel": "Get a free quote",
+      "quoteHref": "#quote"
     },
     {
-      "_template": "overview",
+      "_template": "difference",
       "anchor": "why",
-      "label": "Why choose us",
-      "title": "Why Northwest Houston homeowners choose Island Time Pool Care.",
-      "lede": "We keep your pool clean, safe, and ready so you can actually enjoy it.",
-      "checklist": [
-        "We actually show up. No missed visits or guessing games. You’ll always know when we’re there and what was done.",
-        "Consistent, high-quality service. We don’t rush jobs. Every visit is done right so your pool stays clean, clear, and balanced.",
-        "Clear communication. If something’s wrong, you’ll know. No surprises, no confusion, just honest updates you can trust.",
-        "We handle everything. From weekly service to repairs and leak detection, you’re working directly with a team that takes pride in doing it right."
+      "image": "/images/backyard-pool-at-sunset.webp",
+      "imageAlt": "Backyard pool beside an outdoor living space at sunset",
+      "label": "Why Northwest Houston homeowners choose Island Time",
+      "title": "Less worrying.\nMore enjoying.",
+      "points": [
+        {
+          "title": "We actually show up",
+          "text": "You’ll know when we’re there and what we did. No missed visits."
+        },
+        {
+          "title": "Consistent, high-quality service",
+          "text": "We take our time and do each visit right, so your pool stays clean, clear, and balanced."
+        },
+        {
+          "title": "Clear communication",
+          "text": "If something’s wrong, we tell you. Expect honest updates and no surprises."
+        },
+        {
+          "title": "We handle everything",
+          "text": "Weekly service, repairs, and leak detection come from one owner operated team that takes pride in doing it right."
+        }
       ]
     },
     {

@@ -1,0 +1,66 @@
+---
+import { responsive } from '../lib/assets';
+import Icon from '../components/Icon.astro';
+import Lines from '../components/Lines.astro';
+
+// What a service visit includes: heading, paragraphs and a list that opens one item at a time, beside a framed photo with a round stamp.
+interface Item { title?: string; description?: string }
+interface Props {
+  label?: string; title?: string; paragraphs?: string[]; items?: Item[]; image?: string; imageAlt?: string;
+  mark?: string; stamp?: string; caption?: string; cta?: string; ctaHref?: string; anchor?: string; headingId: string;
+}
+const {
+  label = '', title = '', paragraphs = [], items = [], image = '', imageAlt = '', mark = '', stamp = '', caption = '',
+  cta = '', ctaHref = '#quote', anchor, headingId,
+} = Astro.props;
+---
+<section class="inclusions section" id={anchor || undefined} aria-labelledby={headingId}>
+  <div class="page-shell inclusions__grid">
+    <div class="inclusions__copy">
+      {label && <p class="section-label">{label}</p>}
+      <h2 id={headingId}><Lines text={title} /></h2>
+      {paragraphs.map((paragraph) => <p class="inclusions__intro">{paragraph}</p>)}
+      {items.length > 0 && (
+        <div class="inclusions__list">
+          {items.map((item, index) => (
+            <details open={index === 0}>
+              <summary>{item.title}<span aria-hidden="true"></span></summary>
+              <p>{item.description}</p>
+            </details>
+          ))}
+        </div>
+      )}
+      {cta && (
+        <a class="button button--dark" href={ctaHref}>
+          <span class="button__label">{cta}</span>
+          <span class="button__wash" aria-hidden="true"></span>
+          <Icon name="arrow-up-right" size={18} strokeWidth={1.7} />
+        </a>
+      )}
+    </div>
+    {image && (
+      <div class="inclusions__visual">
+        <div class="image-frame">
+          <img {...responsive(image, '(min-width: 1024px) 45vw, 100vw')} alt={imageAlt} loading="lazy" decoding="async" />
+        </div>
+        {stamp && (
+          <div class="inclusions__stamp" aria-hidden="true">
+            {mark && <img src={mark} alt="" width="48" height="46" loading="lazy" />}
+            <span><Lines text={stamp} /></span>
+          </div>
+        )}
+        {caption && <p class="inclusions__caption"><Lines text={caption} /></p>}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  // One item open at a time, as in an accordion; every answer stays in the page for search engines and screen readers.
+  document.querySelectorAll<HTMLElement>('.inclusions__list').forEach((list) => {
+    const items = list.querySelectorAll('details');
+    items.forEach((item) => item.addEventListener('toggle', () => {
+      if (item.open) items.forEach((other) => { if (other !== item) other.open = false; });
+    }));
+  });
+</script>

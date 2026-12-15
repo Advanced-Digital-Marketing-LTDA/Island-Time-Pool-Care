@@ -13,7 +13,8 @@ export const settings = {
   awards: (rawSettings.awards ?? []) as string[],
   foundingDate: rawSettings.foundingDate ?? '',
   ogImage: rawSettings.ogImage || '/images/og-share.jpg',
-  footer: { ...rawSettings.footer, credits: (rawSettings.footer?.credits ?? []) as { label: string; href?: string }[], nav: rawSettings.footer?.nav ?? [], areas: (rawSettings.footer?.areas ?? []) as { name: string; href?: string }[], areasNote: rawSettings.footer?.areasNote ?? '', hours: (rawSettings.footer?.hours ?? []) as { days: string; time: string }[] },
+  topbar: (rawSettings as { topbar?: string }).topbar ?? '',
+  footer: { ...rawSettings.footer, credits: (rawSettings.footer?.credits ?? []) as { label: string; href?: string }[], nav: rawSettings.footer?.nav ?? [], areas: (rawSettings.footer?.areas ?? []) as { name: string; href?: string }[], areasNote: rawSettings.footer?.areasNote ?? '', hours: (rawSettings.footer?.hours ?? []) as { days: string; time: string }[], exploreTitle: (rawSettings.footer as { exploreTitle?: string })?.exploreTitle ?? '', contactTitle: (rawSettings.footer as { contactTitle?: string })?.contactTitle ?? '' },
   // The address is optional: a service-area business may not publish one.
   address: (rawSettings as { address?: { street: string; city: string; region: string; postalCode: string; latitude?: number; longitude?: number } }).address,
   quote: { ...rawSettings.quote, interests: rawSettings.quote?.interests ?? [], errorText: rawSettings.quote?.errorText ?? '' },

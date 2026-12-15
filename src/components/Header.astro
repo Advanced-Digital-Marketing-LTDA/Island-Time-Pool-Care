@@ -21,6 +21,14 @@ const hasCities = (item: { href: string }) => cityPages.length > 0 && /^\/?#area
 const isCurrent = (target: string) => pathname === (target.replace(/\/$/, '') || '/');
 ---
 <header class:list={['site-header', { 'site-header--solid': solid }]}>
+  {settings.topbar && (
+    <div class="topbar">
+      <div class="topbar__inner">
+        <p>{settings.topbar}</p>
+        <a href={phoneHref} aria-label={`Call ${settings.name} at ${phone}`}>{phone}</a>
+      </div>
+    </div>
+  )}
   <nav class="site-header__inner" aria-label="Main navigation">
     <a class="site-header__brand" href={`${homePrefix}#top`} aria-label={`${settings.name} home`}>
       <Brand />

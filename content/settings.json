@@ -4,6 +4,7 @@
   "ogImage": "/images/og-share.jpg",
   "phone": "(832) 304-4099",
   "phoneHref": "tel:+18323044099",
+  "topbar": "Northwest Houston’s trusted pool service",
   "gtmId": "",
   "recaptchaSiteKey": "6Lec4D0uAAAAAJ9mYKKzHSn209g4lO9RJMOSPYhY",
   "foundingDate": "",
@@ -27,6 +28,7 @@
   "footer": {
     "blurbLine1": "Pool service for the Northwest Houston area.",
     "blurbLine2": "Owner operated.",
+    "exploreTitle": "Explore",
     "nav": [
       {
         "label": "Weekly maintenance",
@@ -39,12 +41,9 @@
       {
         "label": "Contact",
         "href": "/contact/"
-      },
-      {
-        "label": "Free quote",
-        "href": "#quote"
       }
     ],
+    "contactTitle": "Get in touch",
     "areasTitle": "Service areas",
     "areasNote": "Serving the Northwest Houston area.",
     "areas": [],
