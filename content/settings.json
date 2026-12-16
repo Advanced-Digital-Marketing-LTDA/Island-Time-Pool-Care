@@ -11,12 +11,16 @@
   "awards": [],
   "nav": [
     {
-      "label": "Weekly maintenance",
-      "href": "/weekly-pool-maintenance/"
+      "label": "Services",
+      "href": "/#services"
     },
     {
-      "label": "Calcium & scale removal",
-      "href": "/calcium-scale-removal/"
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
     },
     {
       "label": "Contact",
@@ -35,8 +39,28 @@
         "href": "/weekly-pool-maintenance/"
       },
       {
+        "label": "Commercial pool service",
+        "href": "/commercial-pool-service/"
+      },
+      {
+        "label": "Equipment repair",
+        "href": "/pool-equipment-repair/"
+      },
+      {
         "label": "Calcium & scale removal",
         "href": "/calcium-scale-removal/"
+      },
+      {
+        "label": "Pool renovations",
+        "href": "/pool-renovations/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog/"
       },
       {
         "label": "Contact",

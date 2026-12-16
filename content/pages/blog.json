@@ -1,0 +1,18 @@
+{
+  "seoTitle": "Pool Care Blog | Island Time Pool Care",
+  "seoDescription": "Practical pool care guides from Island Time Pool Care for cleaner water, healthier equipment, and a pool that stays ready to enjoy in Northwest Houston.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Blog",
+      "title": "Pool care,",
+      "titleEm": "made simple.",
+      "intro": "Practical answers for cleaner water, healthier equipment, and a pool that stays ready to enjoy."
+    },
+    {
+      "_template": "postList",
+      "anchor": "articles",
+      "readLabel": "Read the article"
+    }
+  ]
+}

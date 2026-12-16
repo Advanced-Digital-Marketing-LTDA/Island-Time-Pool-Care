@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-16",
+  "category": "Pool care",
+  "title": "What Weekly Pool Maintenance Actually Includes",
+  "excerpt": "A weekly visit is more than a quick skim. Here is how water care, cleaning, equipment checks, and clear communication work together to keep your pool ready to swim.",
+  "image": "/images/clean-pool-waterline.webp",
+  "imageAlt": "Clear blue pool water at a clean tile waterline",
+  "seoTitle": "What Weekly Pool Maintenance Includes | Island Time Pool Care",
+  "seoDescription": "See what a weekly pool maintenance visit covers in Northwest Houston: water testing and balancing, cleaning, equipment checks, and clear updates.",
+  "sections": [
+    {
+      "id": "water-care",
+      "title": "Water care and chemistry",
+      "paragraphs": [
+        {
+          "text": "Every visit starts with the water. We test it, balance it, and keep chemicals safe and consistent so the pool stays clear and comfortable."
+        },
+        {
+          "text": "Steady chemistry is also what keeps algae and other water issues from taking hold between visits."
+        }
+      ],
+      "bullets": [
+        "Test and balance water levels",
+        "Keep chemicals safe and consistent",
+        "Prevent algae and water issues"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "title": "Cleaning and maintenance",
+      "paragraphs": [
+        {
+          "text": "Next comes the physical work. We skim, brush, and vacuum on every visit, clean the tile line, and remove debris."
+        },
+        {
+          "text": "Emptying the baskets keeps water flowing freely through the system, which helps the filter and pump do their jobs."
+        }
+      ],
+      "bullets": [
+        "Skim, brush, and vacuum every visit",
+        "Clean the tile line and remove debris",
+        "Empty baskets and keep flow strong"
+      ]
+    },
+    {
+      "id": "equipment",
+      "title": "Equipment checks",
+      "paragraphs": [
+        {
+          "text": "We inspect the pumps, filters, and overall system performance, and monitor pressure as needed."
+        },
+        {
+          "text": "Catching a change early means you can deal with it before it turns into a bigger repair."
+        }
+      ],
+      "bullets": [
+        "Inspect pumps, filters, and system performance",
+        "Monitor pressure as needed",
+        "Catch issues before they turn into repairs"
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Clear communication",
+      "paragraphs": [
+        {
+          "text": "You should always know when we were there and what was done. If something needs attention, we tell you and give an honest recommendation."
+        },
+        {
+          "text": "The result is a clean, clear pool without you managing the weekly checklist yourself."
+        }
+      ]
+    }
+  ]
+}

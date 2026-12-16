@@ -82,14 +82,16 @@
           "image": "/images/backyard-pool-at-sunset.webp",
           "imageAlt": "Well-kept pool beside an outdoor living space",
           "description": "Keep your commercial pool clean, clear, and ready for guests. We handle routine cleaning, water care, and equipment checks with the same hands-on approach we bring to every pool.",
-          "note": "Dependable visits and clear updates keep you informed, so we can handle issues before they disrupt your guests."
+          "note": "Dependable visits and clear updates keep you informed, so we can handle issues before they disrupt your guests.",
+          "href": "/commercial-pool-service/"
         },
         {
           "title": "Pool equipment repair",
           "image": "/images/backyard-lap-pool.webp",
           "imageAlt": "Backyard lap pool beside a wooden cabana",
           "description": "Pump, filter, or system not performing right? We inspect the equipment, find the issue, and give you an honest recommendation for the next step.",
-          "note": "Our routine equipment checks track system performance and pressure, so we catch issues before they turn into larger repairs."
+          "note": "Our routine equipment checks track system performance and pressure, so we catch issues before they turn into larger repairs.",
+          "href": "/pool-equipment-repair/"
         },
         {
           "title": "Calcium & scale removal",
@@ -102,7 +104,8 @@
           "image": "/images/pebble-finish-pool.webp",
           "imageAlt": "Pool interior with a pebble finish",
           "description": "When your pool needs more than routine maintenance, we refresh its look and fix worn or outdated features. Tell us what your pool needs and we’ll talk through the options.",
-          "note": "You work directly with an owner operated team that gives clear updates and honest recommendations."
+          "note": "You work directly with an owner operated team that gives clear updates and honest recommendations.",
+          "href": "/pool-renovations/"
         }
       ],
       "noteLabel": "Service highlight",
