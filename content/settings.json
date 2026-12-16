@@ -41,6 +41,14 @@
       {
         "label": "Contact",
         "href": "/contact/"
+      },
+      {
+        "label": "Privacy policy",
+        "href": "/privacy-policy/"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms-of-service/"
       }
     ],
     "contactTitle": "Get in touch",

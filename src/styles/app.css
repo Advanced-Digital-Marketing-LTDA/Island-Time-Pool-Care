@@ -1286,3 +1286,19 @@
   .calc-quote .estimator__grid { margin-top: 0; }
   .estimator__results { padding-block: 12px; }
 }
+
+/* SMS sign-up form: consent checkboxes on the quote-form card. The theme styles every "label > span" as a small heading, so the
+   consent text sets its own type. */
+.sms-form[hidden], .sms-form__done[hidden] { display: none; }
+.sms-form__group { display: grid; gap: var(--f-gap); margin: 0; border: 0; padding: 0; }
+.sms-form__group legend { margin-bottom: 10px; padding: 0; color: var(--p-navy); font-family: var(--head-font); font-size: 0.8rem; font-weight: 650; }
+.estimate-form .sms-form__check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; cursor: pointer; }
+.estimate-form .sms-form__check input { width: 22px; height: 22px; min-height: 0; margin-top: 2px; padding: 0; accent-color: var(--p-navy); cursor: pointer; }
+.estimate-form .sms-form__check > span, .estimate-form .sms-form__terms label { display: block; color: var(--p-ink); font-family: var(--body-font); font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+.sms-form__check strong { display: block; margin-bottom: 2px; color: var(--p-navy); font-family: var(--head-font); font-size: 0.9rem; font-weight: 650; }
+.sms-form__terms a, .sms-form__fine a { text-decoration: underline; text-underline-offset: 3px; }
+.sms-form__fine { display: grid; gap: 10px; border-top: 1px solid var(--primitive-line); padding-top: 18px; }
+.sms-form__fine p { font-size: 14px; line-height: 1.6; }
+.sms-form__done { display: grid; gap: 14px; }
+.sms-form__done p:last-child { max-width: 460px; font-size: 18px; line-height: 1.6; }
+.sms-form__done:focus { outline: none; }

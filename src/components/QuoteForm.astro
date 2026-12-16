@@ -62,24 +62,7 @@ const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? 
 </form>
 
 <script>
-  // Google's script loads the first time someone uses a form, so it costs nothing for visitors who never do. If it cannot load
-  // (blocked by an extension, offline) the form still sends, without a token, and the server decides what to do.
-  let recaptchaScript: Promise<void> | null = null;
-  const loadRecaptcha = (key: string) => (recaptchaScript ??= new Promise<void>((resolve) => {
-    const tag = document.createElement('script');
-    tag.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(key)}`;
-    tag.async = true;
-    tag.onload = () => resolve();
-    tag.onerror = () => resolve();
-    document.head.append(tag);
-  }));
-  const recaptchaToken = async (key: string) => {
-    await loadRecaptcha(key);
-    const grecaptcha = (window as unknown as { grecaptcha?: { ready(cb: () => void): void; execute(key: string, options: { action: string }): Promise<string> } }).grecaptcha;
-    if (!grecaptcha) return '';
-    const token = new Promise<string>((resolve) => grecaptcha.ready(() => grecaptcha.execute(key, { action: 'quote' }).then(resolve, () => resolve(''))));
-    return Promise.race([token, new Promise<string>((resolve) => setTimeout(() => resolve(''), 6000))]);
-  };
+  import { loadRecaptcha, recaptchaToken } from '../lib/recaptchaClient';
 
   document.querySelectorAll<HTMLFormElement>('.estimate-form').forEach((form) => {
     const error = form.querySelector<HTMLElement>('.form-error')!;
@@ -137,7 +120,7 @@ const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? 
       let leaving = false;
       try {
         const body = new FormData(form);
-        if (recaptchaKey) body.set('g-recaptcha-response', await recaptchaToken(recaptchaKey));
+        if (recaptchaKey) body.set('g-recaptcha-response', await recaptchaToken(recaptchaKey, 'quote'));
         const response = await fetch(form.action, { method: 'POST', body });
         const result = await response.json().catch(() => null);
         if (!response.ok || !result?.reference) throw new Error(`Quote request failed (${response.status})`);

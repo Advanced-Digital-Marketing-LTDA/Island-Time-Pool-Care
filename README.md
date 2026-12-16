@@ -17,6 +17,7 @@ npm run check        # type check
 npm run build
 node scripts/test-site.mjs     # checks the built pages
 node scripts/test-blocks.mjs   # stress-tests the page builder; builds twice
+node scripts/test-sms-opt-in.mjs # checks what the SMS sign-up form and /api/sms-opt-in accept
 ```
 
 ## Content

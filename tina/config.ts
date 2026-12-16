@@ -193,6 +193,8 @@ const templates = [
     text('title', 'Heading', 'Press Enter to start a new line.'),
     items('points', 'Reasons', 'title', [str('title', 'Title'), text('text', 'Text')]),
   ]),
+  // The form's consent wording is fixed in src/lib/smsConsent.ts, so the section has no text fields of its own.
+  block('smsOptIn', 'SMS sign-up form', [], { anchor: 'sms' }),
 ];
 
 export default defineConfig({
