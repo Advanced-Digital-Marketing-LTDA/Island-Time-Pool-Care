@@ -265,6 +265,7 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .estimate-form select option { background: var(--p-white); color: var(--p-ink); }
 .estimate-form input:hover, .estimate-form select:hover, .estimate-form textarea:hover { border-color: var(--p-aqua-dark); }
 .estimate-form [aria-invalid="true"] { border-color: oklch(0.55 0.19 27); }
+.estimate .field-error { color: #a4161a; }
 .estimate-form__required, .estimate-form__submit p { color: var(--p-ink-soft); }
 .form-error { border-left-color: oklch(0.55 0.19 27); color: var(--p-ink); }
 
