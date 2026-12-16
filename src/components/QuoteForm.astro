@@ -64,7 +64,8 @@ const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? 
 <script>
   import { loadRecaptcha, recaptchaToken } from '../lib/recaptchaClient';
 
-  document.querySelectorAll<HTMLFormElement>('.estimate-form').forEach((form) => {
+  // Only the quote form: the SMS sign-up form shares its look but has its own script.
+  document.querySelectorAll<HTMLFormElement>('.estimate-form[action="/api/quote"]').forEach((form) => {
     const error = form.querySelector<HTMLElement>('.form-error')!;
     const recaptchaKey = form.dataset.recaptcha || '';
     if (recaptchaKey) form.addEventListener('focusin', () => loadRecaptcha(recaptchaKey), { once: true });
