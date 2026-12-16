@@ -15,7 +15,7 @@
   let subscribed = null
 
   function record() {
-    const match = window.location.pathname.match(ROUTE)
+    const match = ROUTE.exec(window.location.pathname)
     if (!match || match[2] === 'view') return null
     return {
       doctype: match[1] === 'leads' ? 'CRM Lead' : 'CRM Deal',
@@ -49,7 +49,7 @@
   function serverMessage(data) {
     try {
       const messages = JSON.parse(data._server_messages || '[]')
-      if (messages.length) return JSON.parse(messages[0]).message.replace(/<[^>]+>/g, '')
+      if (messages.length) return new DOMParser().parseFromString(JSON.parse(messages[0]).message, 'text/html').body.textContent
     } catch {
       // the response holds no readable server message
     }
@@ -103,7 +103,7 @@
       current = null
       return
     }
-    if (!current || current.doctype !== rec.doctype || current.name !== rec.name) {
+    if (current?.doctype !== rec.doctype || current?.name !== rec.name) {
       closePanel()
       current = rec
       subscribe(rec)
@@ -117,7 +117,7 @@
     tabButton = el('button', { type: 'button', 'data-itpc-sms-tab': '', class: nativeTab.className }, [
       el('span', { class: 'itpc-sms-tab-label', text: 'Texts' }),
     ])
-    tabButton.addEventListener('click', () => openPanel(false))
+    tabButton.addEventListener('click', () => void openPanel(false))
     tablist.appendChild(tabButton)
     tablist.addEventListener(
       'click',
@@ -281,14 +281,15 @@
     // Events come only for the record this page subscribed to.
     io.on('itpc_sms', () => {
       const rec = record()
-      if (panel && rec) render(rec)
+      // render shows its own errors in the panel
+      if (panel && rec) void render(rec)
     })
     return true
   }
 
   // ── Start ────────────────────────────────────────────────────────────────
 
-  window.addEventListener('itpc-sms:open', () => openPanel(true))
+  window.addEventListener('itpc-sms:open', () => void openPanel(true))
   new MutationObserver(injectTab).observe(document.body, { childList: true, subtree: true })
   const waitForSocket = setInterval(() => {
     if (listen()) {

@@ -38,6 +38,7 @@ import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
@@ -213,8 +214,10 @@ class Report:
 		]
 		if self.notes:
 			lines += ["## Needs a look", ""] + [f"- {n}" for n in self.notes] + [""]
-		with open(path, "w", encoding="utf-8") as f:
-			f.write("\n".join(lines))
+		target = Path(path).resolve()
+		if not target.is_relative_to(Path.cwd()):
+			raise SystemExit(f"--report must be a file in the current directory or below it, not {path}")
+		target.write_text("\n".join(lines), encoding="utf-8")
 
 
 class Importer:
@@ -485,7 +488,7 @@ def iso_to_frappe(value: str, timezone: ZoneInfo) -> str:
 def main() -> int:
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument("--business", required=True, help='Name used in the report, for example "Island Time"')
-	parser.add_argument("--report", required=True, help="Markdown file to write the report to")
+	parser.add_argument("--report", required=True, help="Markdown file to write the report to, in the current directory or below it")
 	parser.add_argument(
 		"--business-number",
 		required=True,

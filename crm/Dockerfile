@@ -5,6 +5,7 @@
 # To upgrade Frappe CRM, change the tag and digest to a newer release, then redeploy: the migrate service
 # runs the database migrations.
 FROM ghcr.io/frappe/crm:v16.9.0@sha256:6075fea5d8532b37c6a99a1a4fbaf976a85e687056976d1a95f09e0f52f235bc
+USER frappe
 
 WORKDIR /home/frappe/frappe-bench
 COPY --chown=frappe:0 apps/itpc_crm apps/itpc_crm
