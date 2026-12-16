@@ -1,0 +1,62 @@
+{
+  "seoTitle": "Privacy Policy | Island Time Pool Care",
+  "seoDescription": "How Island Time Pool Care collects, uses and protects the information you share through this website and our text messages.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Privacy",
+      "title": "Privacy",
+      "titleEm": "policy.",
+      "intro": "This policy explains what information Island Time Pool Care (“we”, “us”) collects through islandtimepoolcare.com and our text messages, and how we use it."
+    },
+    {
+      "_template": "prose",
+      "updated": "Last updated: December 16, 2026",
+      "sections": [
+        {
+          "title": "Information we collect",
+          "lines": [
+            "We collect the information you choose to send us:",
+            "- Quote requests: your name, email address, phone number, ZIP code, the service you are interested in and any message you write.",
+            "- Text message sign-up: your mobile phone number, the types of messages you chose and the date and time you agreed.",
+            "When you visit the site, our web server records standard technical details such as your IP address, browser type and the pages you request. Our forms use Google reCAPTCHA to block spam, which sends Google information about your visit under Google’s own privacy policy."
+          ]
+        },
+        {
+          "title": "How we use your information",
+          "lines": [
+            "- To answer your quote request and schedule and provide pool service.",
+            "- To send the text messages you signed up for, and to keep a record of your consent.",
+            "- To keep the website secure and working."
+          ]
+        },
+        {
+          "title": "Text messaging",
+          "lines": [
+            "We send text messages only to people who have agreed to receive them. Marketing messages and transactional messages are separate choices, and you can opt out of either at any time by replying STOP. Reply HELP for help.",
+            "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent are not shared with any third parties, except the service providers that deliver our messages on our behalf.",
+            "Message and data rates may apply. Message frequency varies by subscription type."
+          ]
+        },
+        {
+          "title": "Sharing your information",
+          "lines": [
+            "We do not sell your personal information. We share it only with service providers that help us run the website, send email and deliver text messages, and only for those purposes, or when the law requires it."
+          ]
+        },
+        {
+          "title": "Your choices",
+          "lines": [
+            "You can ask us to see, correct or delete the information we hold about you. Reply STOP to any text message to stop receiving texts."
+          ]
+        },
+        {
+          "title": "Contact us",
+          "lines": [
+            "Questions about this policy: call Island Time Pool Care at (832) 304-4099."
+          ]
+        }
+      ]
+    }
+  ]
+}

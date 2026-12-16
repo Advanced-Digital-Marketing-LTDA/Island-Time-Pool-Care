@@ -24,6 +24,7 @@ import Areas from '../sections/Areas.astro';
 import Inclusions from '../sections/Inclusions.astro';
 import Services from '../sections/Services.astro';
 import Difference from '../sections/Difference.astro';
+import SmsOptIn from '../sections/SmsOptIn.astro';
 import { defaultAnchors, type Block, type BlockName } from '../lib/blocks';
 
 interface Props { blocks: Block[] }
@@ -33,7 +34,7 @@ const components: Record<BlockName, any> = {
   hero: Hero, about: Studio, showcase: Projects, reviews: Testimonial, process: Process, quoteForm: Estimate,
   pageHero: PageHero, overview: Overview, feature: Feature, collection: Collection, callToAction: CallToAction, heading: Heading, postList: PostList,
   panorama: Panorama, spotlight: Spotlight, trust: Trust, splitHero: SplitHero, faq: Faq, prose: Prose, areas: Areas,
-  inclusions: Inclusions, services: Services, difference: Difference,
+  inclusions: Inclusions, services: Services, difference: Difference, smsOptIn: SmsOptIn,
 };
 ---
 {blocks.map(({ _template, hidden, anchor, ...fields }, index) => {

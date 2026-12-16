@@ -1,0 +1,18 @@
+{
+  "seoTitle": "Text Message Sign-Up | Island Time Pool Care",
+  "seoDescription": "Sign up for text messages from Island Time Pool Care: choose marketing messages, service and account messages, or both.",
+  "noindex": true,
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Text messages",
+      "title": "Sign up for",
+      "titleEm": "text messages.",
+      "intro": "Get service updates and offers from Island Time Pool Care by text. Choose the messages you want below."
+    },
+    {
+      "_template": "smsOptIn",
+      "anchor": "sms"
+    }
+  ]
+}

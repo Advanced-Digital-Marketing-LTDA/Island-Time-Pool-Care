@@ -1,0 +1,67 @@
+{
+  "seoTitle": "Terms of Service | Island Time Pool Care",
+  "seoDescription": "The terms for using the Island Time Pool Care website and our text message program, including how to opt out and get help.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Terms",
+      "title": "Terms of",
+      "titleEm": "service.",
+      "intro": "These terms cover your use of islandtimepoolcare.com and the Island Time Pool Care text message program."
+    },
+    {
+      "_template": "prose",
+      "updated": "Last updated: December 16, 2026",
+      "sections": [
+        {
+          "title": "Text message program",
+          "lines": [
+            "Island Time Pool Care sends two kinds of text messages, and you choose each one separately when you sign up:",
+            "- Marketing messages: promotions, special offers and seasonal pool care reminders. Frequency varies (approx. 4–6 msgs/month).",
+            "- Transactional messages: service visit reminders and updates, replies to your quote requests and account notices. Frequency depends on your activity.",
+            "You are not required to consent to text messages as a condition of purchase."
+          ]
+        },
+        {
+          "title": "Opting out and getting help",
+          "lines": [
+            "Reply STOP to opt out of any or all messages at any time. After you reply STOP we will send one message confirming you are unsubscribed and no more after that. To sign up again, use the sign-up form on our website.",
+            "Reply HELP for help, or call us at (832) 304-4099."
+          ]
+        },
+        {
+          "title": "Costs and delivery",
+          "lines": [
+            "Msg & data rates may apply. Check your mobile plan for details. Carriers are not liable for delayed or undelivered messages.",
+            "You agree to tell us if you change or give up the mobile number you signed up with."
+          ]
+        },
+        {
+          "title": "Privacy",
+          "lines": [
+            "Our Privacy Policy explains how we handle your information, including your mobile number. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes."
+          ]
+        },
+        {
+          "title": "Using this website",
+          "lines": [
+            "The information on this website describes our services in general. A quote, price or schedule applies only once we confirm it with you directly.",
+            "The text, photos and logos on this website belong to Island Time Pool Care and may not be copied without permission."
+          ]
+        },
+        {
+          "title": "Changes to these terms",
+          "lines": [
+            "We may update these terms. The date below shows when they last changed."
+          ]
+        },
+        {
+          "title": "Contact us",
+          "lines": [
+            "Questions about these terms: call Island Time Pool Care at (832) 304-4099."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -9,8 +9,8 @@ interface Props { hasQuote?: boolean }
 const { hasQuote = false } = Astro.props;
 const { phone, phoneHref, footer, address } = settings;
 const prefix = homePrefix(Astro.url);
-// The privacy policy sits in the bottom line beside the copyright, which leaves the footer menu at twelve links: three rows of four.
-const legal = footer.nav.filter((item) => /privacy/i.test(item.href));
+// The privacy policy and terms sit in the bottom line beside the copyright, which keeps them out of the footer menu.
+const legal = footer.nav.filter((item) => /privacy|terms/i.test(item.href));
 const links = footer.nav.filter((item) => !legal.includes(item));
 // On a page with its own quote form, "#quote" stays on the page.
 const quoteHref = hasQuote ? '#quote' : `${prefix}#quote`;

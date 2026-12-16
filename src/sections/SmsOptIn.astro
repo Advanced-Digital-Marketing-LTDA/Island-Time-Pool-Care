@@ -1,0 +1,136 @@
+---
+import Icon from '../components/Icon.astro';
+import { settings } from '../lib/content';
+import { smsConsent } from '../lib/smsConsent';
+
+// The SMS sign-up form (A2P 10DLC web opt-in). Its wording lives in src/lib/smsConsent.ts, not in the editor, because the
+// consent record sent to the team quotes it word for word. Marketing and transactional consent are separate boxes, and the
+// terms agreement is a third; none starts checked.
+interface Props { anchor?: string; headingId: string }
+const { anchor = 'sms', headingId } = Astro.props;
+const { name, phone, phoneHref } = settings;
+const terms = '/terms-of-service/';
+const privacy = '/privacy-policy/';
+const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? settings.recaptchaSiteKey : '';
+const linked = (text: string) => text.split(/(Terms of Service|Privacy Policy)/);
+---
+<section class="estimate section sms-optin" id={anchor} aria-labelledby={headingId}>
+  <div class="page-shell estimate__grid">
+    <div class="estimate__intro">
+      <p class="section-label section-label--light">Sign up</p>
+      <h2 id={headingId}>Get texts from{' '}<em>{name}.</em></h2>
+      <p>Choose the messages you want and enter your mobile number. You can change your mind at any time by replying STOP.</p>
+      <div class="estimate__contact">
+        <span>Questions?</span>
+        <a href={phoneHref}>{phone}</a>
+      </div>
+    </div>
+
+    <div class="estimate__form-wrap">
+      <form class="estimate-form sms-form" novalidate method="post" action="/api/sms-opt-in" data-label={smsConsent.submit} data-recaptcha={recaptchaKey || undefined}>
+        <label>
+          <span>Mobile Phone Number *</span>
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(555) 000-0000" />
+        </label>
+        <fieldset class="sms-form__group">
+          <legend>Message Types</legend>
+          <label class="sms-form__check">
+            <input name="marketing" type="checkbox" value="yes" />
+            <span><strong>{smsConsent.marketing.title}</strong>{smsConsent.marketing.text}</span>
+          </label>
+          <label class="sms-form__check">
+            <input name="transactional" type="checkbox" value="yes" />
+            <span><strong>{smsConsent.transactional.title}</strong>{smsConsent.transactional.text}</span>
+          </label>
+        </fieldset>
+        <div class="sms-form__check sms-form__terms">
+          <input id={`${anchor}-terms`} name="terms" type="checkbox" value="yes" required />
+          <label for={`${anchor}-terms`}>{linked(smsConsent.terms).map((part) => part === 'Terms of Service' ? <a href={terms}>{part}</a> : part === 'Privacy Policy' ? <a href={privacy}>{part}</a> : part)}</label>
+        </div>
+        <label class="hp-field" aria-hidden="true">
+          <span>Leave this empty</span>
+          <input name="website" type="text" tabindex="-1" autocomplete="off" />
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="estimate-form__submit">
+          <button class="button button--light" type="submit">
+            <span class="button__label">{smsConsent.submit}</span>
+            <span class="button__wash" aria-hidden="true"></span>
+            <Icon name="arrow-right" size={18} />
+            <Icon name="loader-circle" size={18} class="spin" />
+          </button>
+        </div>
+        <div class="sms-form__fine">
+          <p>{smsConsent.rates}</p>
+          <p>{smsConsent.stopHelp}</p>
+          <p>For more information, see our <a href={terms}>Terms of Service</a> and <a href={privacy}>Privacy Policy</a>.</p>
+        </div>
+      </form>
+      <div class="sms-form__done" role="status" tabindex="-1" hidden>
+        <p class="section-label section-label--light">Request received</p>
+        <p>{smsConsent.confirmation}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { loadRecaptcha, recaptchaToken } from '../lib/recaptchaClient';
+
+  // Messages for a form that cannot be sent yet, in the order they are checked.
+  const problems = {
+    phone: 'Enter a 10-digit US mobile number, like (832) 555-0123.',
+    choice: 'Choose at least one type of message.',
+    terms: 'Agree to the Terms of Service and Privacy Policy to sign up.',
+    failed: 'We couldn’t sign you up. Please try again.',
+  };
+  const tenDigits = (value: string) => {
+    const digits = value.replace(/\D/g, '');
+    return digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+  };
+
+  document.querySelectorAll<HTMLFormElement>('.sms-form').forEach((form) => {
+    const error = form.querySelector<HTMLElement>('.form-error')!;
+    const done = form.parentElement!.querySelector<HTMLElement>('.sms-form__done')!;
+    const recaptchaKey = form.dataset.recaptcha || '';
+    if (recaptchaKey) form.addEventListener('focusin', () => loadRecaptcha(recaptchaKey), { once: true });
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const [arrow, spinner] = submit.querySelectorAll<SVGElement>(':scope > svg');
+    const setPending = (pending: boolean) => {
+      submit.disabled = pending;
+      arrow.style.display = pending ? 'none' : '';
+      spinner.style.display = pending ? '' : 'none';
+    };
+    setPending(false);
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const show = (message: string, focus?: HTMLElement) => {
+      error.textContent = message;
+      error.hidden = false;
+      focus?.focus();
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+      if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(tenDigits(field('phone').value))) return show(problems.phone, field('phone'));
+      if (!field('marketing').checked && !field('transactional').checked) return show(problems.choice, field('marketing'));
+      if (!field('terms').checked) return show(problems.terms, field('terms'));
+      setPending(true);
+      try {
+        const body = new FormData(form);
+        if (recaptchaKey) body.set('g-recaptcha-response', await recaptchaToken(recaptchaKey, 'sms_opt_in'));
+        const response = await fetch(form.action, { method: 'POST', body });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result?.reference) throw new Error(`SMS sign-up failed (${response.status})`);
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch (err) {
+        console.error(err);
+        show(problems.failed);
+      } finally {
+        setPending(false);
+      }
+    });
+  });
+</script>
