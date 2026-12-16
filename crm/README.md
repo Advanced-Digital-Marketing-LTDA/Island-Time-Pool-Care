@@ -13,7 +13,7 @@ Frappe CRM v16.9.0 with `itpc_crm`, a Frappe app that adds two-way texting on th
 
 1. New resource, Docker Compose, this repository, base directory `/crm`, compose file `compose.yaml`.
 2. Set the variables in `.env.example`.
-3. Give only the `frontend` service a domain: enter `https://crm.islandtimepoolcare.com:8080` in its Domains field. The `:8080` tells Coolify's proxy which container port to send to; people still open `https://crm.islandtimepoolcare.com` on port 443.
+3. Give only the `frontend` service a domain: enter `https://ilcp.advanceddigitalmarketingltda.com:8080` in its Domains field. The `:8080` tells Coolify's proxy which container port to send to; people still open `https://ilcp.advanceddigitalmarketingltda.com` on port 443.
 4. Deploy. `migrate` creates the site on the first run and runs `bench migrate` on each later deploy.
 
 The stack has its own Coolify network and volumes (`sites`, `logs`, `db-data`, `redis-queue-data`) and publishes no ports. MariaDB and Redis are reachable only inside it. Other Coolify resources are not touched.
@@ -31,8 +31,8 @@ To upgrade Frappe CRM, change the tag and digest in `Dockerfile` to a newer `ghc
 
 | Twilio number setting | URL |
 | --- | --- |
-| A message comes in (HTTP POST) | `https://crm.islandtimepoolcare.com/api/method/itpc_crm.sms.api.inbound` |
-| A call comes in (HTTP POST) | `https://crm.islandtimepoolcare.com/api/method/itpc_crm.voice.api.incoming` |
+| A message comes in (HTTP POST) | `https://ilcp.advanceddigitalmarketingltda.com/api/method/itpc_crm.sms.api.inbound` |
+| A call comes in (HTTP POST) | `https://ilcp.advanceddigitalmarketingltda.com/api/method/itpc_crm.voice.api.incoming` |
 
 Every request is checked against the Twilio signature with the auth token in CRM Twilio Settings.
 
@@ -50,7 +50,7 @@ Create API keys for a CRM user (Desk, User, API Access), then for each GoHighLev
 
 ```sh
 export GHL_TOKEN=... GHL_LOCATION_ID=...
-export FRAPPE_URL=https://crm.islandtimepoolcare.com FRAPPE_API_KEY=... FRAPPE_API_SECRET=...
+export FRAPPE_URL=https://ilcp.advanceddigitalmarketingltda.com FRAPPE_API_KEY=... FRAPPE_API_SECRET=...
 python3 scripts/ghl_import.py --business "Island Time" --business-number +18323044099 \
   --report ghl-import-island-time.md --dry-run
 ```

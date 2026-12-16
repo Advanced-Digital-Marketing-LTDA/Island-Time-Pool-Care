@@ -170,11 +170,20 @@
       return
     }
     if (!stillShown()) return
-    // Keep what the user is writing: the text and the picture input with its chosen file.
-    const draft = panel.querySelector('textarea')?.value || ''
-    const pictureInput = panel.querySelector('.itpc-sms-composer input[type="file"]')
-    panel.replaceChildren(messageList(thread), composer(rec, thread, draft, pictureInput))
-    const list = panel.querySelector('.itpc-sms-messages')
+    const list = messageList(thread)
+    // The composer stays mounted while nothing it shows has changed, so a refresh from an incoming
+    // text or a status update leaves the draft, the chosen picture and a send in progress alone.
+    const key = JSON.stringify([rec.doctype, rec.name, thread.enabled, thread.from_number, thread.to_number, thread.opted_out, thread.saved_replies])
+    const current = panel.querySelector('.itpc-sms-composer')
+    if (current?.dataset.key === key) {
+      panel.querySelector('.itpc-sms-messages').replaceWith(list)
+    } else {
+      const draft = panel.querySelector('textarea')?.value || ''
+      const pictureInput = current?.querySelector('input[type="file"]')
+      const box = composer(rec, thread, draft, pictureInput)
+      box.dataset.key = key
+      panel.replaceChildren(list, box)
+    }
     list.scrollTop = list.scrollHeight
     if (focusComposer) panel.querySelector('textarea')?.focus()
   }
