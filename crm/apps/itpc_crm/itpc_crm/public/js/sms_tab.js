@@ -263,6 +263,7 @@
         await render(rec)
       } catch (error) {
         status.textContent = error.message
+      } finally {
         send.disabled = false
       }
     })
