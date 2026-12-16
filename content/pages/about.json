@@ -1,0 +1,108 @@
+{
+  "seoTitle": "About Island Time Pool Care | Owner Operated Pool Service",
+  "seoDescription": "Island Time Pool Care is an owner operated pool service in Northwest Houston: weekly care, equipment repair, tile cleaning, and renovations.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "About",
+      "title": "Pool care with a",
+      "titleEm": "personal standard.",
+      "intro": "Island Time Pool Care is proudly owner operated, bringing reliable, hands-on service to pools across Northwest Houston."
+    },
+    {
+      "_template": "feature",
+      "anchor": "why",
+      "image": "/images/pool-and-spa-at-sunset.webp",
+      "imageAlt": "Clean residential pool and spa at sunset",
+      "eyebrow": "Why Island Time",
+      "title": "Owner operated. Personally invested.",
+      "text": "Your pool should be something you enjoy, not something you stress about. We handle the weekly work, equipment concerns, and larger pool projects with the same straightforward approach. Being owner operated means taking the details personally: we show up on time, keep your water crystal clear, and make sure your equipment runs the way it should.",
+      "linkLabel": "Get a free quote",
+      "linkHref": "/#quote"
+    },
+    {
+      "_template": "difference",
+      "anchor": "how-we-work",
+      "image": "/images/backyard-lap-pool.webp",
+      "imageAlt": "Backyard lap pool beside a wooden cabana",
+      "label": "How we work",
+      "title": "The standard behind\nevery visit.",
+      "points": [
+        {
+          "title": "We actually show up",
+          "text": "No missed visits or guessing games. You’ll always know when we’re there and what was done."
+        },
+        {
+          "title": "Consistent, high-quality service",
+          "text": "We don’t rush jobs. Every visit is done right so your pool stays clean, clear, and balanced."
+        },
+        {
+          "title": "Clear communication",
+          "text": "If something’s wrong, you’ll know. Expect honest updates and clear recommendations."
+        },
+        {
+          "title": "We handle everything",
+          "text": "From weekly service to repairs and leak detection, you work directly with a team that takes pride in doing it right."
+        }
+      ]
+    },
+    {
+      "_template": "services",
+      "anchor": "services",
+      "label": "Our services",
+      "title": "One team for the whole pool.",
+      "intro": "Start with routine care or bring us a specific issue. Each service page explains what we cover.",
+      "items": [
+        {
+          "title": "Weekly pool maintenance",
+          "image": "/images/clean-pool-waterline.webp",
+          "imageAlt": "Clear blue pool water at a clean tile waterline",
+          "href": "/weekly-pool-maintenance/"
+        },
+        {
+          "title": "Commercial pool service",
+          "image": "/images/backyard-pool-at-sunset.webp",
+          "imageAlt": "Well-kept pool beside an outdoor living space",
+          "description": "Keep your commercial pool clean, clear, and ready for guests. We handle routine cleaning, water care, and equipment checks with the same hands-on approach we bring to every pool.",
+          "note": "Dependable visits and clear updates keep you informed, so we can handle issues before they disrupt your guests.",
+          "href": "/commercial-pool-service/"
+        },
+        {
+          "title": "Pool equipment repair",
+          "image": "/images/backyard-lap-pool.webp",
+          "imageAlt": "Backyard lap pool beside a wooden cabana",
+          "description": "Pump, filter, or system not performing right? We inspect the equipment, find the issue, and give you an honest recommendation for the next step.",
+          "note": "Our routine equipment checks track system performance and pressure, so we catch issues before they turn into larger repairs.",
+          "href": "/pool-equipment-repair/"
+        },
+        {
+          "title": "Calcium & scale removal",
+          "image": "/images/clean-pool-tile.webp",
+          "imageAlt": "Clean tile at a pool waterline",
+          "href": "/calcium-scale-removal/"
+        },
+        {
+          "title": "Pool renovations",
+          "image": "/images/pebble-finish-pool.webp",
+          "imageAlt": "Pool interior with a pebble finish",
+          "description": "When your pool needs more than routine maintenance, we refresh its look and fix worn or outdated features. Tell us what your pool needs and we’ll talk through the options.",
+          "note": "You work directly with an owner operated team that gives clear updates and honest recommendations.",
+          "href": "/pool-renovations/"
+        }
+      ],
+      "noteLabel": "Service highlight",
+      "quoteLabel": "Get a free quote",
+      "quoteHref": "/#quote"
+    },
+    {
+      "_template": "callToAction",
+      "label": "Free quote",
+      "title": "Done dealing with",
+      "titleEm": "your pool?",
+      "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
+      "button": "Get a free quote",
+      "buttonHref": "/#quote",
+      "callLabel": "Prefer to talk?"
+    }
+  ]
+}

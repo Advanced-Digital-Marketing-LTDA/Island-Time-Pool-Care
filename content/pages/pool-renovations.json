@@ -1,0 +1,57 @@
+{
+  "seoTitle": "Pool Renovations Northwest Houston | Island Time Pool Care",
+  "seoDescription": "Pool renovations in Northwest Houston for worn or outdated surfaces, finishes, and features. Talk with an owner operated team and get a free quote.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Pool renovations",
+      "title": "Give a worn pool",
+      "titleEm": "a fresh direction.",
+      "intro": "Routine care can’t fix every sign of age. When surfaces, finishes, or features are ready for a change, we help you understand the options and plan a renovation around your pool."
+    },
+    {
+      "_template": "overview",
+      "anchor": "included",
+      "label": "What’s included",
+      "title": "Start with what’s worn, outdated, or no longer working for you.",
+      "lede": "You work directly with an owner operated team that gives clear updates and honest recommendations.",
+      "checklist": [
+        "Pool appearance and condition review",
+        "Assessment of worn or outdated features",
+        "Renovation recommendations based on your priorities",
+        "Clear communication about the proposed scope"
+      ]
+    },
+    {
+      "_template": "process",
+      "anchor": "how-it-works",
+      "label": "How to get started",
+      "title": "A simple",
+      "titleEm": "next step.",
+      "steps": [
+        {
+          "title": "Tell us what you’d change",
+          "description": "Share what you’d like to change about your pool."
+        },
+        {
+          "title": "We review the pool",
+          "description": "We look at its condition and talk through the possibilities."
+        },
+        {
+          "title": "Recommendation and quote",
+          "description": "You get a clear recommendation and a free quote."
+        }
+      ]
+    },
+    {
+      "_template": "callToAction",
+      "label": "Free quote",
+      "title": "Done dealing with",
+      "titleEm": "your pool?",
+      "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
+      "button": "Get a free quote",
+      "buttonHref": "/#quote",
+      "callLabel": "Prefer to talk?"
+    }
+  ]
+}
