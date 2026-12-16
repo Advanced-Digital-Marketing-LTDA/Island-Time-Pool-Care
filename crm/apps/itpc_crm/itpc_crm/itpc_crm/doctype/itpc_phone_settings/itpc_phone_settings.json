@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_sms",
+  "sms_enabled",
+  "sms_number",
+  "section_calls",
+  "forwarding_rules",
+  "dial_timeout"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_sms",
+   "fieldtype": "Section Break",
+   "label": "Texting"
+  },
+  {
+   "default": "0",
+   "fieldname": "sms_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Texting"
+  },
+  {
+   "description": "The Twilio number texts are sent from, E.164 (Island Time main: +18323044099).",
+   "fieldname": "sms_number",
+   "fieldtype": "Data",
+   "label": "Main Number",
+   "mandatory_depends_on": "eval:doc.sms_enabled",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "section_calls",
+   "fieldtype": "Section Break",
+   "label": "Incoming Calls"
+  },
+  {
+   "fieldname": "forwarding_rules",
+   "fieldtype": "Table",
+   "label": "Forward To SAS",
+   "options": "ITPC Forwarding Rule"
+  },
+  {
+   "default": "30",
+   "fieldname": "dial_timeout",
+   "fieldtype": "Int",
+   "label": "Ring SAS For (Seconds)",
+   "non_negative": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-16 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ITPC CRM",
+ "name": "ITPC Phone Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

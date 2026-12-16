@@ -1,0 +1,143 @@
+# Frappe CRM for Island Time Pool Care, deployed in Coolify as a Docker Compose resource (see README.md).
+# Everything stays inside this stack: its containers, named volumes and the network Coolify creates for
+# the resource. Nothing publishes a port; Coolify's proxy reaches only `frontend`, through the domain set
+# on that service. MariaDB and Redis are reachable only from the other services of this stack.
+
+x-app: &app
+  build:
+    context: .
+  image: itpc-crm:${SOURCE_COMMIT:-local}
+  restart: unless-stopped
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+
+x-after-configurator: &after_configurator
+  depends_on:
+    configurator:
+      condition: service_completed_successfully
+
+services:
+  # Writes the database and Redis addresses into the shared site config, then exits.
+  configurator:
+    <<: *app
+    restart: on-failure:5
+    entrypoint: ["bash", "-ec"]
+    command:
+      - >
+        printf 'frappe\ncrm\nitpc_crm\n' > sites/apps.txt;
+        bench set-config -g db_host db;
+        bench set-config -gp db_port 3306;
+        bench set-config -g redis_cache redis://redis-cache:6379;
+        bench set-config -g redis_queue redis://redis-queue:6379;
+        bench set-config -g redis_socketio redis://redis-queue:6379;
+        bench set-config -gp socketio_port 9000;
+        bench set-config -g webserver_host backend;
+        bench set-config -gp webserver_port 8000;
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+
+  # Creates the site on the first deploy and migrates it on every later one, then exits.
+  migrate:
+    <<: [*app, *after_configurator]
+    restart: on-failure:3
+    environment:
+      SITE_NAME: ${SITE_NAME:?Set SITE_NAME to the CRM domain, for example crm.islandtimepoolcare.com}
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD for the Administrator login}
+    entrypoint: ["bash", "-ec"]
+    command:
+      - |
+        if [[ -d "sites/$$SITE_NAME" ]]; then
+          bench --site "$$SITE_NAME" migrate
+        else
+          bench new-site "$$SITE_NAME" \
+            --mariadb-user-host-login-scope='%' \
+            --db-root-username=root --db-root-password="$$DB_ROOT_PASSWORD" \
+            --admin-password="$$ADMIN_PASSWORD" \
+            --install-app crm --install-app itpc_crm \
+            --set-default
+          bench --site "$$SITE_NAME" set-config host_name "https://$$SITE_NAME"
+          bench --site "$$SITE_NAME" enable-scheduler
+        fi
+
+  backend:
+    <<: [*app, *after_configurator]
+    environment:
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
+      GUNICORN_THREADS: ${GUNICORN_THREADS:-4}
+      GUNICORN_TIMEOUT: 120
+
+  frontend:
+    <<: *app
+    command: ["nginx-entrypoint.sh"]
+    stop_signal: SIGQUIT
+    stop_grace_period: 10s
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      NGINX_LISTEN_PORT: 8080
+      # Coolify's proxy terminates HTTPS. Passing its X-Forwarded-Proto on lets Frappe build https links,
+      # and lets Twilio's request signatures, which cover the https URL, be checked.
+      TRUST_UPSTREAM_FORWARDED_PROTO: "on"
+      FRAPPE_SITE_NAME_HEADER: ${SITE_NAME}
+      CLIENT_MAX_BODY_SIZE: 50m
+    depends_on:
+      - backend
+      - websocket
+
+  websocket:
+    <<: [*app, *after_configurator]
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+
+  queue-short:
+    <<: [*app, *after_configurator]
+    command: ["bench", "worker", "--queue", "short,default"]
+
+  queue-long:
+    <<: [*app, *after_configurator]
+    command: ["bench", "worker", "--queue", "long,default,short"]
+
+  scheduler:
+    <<: [*app, *after_configurator]
+    command: ["bench", "schedule"]
+
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - db-data:/var/lib/mysql
+
+  redis-cache:
+    image: redis:8.6-alpine
+    restart: unless-stopped
+
+  redis-queue:
+    image: redis:8.6-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-queue-data:/data
+
+volumes:
+  sites:
+  logs:
+  db-data:
+  redis-queue-data:
