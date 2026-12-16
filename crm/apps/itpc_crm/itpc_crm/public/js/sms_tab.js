@@ -170,8 +170,10 @@
       return
     }
     if (!stillShown()) return
+    // Keep what the user is writing: the text and the picture input with its chosen file.
     const draft = panel.querySelector('textarea')?.value || ''
-    panel.replaceChildren(messageList(thread), composer(rec, thread, draft))
+    const pictureInput = panel.querySelector('.itpc-sms-composer input[type="file"]')
+    panel.replaceChildren(messageList(thread), composer(rec, thread, draft, pictureInput))
     const list = panel.querySelector('.itpc-sms-messages')
     list.scrollTop = list.scrollHeight
     if (focusComposer) panel.querySelector('textarea')?.focus()
@@ -205,7 +207,7 @@
     return list
   }
 
-  function composer(rec, thread, draft) {
+  function composer(rec, thread, draft, pictureInput) {
     const box = el('div', { class: 'itpc-sms-composer' })
     if (!thread.enabled) {
       box.append(el('div', { class: 'itpc-sms-note', text: 'Texting is turned off in ITPC Phone Settings.' }))
@@ -222,7 +224,7 @@
 
     const textarea = el('textarea', { rows: '3', placeholder: 'Write a text…' })
     textarea.value = draft
-    const picture = el('input', { type: 'file', accept: 'image/*' })
+    const picture = pictureInput || el('input', { type: 'file', accept: 'image/*' })
     const send = el('button', { type: 'button', class: 'itpc-sms-send', text: 'Send' })
     const status = el('span', { class: 'itpc-sms-status' })
 

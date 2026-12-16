@@ -443,12 +443,15 @@ class Importer:
 		record = self.target(message)
 		if not record:
 			return
-		if self.frappe.find("SMS Message", {"external_id": message["id"]}):
+		attachments = message.get("attachments") or []
+		name = self.frappe.find("SMS Message", {"external_id": message["id"]})
+		if name:
 			self.report.skipped["texts"] += 1
+			# A run stopped by a failed download left the text without some of its pictures.
+			self.import_attachments(message["id"], name, attachments)
 			return
 		incoming = message.get("direction") == "inbound"
 		phone = self.phone_of_contact.get(message["contactId"])
-		attachments = message.get("attachments") or []
 		name = self.frappe.insert(
 			"SMS Message",
 			{
@@ -464,9 +467,16 @@ class Importer:
 				"reference_name": record[1],
 			},
 		)
+		self.import_attachments(message["id"], name, attachments)
+
+	def import_attachments(self, message_id: str, name: str, attachments: list[str]) -> None:
+		"""Attaches each picture of a text that is not yet attached to it, private."""
 		for index, url in enumerate(attachments):
 			# The file name GoHighLevel stored, prefixed so two texts' "image.jpg" stay apart.
-			file_name = f"{message['id']}-{index + 1}-{Path(urlparse(url).path).name}"
+			file_name = f"{message_id}-{index + 1}-{Path(urlparse(url).path).name}"
+			attached = {"attached_to_doctype": "SMS Message", "attached_to_name": name, "file_name": file_name}
+			if self.frappe.find("File", attached):
+				continue
 			if self.frappe.dry_run:
 				self.frappe.attach("SMS Message", name, file_name, b"")
 				continue
