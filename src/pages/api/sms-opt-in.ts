@@ -1,8 +1,7 @@
 import type { APIRoute } from 'astro';
-import { randomInt } from 'node:crypto';
 import { settings } from '../../lib/content';
 import { recaptcha } from '../../lib/recaptcha';
-import { sendToTeam } from '../../lib/mail';
+import { sendToCrm } from '../../lib/crm';
 import { smsConsent, usMobile } from '../../lib/smsConsent';
 
 export const prerender = false;
@@ -13,8 +12,8 @@ const json = (status: number, body: object) =>
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 
-// Records an SMS sign-up. There is no database: the consent record is emailed to the team (LEAD_TO), with the time, the
-// number, each choice and the exact wording shown, so it can be kept as proof of opt-in.
+// Records an SMS sign-up as a Frappe CRM lead. Its note is the consent record: the time, the number, each choice and the
+// exact wording shown, kept as proof of opt-in.
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   let form: FormData;
   try {
@@ -40,13 +39,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json(403, { error: 'captcha' });
   }
 
-  const reference = `ITPC-SMS-${String(randomInt(0, 100_000)).padStart(5, '0')}`;
   const formatted = `(${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}`;
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress;
-  const sent = await sendToTeam('SMS opt-in form', {
-    subject: `SMS opt-in ${reference}: ${formatted}`,
-    text: [
-      `Reference: ${reference}`,
+  // The form asks only for a number, and a CRM lead needs a first name, so the number stands in for it.
+  const sent = await sendToCrm('SMS opt-in form', { first_name: formatted, mobile_no: `+1${phone}` }, {
+    title: 'SMS opt-in consent',
+    lines: [
       `Received: ${new Date().toISOString()}`,
       `Mobile number: ${formatted} (+1${phone})`,
       `Marketing messages: ${marketing ? 'YES' : 'no'}`,
@@ -62,9 +60,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       `[x] ${smsConsent.terms}`,
       smsConsent.rates,
       smsConsent.stopHelp,
-    ].join('\n'),
+    ],
   });
-  if (sent === 'not_configured') return json(503, { error: 'not_configured' });
-  if (sent === 'failed') return json(502, { error: 'send_failed' });
-  return json(200, { ok: true, reference });
+  if (!sent.ok) return json(sent.error === 'not_configured' ? 503 : 502, { error: sent.error === 'not_configured' ? 'not_configured' : 'send_failed' });
+  return json(200, { ok: true, reference: sent.lead });
 };

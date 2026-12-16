@@ -2,7 +2,7 @@
 
 Astro website for [islandtimepoolcare.com](https://www.islandtimepoolcare.com): weekly pool service, repairs, leak detection and renovations in the Northwest Houston area. The site exists to get a homeowner to request a free quote or call.
 
-Static pages served by the standalone Node adapter, page content stored as JSON in Git and edited in TinaCMS (drag to reorder sections, add, hide, delete). It ships as a Docker image that Coolify builds and runs on Contabo. Quote requests are emailed through Proton SMTP.
+Static pages served by the standalone Node adapter, page content stored as JSON in Git and edited in TinaCMS (drag to reorder sections, add, hide, delete). It ships as a Docker image that Coolify builds and runs on Contabo. Quote requests and SMS sign-ups go to Frappe CRM as leads.
 
 It started as a copy of the Island Life Custom Pools site, with the rules of the Site-Bootstrap-ADM template applied: site at the repository root, `/healthz` and `/build.json`, `SITE_URL` as a build variable, and no indexing until launch.
 
@@ -17,7 +17,7 @@ npm run check        # type check
 npm run build
 node scripts/test-site.mjs     # checks the built pages
 node scripts/test-blocks.mjs   # stress-tests the page builder; builds twice
-node scripts/test-sms-opt-in.mjs # checks what the SMS sign-up form and /api/sms-opt-in accept
+node scripts/test-forms.mjs    # runs both form endpoints against a stand-in Frappe CRM
 ```
 
 ## Content
@@ -33,7 +33,7 @@ A save in Tina rebuilds the site. If the build catches a mistake the live site k
 
 ## Quote form
 
-Posts to `/api/quote` and emails the lead through Proton SMTP. Runtime variables in Coolify: `SMTP_USER` (the address that owns the token), `SMTP_TOKEN`, `LEAD_TO` (comma-separated); `SMTP_HOST` and `SMTP_PORT` default to `smtp.protonmail.ch` and `587`. Without them the route returns 503 and the visitor sees the call-us message. Use a separate SMTP token for this site. After a send the visitor goes to `/thank-you/`. A hidden `website` field is the spam trap; reCAPTCHA v3 turns on when both the site key (Site settings) and `RECAPTCHA_SECRET` are set. The site launches only after a real lead email has arrived.
+Posts to `/api/quote`, which creates a CRM Lead in Frappe CRM (source Website) with a note holding the service, ZIP code and message. The SMS sign-up page (`/sms-opt-in/`) posts to `/api/sms-opt-in`, which creates a lead whose note is the consent record. Runtime variables in Coolify: `FRAPPE_URL` (the CRM's https address), `FRAPPE_API_KEY` and `FRAPPE_API_SECRET` (an API user's keys, with permission to create CRM Lead and FCRM Note). Without them the routes return 503; if Frappe refuses, they return 502. Either way the visitor sees the error message and nothing is sent anywhere else. After a send the visitor goes to `/thank-you/`. A hidden `website` field is the spam trap; reCAPTCHA v3 turns on when both the site key (Site settings) and `RECAPTCHA_SECRET` are set. The site launches only after a real lead has arrived in the CRM.
 
 ## Deploy
 

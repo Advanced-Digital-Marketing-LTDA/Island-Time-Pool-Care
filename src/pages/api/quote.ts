@@ -1,8 +1,7 @@
 import type { APIRoute } from 'astro';
-import { randomInt } from 'node:crypto';
 import { interests, settings } from '../../lib/content';
 import { recaptcha } from '../../lib/recaptcha';
-import { sendToTeam } from '../../lib/mail';
+import { sendToCrm } from '../../lib/crm';
 
 export const prerender = false;
 
@@ -48,23 +47,12 @@ export const POST: APIRoute = async ({ request }) => {
     return json(403, { error: 'captcha' });
   }
 
-  // No database: the reference is a short random code shown to the visitor and included in the email subject.
-  const reference = `ITPC-${String(randomInt(0, 100_000)).padStart(5, '0')}`;
-  const sent = await sendToTeam('Quote form', {
-    replyTo: { name: q.name, address: q.email },
-    subject: `Quote request ${reference}: ${q.interest}`,
-    text: [
-      `Reference: ${reference}`,
-      `Name: ${q.name}`,
-      `Phone: ${q.phone}`,
-      `Email: ${q.email}`,
-      `Zip: ${q.zip}`,
-      `Interested in: ${q.interest}`,
-      '',
-      q.message || '(no message)',
-    ].join('\n'),
+  // The CRM lead's name (for example CRM-LEAD-2026-00042) is the reference.
+  const [first, ...rest] = q.name.split(/\s+/);
+  const sent = await sendToCrm('Quote form', { first_name: first, last_name: rest.join(' '), email: q.email, mobile_no: q.phone }, {
+    title: `Quote request: ${q.interest}`,
+    lines: [`Interested in: ${q.interest}`, `ZIP code: ${q.zip}`, '', q.message || '(no message)'],
   });
-  if (sent === 'not_configured') return json(503, { error: 'not_configured' });
-  if (sent === 'failed') return json(502, { error: 'send_failed' });
-  return json(200, { ok: true, reference });
+  if (!sent.ok) return json(sent.error === 'not_configured' ? 503 : 502, { error: sent.error === 'not_configured' ? 'not_configured' : 'send_failed' });
+  return json(200, { ok: true, reference: sent.lead });
 };
