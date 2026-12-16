@@ -26,7 +26,7 @@ try {
   // The form on the page sends exactly the fields the endpoint reads, and no box starts checked.
   const html = readFileSync(new URL('dist/client/sms-opt-in/index.html', site), 'utf8');
   const form = html.match(/<form class="estimate-form sms-form"[\s\S]*?<\/form>/)[0];
-  assert.deepEqual([...form.matchAll(/\bname="([^"]+)"/g)].map((m) => m[1]).sort(), ['marketing', 'phone', 'terms', 'transactional', 'website']);
+  assert.deepEqual([...form.matchAll(/\bname="([^"]+)"/g)].map((m) => m[1]).sort((a, b) => a.localeCompare(b)), ['marketing', 'phone', 'terms', 'transactional', 'website']);
   for (const [box] of form.matchAll(/<input[^>]*type="checkbox"[^>]*>/g)) assert.doesNotMatch(box, /\bchecked\b/, `A consent box starts checked: ${box}`);
 
   // Accepted: either message type alone, or both, with a 10-digit number or one with a leading 1.

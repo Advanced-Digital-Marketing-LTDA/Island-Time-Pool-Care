@@ -44,7 +44,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   // Checked after the cheap field checks and before anything is sent. Off until both the secret (Coolify) and the site key (Site settings) are set.
   const { RECAPTCHA_SECRET } = process.env;
-  if (RECAPTCHA_SECRET && settings.recaptchaSiteKey && (await recaptcha(RECAPTCHA_SECRET, String(form.get('g-recaptcha-response') ?? ''), 'quote', 'Quote form')) === 'rejected') {
+  if (RECAPTCHA_SECRET && settings.recaptchaSiteKey && (await recaptcha(RECAPTCHA_SECRET, v('g-recaptcha-response'), 'quote', 'Quote form')) === 'rejected') {
     return json(403, { error: 'captcha' });
   }
 

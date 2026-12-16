@@ -26,7 +26,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Honeypot: real visitors never see this field. Answer "ok" so bots don't retry.
   if (form.get('website')) return json(200, { ok: true, reference: 'ITPC-SMS-RECEIVED' });
 
-  const phone = usMobile(String(form.get('phone') ?? ''));
+  // A file upload in place of a text field counts as empty.
+  const text = (key: string) => { const value = form.get(key); return typeof value === 'string' ? value : ''; };
+  const phone = usMobile(text('phone'));
   const marketing = form.get('marketing') === 'yes';
   const transactional = form.get('transactional') === 'yes';
   const terms = form.get('terms') === 'yes';
@@ -34,7 +36,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!phone || !(marketing || transactional) || !terms) return json(400, { error: 'invalid' });
 
   const { RECAPTCHA_SECRET } = process.env;
-  if (RECAPTCHA_SECRET && settings.recaptchaSiteKey && (await recaptcha(RECAPTCHA_SECRET, String(form.get('g-recaptcha-response') ?? ''), 'sms_opt_in', 'SMS opt-in form')) === 'rejected') {
+  if (RECAPTCHA_SECRET && settings.recaptchaSiteKey && (await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'sms_opt_in', 'SMS opt-in form')) === 'rejected') {
     return json(403, { error: 'captcha' });
   }
 
