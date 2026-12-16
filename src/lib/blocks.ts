@@ -4,6 +4,7 @@ export const blockNames = [
   'hero', 'about', 'showcase', 'reviews', 'process', 'quoteForm',
   'pageHero', 'overview', 'feature', 'collection', 'callToAction', 'heading', 'postList',
   'panorama', 'spotlight', 'trust', 'splitHero', 'faq', 'prose', 'areas',
+  'inclusions', 'services', 'difference',
 ] as const;
 export type BlockName = (typeof blockNames)[number];
 

@@ -13,6 +13,7 @@ const prefix = homePrefix(Astro.url);
 const legal = footer.nav.filter((item) => /privacy/i.test(item.href));
 const links = footer.nav.filter((item) => !legal.includes(item));
 // On a page with its own quote form, "#quote" stays on the page.
+const quoteHref = hasQuote ? '#quote' : `${prefix}#quote`;
 const target = (href: string) => (hasQuote && href === '#quote' ? href : linkTo(Astro.url, href));
 // The social links show as logos; a label that matches none of them stays a text link.
 const glyph = (label: string) => (['google', 'facebook', 'instagram', 'houzz'] as const).find((name) => label.toLowerCase().includes(name));
@@ -36,8 +37,15 @@ const glyph = (label: string) => (['google', 'facebook', 'instagram', 'houzz'] a
       </ul>
     </div>
     <nav aria-label="Footer navigation">
+      {footer.exploreTitle && <h2 class="footer__heading">{footer.exploreTitle}</h2>}
       {links.map((item) => <a href={target(item.href)}>{item.label}</a>)}
     </nav>
+    <div class="footer__reach">
+      {footer.contactTitle && <h2 class="footer__heading">{footer.contactTitle}</h2>}
+      <a href={phoneHref}>{phone}</a>
+      <a href={quoteHref}>{settings.menuCta}</a>
+      {footer.areasNote && <p>{footer.areasNote}</p>}
+    </div>
     {footer.hours.length > 0 && <div class="footer__hours">
       <span>{footer.hoursTitle}</span>
       <p>{footer.hours.map((row, index) => <Fragment>{index > 0 && <Fragment>{' '}<br /></Fragment>}{row.days}{' '}<strong>{row.time}</strong></Fragment>)}</p>

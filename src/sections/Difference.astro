@@ -1,0 +1,27 @@
+---
+import { responsive } from '../lib/assets';
+import Lines from '../components/Lines.astro';
+
+// Why choose us: a rounded photo beside a heading and a ruled list of reasons.
+interface Point { title?: string; text?: string }
+interface Props { image?: string; imageAlt?: string; label?: string; title?: string; points?: Point[]; anchor?: string; headingId: string }
+const { image = '', imageAlt = '', label = '', title = '', points = [], anchor, headingId } = Astro.props;
+---
+<section class:list={['difference section', { 'difference--text': !image }]} id={anchor || undefined} aria-labelledby={headingId}>
+  <div class="page-shell difference__grid">
+    {image && (
+      <figure class="difference__image">
+        <img {...responsive(image, '(min-width: 1024px) 50vw, 100vw')} alt={imageAlt} loading="lazy" decoding="async" />
+      </figure>
+    )}
+    <div class="difference__copy">
+      {label && <p class="section-label">{label}</p>}
+      <h2 id={headingId}><Lines text={title} /></h2>
+      {points.length > 0 && (
+        <ul>
+          {points.map((point) => <li><strong>{point.title}</strong><span>{point.text}</span></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>

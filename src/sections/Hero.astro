@@ -5,13 +5,13 @@ import CallLink from '../components/CallLink.astro';
 import { escapeHtml, reviewUrl } from '../lib/content';
 
 interface Props {
-  image?: string; imageAlt?: string; video?: string; videoMobile?: string; videoPoster?: string; kicker?: string; line1?: string; line2?: string; line3?: string; intro?: string;
+  image?: string; imageAlt?: string; mark?: string; video?: string; videoMobile?: string; videoPoster?: string; kicker?: string; line1?: string; line2?: string; line3?: string; intro?: string;
   cta?: string; ctaHref?: string; scrollLabel?: string; scrollHref?: string; foot?: string[]; scrim?: boolean;
   trust?: { text?: string; highlight?: string; icon?: string; stars?: boolean; review?: boolean; image?: string; imageAlt?: string }[];
   anchor?: string; headingId: string;
 }
 const {
-  image = '', imageAlt = '', video = '', videoMobile = '', videoPoster = '', kicker = '', line1 = '', line2 = '', line3 = '', intro = '', cta = '', ctaHref = '#quote',
+  image = '', imageAlt = '', mark = '', video = '', videoMobile = '', videoPoster = '', kicker = '', line1 = '', line2 = '', line3 = '', intro = '', cta = '', ctaHref = '#quote',
   scrollLabel = '', scrollHref = '', foot = [], scrim = false, trust = [], anchor, headingId,
 } = Astro.props;
 const heroImage = image && !video ? await lcpImage(image) : {};
@@ -31,6 +31,7 @@ const poster = video && (videoPoster || image) ? (await lcpImage(videoPoster || 
   )}
   <div class="hero__veil" aria-hidden="true"></div>
   <div class="hero__content page-shell" style="transform: translate3d(0px, 0px, 0px); opacity: 1;">
+    {mark && <img class="hero__mark" src={mark} alt="" width="88" height="85" />}
     <p class="hero__kicker">{kicker}</p>
     <h1 id={headingId} class="hero__title">
       <span>{line1}</span>{' '}

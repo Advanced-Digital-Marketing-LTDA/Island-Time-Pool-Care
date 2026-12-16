@@ -66,6 +66,7 @@ const block = (name: (typeof blockNames)[number], label: string, fields: Fields,
 const templates = [
   block('hero', 'Hero: full-width photo', [
     image('image', 'Photo'), str('imageAlt', 'Photo description'),
+    image('mark', 'Small logo mark above the heading (optional)'),
     str('video', 'Background video (optional)', 'The file name in public/videos, for example "/videos/hero.mp4". Use a small H.264 MP4 with no sound: about 1080 pixels wide and under 4 MB.'),
     str('videoMobile', 'Smaller video for phones (optional)', 'For example "/videos/hero-mobile.mp4". About 540 pixels wide and under 2.5 MB.'),
     image('videoPoster', 'Still shown before the video loads, and when motion is reduced'),
@@ -169,6 +170,29 @@ const templates = [
     str('updated', 'Closing line', 'For example "Last updated: November 14, 2026".'),
   ]),
   block('areas', 'Service areas band', [], { anchor: 'areas' }),
+  block('inclusions', 'What’s included: list beside a photo', [
+    str('label', 'Small heading'), text('title', 'Heading', 'Press Enter to start a new line.'),
+    strings('paragraphs', 'Introduction', 'One paragraph per line.'),
+    items('items', 'Included items', 'title', [str('title', 'Title'), text('description', 'Description')], 'Shown as a list that opens one item at a time. The first item starts open.'),
+    image('image', 'Photo'), str('imageAlt', 'Photo description'),
+    image('mark', 'Logo mark in the round stamp (optional)'), text('stamp', 'Round stamp text (optional)', 'Press Enter to start a new line. Leave empty for no stamp.'),
+    text('caption', 'Caption beside the photo (optional)', 'Press Enter to start a new line.'),
+    str('cta', 'Button label (optional)'), href('ctaHref', 'Button link'),
+  ], { ctaHref: '#quote' }),
+  block('services', 'Service tiles on the navy band', [
+    str('label', 'Small heading'), text('title', 'Heading', 'Press Enter to start a new line.'), text('intro', 'Introduction'),
+    items('items', 'Services', 'title', [
+      str('title', 'Service name'), image('image', 'Photo'), str('imageAlt', 'Photo description'),
+      str('href', 'Page this tile opens (optional)', 'For example "/weekly-pool-maintenance/". Leave empty and the tile opens a window with the text below.'),
+      text('description', 'Window text', 'Shown in the window when the tile has no page.'), text('note', 'Window highlight', 'A short second paragraph under the highlight label.'),
+    ], 'The first three tiles sit in one row on wide screens and the rest in a row of two.'),
+    str('noteLabel', 'Highlight label in the window'), str('quoteLabel', 'Quote link label in the window'), href('quoteHref', 'Quote link'),
+  ], { quoteHref: '#quote' }),
+  block('difference', 'Why choose us: photo and reasons', [
+    image('image', 'Photo'), str('imageAlt', 'Photo description'), str('label', 'Small heading'),
+    text('title', 'Heading', 'Press Enter to start a new line.'),
+    items('points', 'Reasons', 'title', [str('title', 'Title'), text('text', 'Text')]),
+  ]),
 ];
 
 export default defineConfig({
@@ -184,6 +208,7 @@ export default defineConfig({
         image('logo', 'Logo'),
         image('ogImage', 'Link preview image', 'The photo shown when a page is shared in a message or on social media.'),
         str('phone', 'Phone (as shown)'),
+        str('topbar', 'Top bar text', 'Short line in the navy bar above the header, beside the phone number. Leave empty for no bar.'),
         str('phoneHref', 'Phone link', 'The tel: link, for example tel:+18323044099.'),
         str('gtmId', 'Google Tag Manager ID', 'For example GTM-XXXXXXX. The tag is added to every page. Leave empty for no tag.'),
         str('recaptchaSiteKey', 'reCAPTCHA site key', 'The public key of a reCAPTCHA v3 site (it starts with 6L). Turns on spam protection for the quote form; the private key is the RECAPTCHA_SECRET variable in Coolify. Leave empty for no reCAPTCHA.'),
@@ -196,7 +221,9 @@ export default defineConfig({
         group('footer', 'Footer', [
           str('blurbLine1', 'Tagline, first line'),
           str('blurbLine2', 'Tagline, second line'),
+          str('exploreTitle', 'Footer links heading'),
           links('nav', 'Footer links'),
+          str('contactTitle', 'Contact column heading', 'Shown over the phone number, the quote link and the line under the service areas.'),
           str('areasTitle', 'Service areas heading'),
           text('areasNote', 'Line under the service areas', 'Shown under the service areas section, for example that you serve the Northwest Houston area.'),
           items('areas', 'Service areas', 'name', [str('name', 'City'), str('href', 'City page (optional)', 'For example "/pool-service-cypress/". The area becomes a link in the service areas sections and the footer. Leave empty for an area without its own page.')]),

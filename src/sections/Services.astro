@@ -1,0 +1,101 @@
+---
+import { responsive } from '../lib/assets';
+import Icon from '../components/Icon.astro';
+import Lines from '../components/Lines.astro';
+
+// Photo tiles, one per service, on the navy band. A tile with a page links to it; a tile without one opens a window
+// with the service's description and a link to the quote form.
+interface Service { title?: string; image?: string; imageAlt?: string; href?: string; description?: string; note?: string }
+interface Props {
+  label?: string; title?: string; intro?: string; items?: Service[]; noteLabel?: string; quoteLabel?: string; quoteHref?: string;
+  anchor?: string; headingId: string;
+}
+const {
+  label = '', title = '', intro = '', items = [], noteLabel = '', quoteLabel = '', quoteHref = '#quote', anchor, headingId,
+} = Astro.props;
+const number = (index: number) => String(index + 1).padStart(2, '0');
+const total = number(items.length - 1);
+const hasDialog = items.some((item) => !item.href);
+---
+<section class="services section" id={anchor || undefined} aria-labelledby={headingId}>
+  <div class="services__water" aria-hidden="true"></div>
+  <div class="page-shell">
+    <div class="services__heading">
+      <div>
+        {label && <p class="section-label">{label}</p>}
+        <h2 id={headingId}><Lines text={title} /></h2>
+      </div>
+      {intro && <p>{intro}</p>}
+    </div>
+    <ul class="services__grid">
+      {items.map((item, index) => {
+        const inner = (
+          <Fragment>
+            {item.image && <img {...responsive(item.image, '(min-width: 1024px) 33vw, 100vw')} alt={item.imageAlt || ''} loading="lazy" decoding="async" />}
+            <span class="service-tile__shade" aria-hidden="true"></span>
+            <span class="service-tile__number" aria-hidden="true">{number(index)}</span>
+            <span class="service-tile__title">{item.title}<span class="service-tile__arrow" aria-hidden="true"><Icon name="arrow-up-right" size={18} strokeWidth={2} /></span></span>
+          </Fragment>
+        );
+        return (
+          <li class="service-tile">
+            {item.href
+              ? <a class="service-tile__link" href={item.href}>{inner}</a>
+              : <button class="service-tile__link" type="button" data-service={index} aria-haspopup="dialog">{inner}</button>}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  {hasDialog && (
+    <dialog class="service-dialog" aria-label={title} data-lenis-prevent>
+      <button class="service-dialog__close" type="button" aria-label="Close"><Icon name="x" size={22} strokeWidth={1.8} /></button>
+      {items.map((item, index) => !item.href && (
+        <div class="service-dialog__grid" data-panel={index} hidden>
+          {item.image && <img {...responsive(item.image, '(min-width: 800px) 45vw, 100vw')} alt={item.imageAlt || ''} loading="lazy" decoding="async" />}
+          <div class="service-dialog__copy">
+            <p class="service-dialog__step">Service {number(index)} of {total}</p>
+            <h3>{item.title}</h3>
+            {item.description && <p>{item.description}</p>}
+            {item.note && (
+              <div class="service-dialog__note">
+                {noteLabel && <strong>{noteLabel}</strong>}
+                <p>{item.note}</p>
+              </div>
+            )}
+            {quoteLabel && <a class="text-link service-dialog__quote" href={quoteHref}>{quoteLabel}<Icon name="arrow-right" size={18} strokeWidth={1.8} /></a>}
+          </div>
+        </div>
+      ))}
+    </dialog>
+  )}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.services').forEach((section) => {
+    const dialog = section.querySelector<HTMLDialogElement>('.service-dialog');
+    if (!dialog) return;
+    const panels = dialog.querySelectorAll<HTMLElement>('[data-panel]');
+    const closeButton = dialog.querySelector<HTMLButtonElement>('.service-dialog__close')!;
+    section.querySelectorAll<HTMLButtonElement>('button[data-service]').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== tile.dataset.service; });
+        const heading = dialog.querySelector<HTMLElement>(`[data-panel="${tile.dataset.service}"] h3`);
+        if (heading) dialog.setAttribute('aria-label', heading.textContent ?? '');
+        dialog.showModal();
+        document.documentElement.classList.add('has-dialog');
+        closeButton.focus();
+      });
+    });
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => document.documentElement.classList.remove('has-dialog'));
+    // A click on the dimmed backdrop (outside the window) closes it.
+    dialog.addEventListener('click', (event) => {
+      const box = dialog.getBoundingClientRect();
+      const { clientX: x, clientY: y } = event;
+      if (x < box.left || x > box.right || y < box.top || y > box.bottom) dialog.close();
+    });
+    dialog.querySelectorAll('.service-dialog__quote').forEach((link) => link.addEventListener('click', () => dialog.close()));
+  });
+</script>

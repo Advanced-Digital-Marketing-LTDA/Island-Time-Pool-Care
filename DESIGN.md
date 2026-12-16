@@ -1,20 +1,26 @@
 # Design
 
-Inherited from the Island Life Custom Pools site (ruled lists instead of cards, one button system, square-cornered sections), recolored for Island Time Pool Care.
+The Island Time design: navy and aqua with a sunset gradient, rounded photos, pill buttons. The design layer is `src/styles/theme.css`, loaded after `app.css`; it restyles the shared sections without changing their markup.
 
 ## Color
-Tokens live in `:root` in `src/styles/index.css`.
-- Navy `#03135E` (`--brand-ink`): text, dark bands, the primary button on light surfaces.
-- Orange `#F5A623` (`--brand-orange`): the primary button on dark surfaces and the accent word in the hero headline.
-- Teal `#0686B5` (`--brand-blue`): accents on large headings. White or navy text on this teal fails 4.5:1, so it is never small text.
-- Derived from the three: a darker teal `#05729A` for accent text and hover, light tints for bands and hairlines.
+Tokens live in `:root` in `src/styles/theme.css`.
+- Navy `--p-navy` and deep navy `--p-navy-deep`: headings, the top bar, the footer, the navy button.
+- Aqua `--p-aqua`, `--p-aqua-dark` and `--p-aqua-pale`: small labels, rules, links and soft fills.
+- Sunset to sun gradient (`--sunset-gradient`): the main button, the quote band and the closing band of inner pages.
+- Navy gradient (`--navy-gradient`): the services band and the title band of inner pages.
+- Paper `--p-paper` for page backgrounds, ink `--p-ink` and `--p-ink-soft` for body text.
 
 ## Typography
-Montserrat (variable, self-hosted) for headings (700) and body (400).
+Montserrat (variable, self-hosted) for headings, labels and buttons; Source Sans (self-hosted, 400/600/700) for body text. Hero and page titles are heavy (800); the hero title is uppercase with the accent line in sun yellow.
 
 ## Shape and surfaces
-One button system: 52px tall, 0.35em radius. Navy with white text on light surfaces (`.button--dark`), orange with navy text on dark ones (`.button--light`). The header is always solid white-cream because the logo is navy.
+Pill buttons, 52px tall: the sunset gradient with navy text is the main action; navy with white text is the quieter one. Photos and cards round at 18px or 28px. The fixed header is a navy top bar (text and phone number) over a white bar with the logo, menu and quote button.
+
+## Sections built for this design
+- `inclusions`: heading, paragraphs and a one-open-at-a-time list beside a framed photo with a round stamp.
+- `services`: photo tiles on the navy band; a tile links to its page or opens a window with the service text and a quote link.
+- `difference`: a rounded photo beside a ruled list of reasons.
 
 ## Rules
 - One label per intent: quote actions say "Get a free quote" (compact header says "Free quote").
-- No invented facts, metrics, logos, awards or photography.
+- No invented facts, metrics, logos, awards, reviews or photography.
