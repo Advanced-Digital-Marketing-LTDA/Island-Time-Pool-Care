@@ -16,7 +16,7 @@ export const smsConsent = {
   submit: 'Yes, Sign Me Up!',
   rates: 'Msg & data rates may apply. Message frequency varies by subscription type. You are not required to consent as a condition of purchase.',
   stopHelp: `Reply STOP to opt out of any or all messages at any time. Reply HELP for help or contact us at ${phone}.`,
-  confirmation: `You’re signed up. ${name} will send the text messages you chose to the number you entered. Reply STOP to opt out or HELP for help at any time.`,
+  confirmation: `Thanks. We received your sign-up for text messages from ${name}, for the message types you chose. Reply STOP to opt out or HELP for help at any time.`,
 };
 
 // A US mobile number as ten digits, with or without the leading 1. Anything else is not a number we can text.
