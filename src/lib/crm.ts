@@ -33,7 +33,7 @@ export async function sendToCrm(logLabel: string, lead: CrmLead, note: { title: 
   let name = '';
   try {
     name = await create('CRM Lead', { ...lead, status: 'New', source: 'Website' });
-    const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     await create('FCRM Note', {
       title: note.title,
       content: note.lines.map((line) => `<p>${escape(line) || '<br>'}</p>`).join(''),
@@ -42,7 +42,8 @@ export async function sendToCrm(logLabel: string, lead: CrmLead, note: { title: 
     });
     return { ok: true, lead: name };
   } catch (err) {
-    console.error(`${logLabel}: Frappe CRM ${name ? `lead ${name} was created but its note failed` : 'lead was not created'}:`, err instanceof Error ? err.message : 'unknown error');
+    const what = name ? `lead ${name} was created but its note failed` : 'lead was not created';
+    console.error(`${logLabel}: Frappe CRM ${what}:`, err instanceof Error ? err.message : 'unknown error');
     return { ok: false, error: 'failed' };
   }
 }
