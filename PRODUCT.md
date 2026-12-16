@@ -24,7 +24,7 @@ Owner operated; reliable, hands on service. Weekly pool maintenance, commercial 
 
 ## Operating Context
 
-Phone (346) 536-9395. The company's current site is a Duda site at islandtimepoolcare.com; this site replaces it. No address, hours, social links or founding year are published yet.
+Phone (832) 304-4099 (the main number; (346) 536-9395 is being retired). The company's current site is a Duda site at islandtimepoolcare.com; this site replaces it. No address, hours, social links or founding year are published yet.
 
 ## Brand Commitments
 
