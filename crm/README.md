@@ -13,7 +13,7 @@ Frappe CRM v16.9.0 with `itpc_crm`, a Frappe app that adds two-way texting on th
 
 1. New resource, Docker Compose, this repository, base directory `/crm`, compose file `compose.yaml`.
 2. Set the variables in `.env.example`.
-3. Give only the `frontend` service a domain, on port 8080: `https://crm.islandtimepoolcare.com:8080`.
+3. Give only the `frontend` service a domain: enter `https://crm.islandtimepoolcare.com:8080` in its Domains field. The `:8080` tells Coolify's proxy which container port to send to; people still open `https://crm.islandtimepoolcare.com` on port 443.
 4. Deploy. `migrate` creates the site on the first run and runs `bench migrate` on each later deploy.
 
 The stack has its own Coolify network and volumes (`sites`, `logs`, `db-data`, `redis-queue-data`) and publishes no ports. MariaDB and Redis are reachable only inside it. Other Coolify resources are not touched.

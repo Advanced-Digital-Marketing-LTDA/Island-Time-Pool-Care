@@ -156,14 +156,20 @@
   }
 
   async function render(rec, focusComposer = false) {
+    const target = panel
+    // A reply that comes back after the user has moved to another record belongs to no panel on screen.
+    const stillShown = () => {
+      const now = record()
+      return target && panel === target && now?.doctype === rec.doctype && now?.name === rec.name
+    }
     let thread
     try {
       thread = await api('get_thread', { reference_doctype: rec.doctype, reference_name: rec.name }, 'GET')
     } catch (error) {
-      if (panel) panel.replaceChildren(el('div', { class: 'itpc-sms-error', text: error.message }))
+      if (stillShown()) panel.replaceChildren(el('div', { class: 'itpc-sms-error', text: error.message }))
       return
     }
-    if (!panel) return
+    if (!stillShown()) return
     const draft = panel.querySelector('textarea')?.value || ''
     panel.replaceChildren(messageList(thread), composer(rec, thread, draft))
     const list = panel.querySelector('.itpc-sms-messages')

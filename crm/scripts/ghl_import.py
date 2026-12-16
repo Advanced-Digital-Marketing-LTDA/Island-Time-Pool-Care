@@ -9,7 +9,8 @@ What moves, in this order:
   tags                   -> tags on the lead or deal
   custom field values    -> one note per record, "GoHighLevel custom fields"
   notes                  -> FCRM Note on the lead or deal
-  SMS history            -> SMS Message on the lead or deal (shows in the Texts tab)
+  SMS history            -> SMS Message on the lead or deal (shows in the Texts tab), pictures as
+                            private files on the text
   call history           -> CRM Call Log on the lead or deal (no recordings)
   SMS do-not-disturb     -> SMS Opt Out
 
@@ -39,6 +40,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import requests
@@ -182,6 +184,18 @@ class Frappe:
 		if self.dry_run or self.call("GET", f"/api/resource/{doctype}", params={"filters": json.dumps([["name", "=", name]])})["data"]:
 			return
 		self.insert(doctype, doc)
+
+	def attach(self, doctype: str, name: str, file_name: str, content: bytes) -> None:
+		"""Uploads a file and attaches it, private, to the record."""
+		self.created["File"] += 1
+		if self.dry_run:
+			return
+		self.call(
+			"POST",
+			"/api/method/upload_file",
+			files={"file": (file_name, content)},
+			data={"doctype": doctype, "docname": name, "is_private": 1},
+		)
 
 	def add_tag(self, doctype: str, name: str, tag: str) -> None:
 		if self.dry_run:
@@ -434,7 +448,8 @@ class Importer:
 			return
 		incoming = message.get("direction") == "inbound"
 		phone = self.phone_of_contact.get(message["contactId"])
-		self.frappe.insert(
+		attachments = message.get("attachments") or []
+		name = self.frappe.insert(
 			"SMS Message",
 			{
 				"external_id": message["id"],
@@ -444,11 +459,20 @@ class Importer:
 				"from_number": phone if incoming else self.business_number,
 				"to_number": self.business_number if incoming else phone,
 				"body": message.get("body"),
-				"num_media": len(message.get("attachments") or []),
+				"num_media": len(attachments),
 				"reference_doctype": record[0],
 				"reference_name": record[1],
 			},
 		)
+		for index, url in enumerate(attachments):
+			# The file name GoHighLevel stored, prefixed so two texts' "image.jpg" stay apart.
+			file_name = f"{message['id']}-{index + 1}-{Path(urlparse(url).path).name}"
+			if self.frappe.dry_run:
+				self.frappe.attach("SMS Message", name, file_name, b"")
+				continue
+			response = requests.get(url, timeout=60)
+			response.raise_for_status()
+			self.frappe.attach("SMS Message", name, file_name, response.content)
 
 	def import_call(self, message: dict) -> None:
 		record = self.target(message)
