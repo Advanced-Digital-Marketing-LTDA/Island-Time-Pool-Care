@@ -1035,7 +1035,7 @@
 .areas h2 { font-size: var(--fs-h2); letter-spacing: 0; line-height: 1.15; }
 .areas__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin: 28px 0 0; padding: 0; border-bottom: 1px solid var(--primitive-line); list-style: none; }
 .areas__list li { border-top: 1px solid var(--primitive-line); }
-.areas__list > li > a, .areas__list > li > span { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; }
+.areas__list > li > a, .areas__list > li > span { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; }
 .areas__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .areas__list small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; opacity: .78; }
 .areas__list--summaries > li > a, .areas__list--summaries > li > span { padding: 16px 0; }
@@ -1137,7 +1137,6 @@
 /* Tap targets: 44px minimum for links that sit alone on a line */
 .inner-hero__breadcrumb a, .footer__credits a, .service-row h3 a { display: inline-flex; min-height: 44px; align-items: center; }
 .footer__credit a { padding-block: 6px; }
-.areas__list > li > a, .areas__list > li > span { min-height: 48px; }
 
 /* Content lists and article bodies read in the body face; Michroma stays for headings and labels */
 .inner-considerations li, .article-body :is(li, td, th, dd), .faq__answer :is(li, span) { font-family: "Montserrat", "Montserrat Fallback", sans-serif; }
