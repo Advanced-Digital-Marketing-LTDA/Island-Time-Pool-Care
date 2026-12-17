@@ -56,7 +56,7 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .section-label--light { color: var(--p-sun); }
 
 /* Buttons: pills. The sunset gradient is the main action everywhere; navy is the quieter one on light surfaces. */
-.button { gap: 14px; border-radius: 999px; padding: 14px 26px; font-family: var(--head-font); font-size: 0.88rem; font-weight: 700; transition: box-shadow 0.2s ease-out, background-color 0.2s ease-out; }
+.button { gap: 14px; border-radius: 999px; padding: 14px 26px; font-family: var(--head-font); font-size: 0.88rem; font-weight: 700; background-origin: border-box; transition: box-shadow 0.2s ease-out, background-color 0.2s ease-out; }
 .button__wash { display: none; }
 .button--light, .button--light:hover, .button--light:focus-visible { border-color: transparent; background: var(--sunset-gradient); color: var(--p-navy); box-shadow: 0 12px 30px rgb(245 173 93 / 0.2); }
 .button--light:hover { box-shadow: 0 16px 36px rgb(245 173 93 / 0.3); }
@@ -259,8 +259,6 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .estimate__intro h2 em { color: var(--p-navy); }
 .estimate__intro > p:not(.section-label):not(.estimate__discount) { max-width: 58ch; margin-top: 18px; font-size: 1.05rem; line-height: 1.65; }
 .estimate__contact span { font-family: var(--head-font); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.14em; }
-.estimate__contact a { font-family: var(--head-font); font-size: 1.15rem; font-weight: 700; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
-.estimate__contact a:hover { text-decoration-color: currentColor; }
 .estimate__form-wrap { border-radius: var(--radius-lg); padding: clamp(20px, 4vw, 40px); background: var(--p-white); color: var(--p-ink); box-shadow: var(--shadow); }
 .estimate-form label > span { color: var(--p-navy); font-family: var(--head-font); font-size: 0.8rem; font-weight: 650; }
 .estimate-form input, .estimate-form select, .estimate-form textarea { border: 1px solid rgb(26 33 53 / 0.28); border-radius: var(--radius-sm); padding-inline: 14px; background: var(--p-paper); color: var(--p-ink); }
@@ -292,7 +290,6 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .gallery-cta h2 { margin-top: 16px; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 750; letter-spacing: -0.035em; }
 .gallery-cta h2 em { color: var(--p-navy); }
 .gallery-cta .button--light, .gallery-cta .button--light:hover, .gallery-cta .button--light:focus-visible { background: var(--p-navy); color: var(--p-white); box-shadow: none; }
-.gallery-cta__call { font-family: var(--head-font); font-size: 0.9rem; font-weight: 600; }
 
 /* Footer: deep navy, the logo on a white plate, column headings in sun yellow. */
 .footer { background: var(--p-navy-deep); color: var(--p-white); }
@@ -343,8 +340,6 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 
 /* Polish pass: one heading voice, equal weight for the phone and the quote, rounded photos everywhere. */
 
-/* Gradient pills paint under their transparent border too, so no off-color sliver shows at the edges. */
-.button { background-origin: border-box; }
 
 /* Headings on light surfaces share the navy and weight of the home page sections. */
 :is(.process__heading, .areas, .faq__intro, .inner-detail__copy, .blog-card__copy, .prose-page, .article-section, .article-takeaways, .article-related) :is(h2, h3) { color: var(--p-navy); }
@@ -376,7 +371,7 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .gallery-cta__call a:hover, .gallery-cta__call a:focus-visible { background: var(--p-navy); border-color: var(--p-navy); color: var(--p-white); }
 .estimate__contact { gap: 12px; }
 .estimate__contact a { margin-top: 2px; font-size: 1rem; }
-.gallery-cta__call { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.gallery-cta__call { font-family: var(--head-font); font-size: 0.9rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .gallery-cta__call a { padding-block: 12px; }
 @media (max-width: 420px) { .hero .hero-actions .call-link { justify-content: center; } }
 
