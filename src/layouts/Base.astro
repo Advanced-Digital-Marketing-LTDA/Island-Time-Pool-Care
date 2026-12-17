@@ -34,7 +34,7 @@ const ld = {
     hasMap: mapUrl,
   } : {}),
   description: businessDescription,
-  areaServed: [{ '@type': 'AdministrativeArea', name: 'Northwest Houston, TX' }, ...settings.footer.areas.map((area) => ({ '@type': 'City', name: `${area.name}, TX` }))],
+  areaServed: [{ '@type': 'AdministrativeArea', name: 'Greater Houston, TX' }, ...settings.footer.areas.map((area) => ({ '@type': 'City', name: `${area.name}, TX` }))],
   ...(settings.foundingDate ? { foundingDate: settings.foundingDate } : {}),
   ...(settings.awards.length ? { award: settings.awards } : {}),
   hasOfferCatalog: {

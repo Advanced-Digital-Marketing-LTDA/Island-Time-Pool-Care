@@ -5,9 +5,14 @@
   "ctaLink": "Get a free quote",
   "author": {
     "label": "About the author",
-    "name": "Island Time Pool Care",
-    "role": "Pool service team",
-    "bio": "Island Time Pool Care provides weekly pool service, repairs, leak detection, and renovations across the Northwest Houston area.",
+    "name": "Island Time Service Team",
+    "role": "Owner-operated pool care",
+    "bio": "Owner-operated pool care for Greater Houston, with hands-on service across weekly maintenance, repairs, leak detection, tile cleaning, and renovations.",
     "link": "Get a free quote"
-  }
+  },
+  "takeawaysLabel": "Key takeaways",
+  "takeawaysTitle": "Keep these points with you.",
+  "answerLabel": "Quick answer",
+  "relatedLabel": "Keep reading",
+  "relatedTitle": "Related pool-care guides."
 }

@@ -1,20 +1,27 @@
 {
-  "seoTitle": "Commercial Pool Service Northwest Houston | Island Time Pool Care",
-  "seoDescription": "Commercial pool service in Northwest Houston: routine cleaning, water testing and balancing, equipment checks, and clear updates for your team. Free quotes.",
+  "seoTitle": "Commercial Pool Service Greater Houston | Island Time Pool Care",
+  "seoDescription": "Commercial pool service in Greater Houston: routine cleaning, water testing and balancing, equipment checks, and clear updates for your team. Free quotes.",
   "blocks": [
     {
-      "_template": "heading",
-      "label": "Commercial pool service",
-      "title": "Dependable pool care",
-      "titleEm": "for your property.",
-      "intro": "A commercial pool reflects on the entire property. Island Time provides consistent cleaning, water care, and equipment checks with straightforward communication for your team."
+      "_template": "pageHero",
+      "homeLabel": "Home",
+      "eyebrow": "Commercial Pool Service",
+      "title": "Commercial Pool Service",
+      "italicTitle": "",
+      "introduction": "Dependable pool care for the people who use your property.",
+      "ctaLabel": "Get a free quote today",
+      "ctaHref": "/#quote",
+      "image": "/images/backyard-pool-at-sunset.webp",
+      "imageAlt": "Well-maintained swimming pool beside an outdoor living space",
+      "scrollLabel": "",
+      "scrollHref": ""
     },
     {
       "_template": "overview",
       "anchor": "included",
-      "label": "What’s included",
-      "title": "Clean, clear, and ready for guests.",
-      "lede": "We bring the same hands-on approach we bring to every pool.",
+      "label": "Service details",
+      "title": "What this service covers.",
+      "lede": "A commercial pool reflects on the entire property. Island Time provides consistent cleaning, water care, and equipment checks with straightforward communication for your team. Clear communication and dependable visits help you stay informed about your pool and address issues before they become bigger disruptions.",
       "checklist": [
         "Routine pool cleaning and debris removal",
         "Water testing and chemical balancing",
@@ -25,33 +32,42 @@
     {
       "_template": "process",
       "anchor": "how-it-works",
-      "label": "How to get started",
-      "title": "A simple",
-      "titleEm": "next step.",
+      "label": "A simple next step",
+      "title": "How to get",
+      "titleEm": "started.",
+      "intro": "Your property gets a hands-on service partner focused on a clean, welcoming pool.",
       "steps": [
         {
-          "title": "Tell us about your property",
-          "description": "Share your pool-care needs and how the pool is used."
+          "title": "Tell us about your property and pool-care needs."
         },
         {
-          "title": "We review the pool",
-          "description": "We look at the pool, the equipment, and your service priorities."
+          "title": "We review the pool, equipment, and service priorities."
         },
         {
-          "title": "Consistent care",
-          "description": "We provide steady care and keep your team informed."
+          "title": "We provide consistent care and keep your team informed."
         }
       ]
     },
     {
+      "_template": "feature",
+      "anchor": "related-guide",
+      "image": "/images/backyard-pool-at-sunset.webp",
+      "imageAlt": "Greater Houston backyard pool ready for an evening swim",
+      "eyebrow": "Explore more",
+      "title": "A Simple Pool Care Checklist for Greater Houston",
+      "text": "A practical weekly checklist covering water, cleaning, circulation, equipment, and notes for your next service visit.",
+      "linkLabel": "Read the related guide",
+      "linkHref": "/blog/greater-houston-pool-checklist/"
+    },
+    {
       "_template": "callToAction",
-      "label": "Free quote",
-      "title": "Done dealing with",
-      "titleEm": "your pool?",
+      "label": "Done dealing with your pool?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
       "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
-      "button": "Get a free quote",
+      "button": "Get a free quote today",
       "buttonHref": "/#quote",
-      "callLabel": "Prefer to talk?"
+      "callLabel": "Or call"
     }
   ]
 }

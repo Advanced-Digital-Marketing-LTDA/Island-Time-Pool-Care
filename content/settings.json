@@ -4,7 +4,7 @@
   "ogImage": "/images/og-share.jpg",
   "phone": "(832) 304-4099",
   "phoneHref": "tel:+18323044099",
-  "topbar": "Northwest Houston’s trusted pool service",
+  "topbar": "Greater Houston’s trusted pool service",
   "gtmId": "",
   "recaptchaSiteKey": "6Lec4D0uAAAAAJ9mYKKzHSn209g4lO9RJMOSPYhY",
   "foundingDate": "",
@@ -13,6 +13,10 @@
     {
       "label": "Services",
       "href": "/#services"
+    },
+    {
+      "label": "Service areas",
+      "href": "/service-areas/"
     },
     {
       "label": "About",
@@ -30,8 +34,8 @@
   "headerCta": "Free quote",
   "menuCta": "Get a free quote",
   "footer": {
-    "blurbLine1": "Pool service for the Northwest Houston area.",
-    "blurbLine2": "Owner operated.",
+    "blurbLine1": "Proudly owner operated and serving the Greater Houston area with reliable, hands-on pool care.",
+    "blurbLine2": "",
     "exploreTitle": "Explore",
     "nav": [
       {
@@ -53,6 +57,10 @@
       {
         "label": "Pool renovations",
         "href": "/pool-renovations/"
+      },
+      {
+        "label": "Service areas",
+        "href": "/service-areas/"
       },
       {
         "label": "About",
@@ -77,8 +85,49 @@
     ],
     "contactTitle": "Get in touch",
     "areasTitle": "Service areas",
-    "areasNote": "Serving the Northwest Houston area.",
-    "areas": [],
+    "areasNote": "Greater Houston, Texas",
+    "areas": [
+      {
+        "name": "Houston",
+        "href": "/pool-service-houston/",
+        "summary": "Weekly service, repairs, and renovations."
+      },
+      {
+        "name": "Cypress",
+        "href": "/pool-service-cypress/",
+        "summary": "Hands-on care for residential and commercial pools."
+      },
+      {
+        "name": "Tomball",
+        "href": "/pool-service-tomball/",
+        "summary": "Dependable cleaning, water care, and equipment support."
+      },
+      {
+        "name": "Spring",
+        "href": "/pool-service-spring/",
+        "summary": "Routine maintenance and expert pool solutions."
+      },
+      {
+        "name": "Katy",
+        "href": "/pool-service-katy/",
+        "summary": "Cleaning, equipment care, and pool renovations."
+      },
+      {
+        "name": "The Woodlands",
+        "href": "/pool-service-the-woodlands/",
+        "summary": "Thoughtful pool care for homes and businesses."
+      },
+      {
+        "name": "Sugar Land",
+        "href": "/pool-service-sugar-land/",
+        "summary": "Weekly service, repairs, and tile cleaning."
+      },
+      {
+        "name": "Pearland",
+        "href": "/pool-service-pearland/",
+        "summary": "Reliable care for residential and commercial pools."
+      }
+    ],
     "hoursTitle": "Hours",
     "hours": [],
     "copyright": "Island Time Pool Care",

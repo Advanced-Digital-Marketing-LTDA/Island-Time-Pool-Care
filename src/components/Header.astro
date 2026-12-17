@@ -14,10 +14,10 @@ const { phone, phoneHref } = settings;
 const navItems = settings.nav.map((item) => ({ ...item, target: linkTo(Astro.url, item.href) }));
 const quoteHref = hasQuote ? '#quote' : `${homePrefix}#quote`;
 // pathOf() drops the trailing slash, so compare menu links without theirs.
-// A menu item that points at the home page's #areas section gets the cities that have their own page as a submenu,
+// A menu item that points at the home page's #areas section or the /service-areas/ page gets the cities that have their own page as a submenu,
 // taken from Site settings (the same list as the footer), so a new city page shows up here with no extra step.
 const cityPages = settings.footer.areas.filter((area) => area.href).map((area) => ({ label: area.name, target: area.href as string }));
-const hasCities = (item: { href: string }) => cityPages.length > 0 && /^\/?#areas$/.test(item.href);
+const hasCities = (item: { href: string }) => cityPages.length > 0 && /^(\/?#areas|\/service-areas\/)$/.test(item.href);
 const isCurrent = (target: string) => pathname === (target.replace(/\/$/, '') || '/');
 ---
 <header class:list={['site-header', { 'site-header--solid': solid }]}>
@@ -36,7 +36,7 @@ const isCurrent = (target: string) => pathname === (target.replace(/\/$/, '') ||
     <div class="site-header__links">
       {navItems.map((item) => hasCities(item) ? (
         <div class="nav-item">
-          <a href={item.target} aria-current={cityPages.some((city) => isCurrent(city.target)) ? 'true' : undefined}>{item.label}</a>
+          <a href={item.target} aria-current={isCurrent(item.target) ? 'page' : cityPages.some((city) => isCurrent(city.target)) ? 'true' : undefined}>{item.label}</a>
           <button type="button" class="nav-item__toggle" aria-expanded="false" aria-label={`Show ${item.label.toLowerCase()}`}><Icon name="chevron-down" size={16} strokeWidth={1.6} /></button>
           <ul class="nav-sub">
             {cityPages.map((city) => <li><a href={city.target} aria-current={isCurrent(city.target) ? 'page' : undefined}>{city.label}</a></li>)}

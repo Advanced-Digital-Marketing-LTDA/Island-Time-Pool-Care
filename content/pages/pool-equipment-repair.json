@@ -1,20 +1,27 @@
 {
-  "seoTitle": "Pool Equipment Repair Northwest Houston | Island Time Pool Care",
-  "seoDescription": "Pool pump, filter, and system repair in Northwest Houston. We inspect the equipment, find the issue, and give you an honest recommendation. Free quotes.",
+  "seoTitle": "Pool Equipment Repair Greater Houston | Island Time Pool Care",
+  "seoDescription": "Pool pump, filter, and system repair in Greater Houston. We inspect the equipment, find the issue, and give you an honest recommendation. Free quotes.",
   "blocks": [
     {
-      "_template": "heading",
-      "label": "Pool equipment repair",
-      "title": "Clear answers when your",
-      "titleEm": "equipment isn’t working right.",
-      "intro": "Changes in noise, pressure, circulation, or water clarity can point to an equipment issue. We inspect the system and explain the practical next step."
+      "_template": "pageHero",
+      "homeLabel": "Home",
+      "eyebrow": "Pool Equipment Repair",
+      "title": "Pool Equipment Repair",
+      "italicTitle": "",
+      "introduction": "Clear answers when your pool equipment is not working right.",
+      "ctaLabel": "Get a free quote today",
+      "ctaHref": "/#quote",
+      "image": "/images/backyard-lap-pool.webp",
+      "imageAlt": "Backyard lap pool beside a wooden cabana",
+      "scrollLabel": "",
+      "scrollHref": ""
     },
     {
       "_template": "overview",
       "anchor": "included",
-      "label": "What’s included",
-      "title": "Inspection, findings, and an honest recommendation.",
-      "lede": "Early attention helps you deal with equipment problems before they cause a larger disruption.",
+      "label": "Service details",
+      "title": "What this service covers.",
+      "lede": "Changes in noise, pressure, circulation, or water clarity can point to an equipment issue. We inspect the system and explain the practical next step without unnecessary confusion. Routine equipment checks monitor system performance and pressure as needed, helping catch issues before they turn into larger repairs.",
       "checklist": [
         "Pump and filter inspection",
         "Circulation and system performance checks",
@@ -25,33 +32,42 @@
     {
       "_template": "process",
       "anchor": "how-it-works",
-      "label": "How to get started",
-      "title": "A simple",
-      "titleEm": "next step.",
+      "label": "A simple next step",
+      "title": "How to get",
+      "titleEm": "started.",
+      "intro": "Early attention can help you address equipment problems before they cause a larger disruption.",
       "steps": [
         {
-          "title": "Tell us what you’ve noticed",
-          "description": "New noises, weak flow, pressure changes, or cloudy water."
+          "title": "Tell us what you have noticed about the system."
         },
         {
-          "title": "We inspect the equipment",
-          "description": "We check the system and identify the issue."
+          "title": "We inspect the equipment and identify the issue."
         },
         {
-          "title": "A clear recommendation",
-          "description": "You get a straight answer on the repair."
+          "title": "You receive a clear recommendation for the repair."
         }
       ]
     },
     {
+      "_template": "feature",
+      "anchor": "related-guide",
+      "image": "/images/backyard-lap-pool.webp",
+      "imageAlt": "Backyard lap pool beside a wooden cabana",
+      "eyebrow": "Explore more",
+      "title": "Pool Equipment Warning Signs You Shouldn’t Ignore",
+      "text": "New noises, weak flow, and pressure changes can tell you when the system needs a closer look.",
+      "linkLabel": "Read the related guide",
+      "linkHref": "/blog/equipment-warning-signs/"
+    },
+    {
       "_template": "callToAction",
-      "label": "Free quote",
-      "title": "Done dealing with",
-      "titleEm": "your pool?",
+      "label": "Done dealing with your pool?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
       "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
-      "button": "Get a free quote",
+      "button": "Get a free quote today",
       "buttonHref": "/#quote",
-      "callLabel": "Prefer to talk?"
+      "callLabel": "Or call"
     }
   ]
 }

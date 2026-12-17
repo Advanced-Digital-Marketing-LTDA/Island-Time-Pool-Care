@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-17",
+  "category": "Renovations",
+  "title": "When Is It Time to Renovate Your Pool?",
+  "excerpt": "Separate routine maintenance needs from the signs that your pool’s surfaces or features are ready for a change.",
+  "image": "/images/pebble-finish-pool.webp",
+  "imageAlt": "Pool interior showing a natural pebble surface",
+  "seoTitle": "When to Renovate Your Pool | Island Time Pool Care",
+  "seoDescription": "Separate routine maintenance needs from the signs that your pool’s surfaces or features are ready for a change.",
+  "intro": "Pools change gradually, so it is not always obvious when routine care stops being enough. Looking at the surface, features, and overall experience together can clarify whether a renovation conversation makes sense.",
+  "answer": "A renovation may be worth discussing when surfaces or features are worn, outdated, or no longer suit how you use the pool. A condition review helps distinguish cosmetic updates from issues that need more immediate attention.",
+  "sections": [
+    {
+      "id": "surface-condition",
+      "title": "Look beyond routine cleaning",
+      "paragraphs": [
+        {
+          "text": "If the pool still looks tired after consistent cleaning, the surface itself may be part of the issue. Wear, texture changes, and an aged finish can affect the overall appearance."
+        },
+        {
+          "text": "Document what you see and where it appears. That gives a renovation professional a useful starting point for the condition review."
+        }
+      ]
+    },
+    {
+      "id": "feature-fit",
+      "title": "Consider whether the features still fit",
+      "paragraphs": [
+        {
+          "text": "A pool can be structurally usable but no longer match your preferences. Outdated details or features you rarely use may be reasons to explore an update."
+        },
+        {
+          "text": "Start with your priorities rather than a preset list of additions. The best scope is the one that addresses what you actually want to change."
+        }
+      ],
+      "linkLabel": "Discuss a pool renovation",
+      "linkHref": "/pool-renovations/"
+    },
+    {
+      "id": "plan-scope",
+      "title": "Build the scope around the pool’s condition",
+      "paragraphs": [
+        {
+          "text": "A good recommendation begins with the existing pool, not a one-size-fits-all package. The review should account for condition, desired changes, and the way you use the space."
+        },
+        {
+          "text": "Clear communication about the proposed work helps you compare options and decide what belongs in the project now."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Persistent appearance issues may go beyond routine cleaning.",
+    "Consider worn surfaces and outdated features together.",
+    "Start with your priorities and how you use the pool.",
+    "Ask for a condition-based scope and clear quote."
+  ],
+  "serviceLabel": "Explore this service",
+  "serviceHref": "/pool-renovations/"
+}

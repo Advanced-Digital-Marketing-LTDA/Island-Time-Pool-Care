@@ -1,15 +1,15 @@
 {
-  "seoTitle": "Pool Service Northwest Houston | Island Time Pool Care",
-  "seoDescription": "Weekly pool service, repairs, leak detection, and renovations in Northwest Houston. Owner operated and reliable. Get a free quote from Island Time Pool Care.",
+  "seoTitle": "Greater Houston Pool Service | Island Time Pool Care",
+  "seoDescription": "Island Time Pool Care provides weekly pool service, repairs, leak detection, calcium removal, and renovations across Greater Houston. Owner operated. Free quotes.",
   "blocks": [
     {
       "_template": "hero",
-      "kicker": "Northwest Houston’s trusted pool service",
-      "line1": "Stop worrying about your pool.",
-      "line2": "We handle everything.",
+      "kicker": "Greater Houston’s trusted pool service experts",
+      "line1": "Greater Houston",
+      "line2": "pool service company.",
       "line3": "",
-      "intro": "Weekly pool service, repairs, leak detection, and renovations across the Northwest Houston area. Owner operated, with reliable, hands-on service you can trust.",
-      "cta": "Get a free quote",
+      "intro": "Weekly pool service, repairs, leak detection, and renovations across the Greater Houston area. We are proudly owner operated, delivering reliable, hands-on service you can trust.",
+      "cta": "Get started today",
       "ctaHref": "#quote",
       "scrollLabel": "",
       "scrollHref": "",
@@ -26,17 +26,17 @@
         }
       ],
       "image": "/images/pool-at-dusk-northwest-houston.webp",
-      "imageAlt": "Backyard pool lit up at dusk beside a Northwest Houston home",
+      "imageAlt": "Backyard pool lit up at dusk beside a Greater Houston home",
       "mark": "/images/island-time-pool-care-mark.webp"
     },
     {
       "_template": "inclusions",
       "anchor": "included",
       "label": "What’s included in our pool service",
-      "title": "Northwest Houston pool service experts.",
+      "title": "Greater Houston pool service experts.",
       "paragraphs": [
-        "Your pool should be something you enjoy, not something you stress about. We handle weekly maintenance, chemical balancing, repairs, leak detection, and renovations.",
-        "As an owner operated company, we show up on time, keep your water crystal clear, and make sure your equipment runs the way it should. You get reliable service without the guesswork."
+        "Your pool should be something you enjoy, not something you stress about. We handle everything from weekly maintenance and chemical balancing to repairs, leak detection, and renovations.",
+        "As an owner-operated company, we take pride in showing up on time, keeping your water crystal clear, and making sure your equipment runs exactly how it should. No guesswork or hassle, just reliable service you can count on."
       ],
       "items": [
         {
@@ -49,11 +49,11 @@
         },
         {
           "title": "Equipment check",
-          "description": "We inspect pumps, filters, and system performance, monitor pressure as needed, and catch issues before they turn into repairs."
+          "description": "We inspect pumps, filters, and system performance, monitor pressure as needed, and catch issues before they turn into bigger repairs."
         },
         {
           "title": "Service you can count on",
-          "description": "Reliable weekly visits, clear communication on each one, and honest recommendations when you need them. We keep your pool clean, safe, and ready to swim."
+          "description": "Expect reliable weekly visits, clear communication every time, and honest recommendations when needed. We keep your pool clean, safe, and ready so you can actually enjoy it."
         }
       ],
       "image": "/images/pool-and-spa-at-sunset.webp",
@@ -69,7 +69,7 @@
       "anchor": "services",
       "label": "Our services",
       "title": "Pool care, handled.",
-      "intro": "Need steady weekly care or help with a problem? We keep pool care simple and reliable. Select a service to learn more.",
+      "intro": "Whether you need consistent weekly service or help fixing an issue, we make pool care simple, reliable, and worry-free. Select a service to learn more.",
       "items": [
         {
           "title": "Weekly pool maintenance",
@@ -117,26 +117,35 @@
       "anchor": "why",
       "image": "/images/backyard-pool-at-sunset.webp",
       "imageAlt": "Backyard pool beside an outdoor living space at sunset",
-      "label": "Why Northwest Houston homeowners choose Island Time",
+      "label": "Why Greater Houston homeowners choose Island Time",
       "title": "Less worrying.\nMore enjoying.",
       "points": [
         {
           "title": "We actually show up",
-          "text": "You’ll know when we’re there and what we did. No missed visits."
+          "text": "No missed visits or guessing games. You’ll always know when we’re there and what was done."
         },
         {
           "title": "Consistent, high-quality service",
-          "text": "We take our time and do each visit right, so your pool stays clean, clear, and balanced."
+          "text": "We don’t rush jobs. Every visit is done right so your pool stays clean, clear, and balanced."
         },
         {
           "title": "Clear communication",
-          "text": "If something’s wrong, we tell you. Expect honest updates and no surprises."
+          "text": "If something’s wrong, you’ll know. No surprises or confusion, just honest updates you can trust."
         },
         {
           "title": "We handle everything",
-          "text": "Weekly service, repairs, and leak detection come from one owner operated team that takes pride in doing it right."
+          "text": "From weekly service to repairs and leak detection, you’re working directly with a team that takes pride in doing it right."
         }
       ]
+    },
+    {
+      "_template": "areas",
+      "anchor": "areas",
+      "label": "Service areas",
+      "title": "Local pool care across Greater Houston.",
+      "intro": "Island Time Pool Care provides reliable, hands-on service throughout Greater Houston. Find your service area below, or contact our team to confirm availability for your address.",
+      "linkLabel": "Confirm your service area",
+      "linkHref": "/contact/"
     },
     {
       "_template": "quoteForm",

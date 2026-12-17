@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-17",
+  "category": "Water Care",
+  "title": "Why Your Pool Water Gets Cloudy",
+  "excerpt": "Cloudiness can involve water balance, filtration, debris, or circulation. Start with the most useful checks.",
+  "image": "/images/pool-and-spa-at-sunset.webp",
+  "imageAlt": "Residential pool with clear water at sunset",
+  "seoTitle": "Why Pool Water Gets Cloudy | Island Time Pool Care",
+  "seoDescription": "Cloudiness can involve water balance, filtration, debris, or circulation. Start with the most useful checks.",
+  "intro": "Cloudy water is a symptom, not a diagnosis. The right response depends on what the water test shows and how well the circulation system is working. A simple inspection order can keep you from chasing the wrong cause.",
+  "answer": "Cloudy pool water usually points to a combination of water balance, filtration, circulation, or accumulated debris. Testing the water and checking the equipment are the best first steps before adding more chemicals.",
+  "sections": [
+    {
+      "id": "start-testing",
+      "title": "Start with testing, not guesswork",
+      "paragraphs": [
+        {
+          "text": "Water chemistry can change after heavy use, rain, heat, or inconsistent care. A current test gives you useful information before you decide what the pool needs."
+        },
+        {
+          "text": "Adding products without knowing the levels can create a new imbalance. Use the results to guide the next step instead of treating appearance alone."
+        }
+      ]
+    },
+    {
+      "id": "check-circulation",
+      "title": "Check filtration and circulation",
+      "paragraphs": [
+        {
+          "text": "The filter and pump help remove the fine material that makes water look dull. Poor circulation or a filter that needs attention can leave water cloudy even when the chemistry looks reasonable."
+        },
+        {
+          "text": "Look at the overall system, including baskets, flow, and filter condition. If performance has changed, an equipment inspection may be useful."
+        }
+      ],
+      "bullets": [
+        "Empty skimmer and pump baskets",
+        "Check for steady water movement",
+        "Inspect filter condition and pressure",
+        "Listen for unusual pump sounds"
+      ],
+      "linkLabel": "Get help with pool equipment",
+      "linkHref": "/pool-equipment-repair/"
+    },
+    {
+      "id": "remove-debris",
+      "title": "Remove debris and brush the surfaces",
+      "paragraphs": [
+        {
+          "text": "Fine debris and buildup do not always disappear through chemicals alone. Skimming, brushing, and vacuuming help remove the physical material contributing to the problem."
+        },
+        {
+          "text": "Once the water and equipment have been checked, consistent cleaning supports the recovery. If the cloudiness persists, have the pool evaluated rather than repeatedly overtreating it."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Test the water before adding more chemicals.",
+    "Check baskets, filtration, pressure, and circulation.",
+    "Brush and vacuum to remove physical debris.",
+    "Get an inspection if cloudy water keeps returning."
+  ],
+  "serviceLabel": "Explore this service",
+  "serviceHref": "/weekly-pool-maintenance/"
+}

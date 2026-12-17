@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-17",
+  "category": "Equipment",
+  "title": "Pool Equipment Warning Signs You Shouldn’t Ignore",
+  "excerpt": "New noises, weak flow, and pressure changes can tell you when the system needs a closer look.",
+  "image": "/images/backyard-lap-pool.webp",
+  "imageAlt": "Backyard lap pool beside a wooden cabana",
+  "seoTitle": "Pool Equipment Warning Signs | Island Time Pool Care",
+  "seoDescription": "New noises, weak flow, and pressure changes can tell you when the system needs a closer look.",
+  "intro": "Pool equipment rarely communicates with a dashboard warning light. Instead, it changes how it sounds, moves water, or holds pressure. Knowing which changes matter helps you decide when to stop guessing and schedule an inspection.",
+  "answer": "Unusual noises, weaker circulation, changing filter pressure, leaks, and recurring water problems are useful warning signs. An early equipment check can help clarify the issue before it causes a larger interruption.",
+  "sections": [
+    {
+      "id": "sound-and-flow",
+      "title": "Notice changes in sound and water flow",
+      "paragraphs": [
+        {
+          "text": "A pump that suddenly sounds different or water that seems to move more weakly deserves attention. The key clue is a change from the system’s normal operation."
+        },
+        {
+          "text": "Check whether baskets are full and whether anything obvious is blocking circulation. If the change continues, the equipment should be inspected."
+        }
+      ],
+      "linkLabel": "Learn about equipment repair",
+      "linkHref": "/pool-equipment-repair/"
+    },
+    {
+      "id": "pressure-and-leaks",
+      "title": "Track pressure changes and visible leaks",
+      "paragraphs": [
+        {
+          "text": "Filter pressure outside its usual range can indicate a circulation or filtration issue. A reading that keeps changing after routine cleaning is especially worth checking."
+        },
+        {
+          "text": "Water collecting around equipment is another clear signal. Avoid opening pressurized components yourself; have the system evaluated safely."
+        }
+      ]
+    },
+    {
+      "id": "water-clues",
+      "title": "Recurring water problems can be equipment clues",
+      "paragraphs": [
+        {
+          "text": "If water clarity keeps slipping despite regular chemistry and cleaning, the issue may not be chemistry alone. Circulation and filtration affect how well the whole pool responds to care."
+        },
+        {
+          "text": "A complete look at the water and equipment gives you a better answer than treating each symptom separately."
+        }
+      ],
+      "linkLabel": "See what weekly equipment checks include",
+      "linkHref": "/weekly-pool-maintenance/"
+    }
+  ],
+  "takeaways": [
+    "Pay attention to new or louder equipment sounds.",
+    "Check for weak flow, leaks, and pressure changes.",
+    "Do not open pressurized equipment yourself.",
+    "Inspect recurring water issues from both chemistry and equipment angles."
+  ],
+  "serviceLabel": "Explore this service",
+  "serviceHref": "/pool-equipment-repair/"
+}

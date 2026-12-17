@@ -1,0 +1,116 @@
+{
+  "seoTitle": "Pool Service in Pearland, TX | Island Time Pool Care",
+  "seoDescription": "Friendly, reliable pool care for Pearland homes and commercial properties. Explore Island Time Pool Care services and request a free quote.",
+  "blocks": [
+    {
+      "_template": "pageHero",
+      "homeLabel": "Home",
+      "eyebrow": "Pool service in Pearland",
+      "title": "Pool service in",
+      "italicTitle": "Pearland, TX",
+      "introduction": "Friendly, reliable pool care for Pearland homes and commercial properties.",
+      "ctaLabel": "Get a free quote today",
+      "ctaHref": "/#quote",
+      "image": "/images/backyard-pool-at-sunset.webp",
+      "imageAlt": "Backyard pool beside an outdoor living space at sunset",
+      "scrollLabel": "",
+      "scrollHref": ""
+    },
+    {
+      "_template": "overview",
+      "anchor": "overview",
+      "label": "Local pool care",
+      "title": "Pool care for Pearland properties.",
+      "lede": "Island Time Pool Care helps Pearland pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in Pearland."
+    },
+    {
+      "_template": "services",
+      "anchor": "services",
+      "label": "Our services",
+      "title": "Pool care, handled.",
+      "intro": "Select a service to learn more.",
+      "items": [
+        {
+          "title": "Weekly pool maintenance",
+          "image": "/images/clean-pool-waterline.webp",
+          "imageAlt": "Clear blue pool water at a clean tile waterline",
+          "href": "/weekly-pool-maintenance/"
+        },
+        {
+          "title": "Commercial pool service",
+          "image": "/images/backyard-pool-at-sunset.webp",
+          "imageAlt": "Well-kept pool beside an outdoor living space",
+          "description": "Keep your commercial pool clean, clear, and ready for guests. We handle routine cleaning, water care, and equipment checks with the same hands-on approach we bring to every pool.",
+          "note": "Dependable visits and clear updates keep you informed, so we can handle issues before they disrupt your guests.",
+          "href": "/commercial-pool-service/"
+        },
+        {
+          "title": "Pool equipment repair",
+          "image": "/images/backyard-lap-pool.webp",
+          "imageAlt": "Backyard lap pool beside a wooden cabana",
+          "description": "Pump, filter, or system not performing right? We inspect the equipment, find the issue, and give you an honest recommendation for the next step.",
+          "note": "Our routine equipment checks track system performance and pressure, so we catch issues before they turn into larger repairs.",
+          "href": "/pool-equipment-repair/"
+        },
+        {
+          "title": "Calcium & scale removal",
+          "image": "/images/clean-pool-tile.webp",
+          "imageAlt": "Clean tile at a pool waterline",
+          "href": "/calcium-scale-removal/"
+        },
+        {
+          "title": "Pool renovations",
+          "image": "/images/pebble-finish-pool.webp",
+          "imageAlt": "Pool interior with a pebble finish",
+          "description": "When your pool needs more than routine maintenance, we refresh its look and fix worn or outdated features. Tell us what your pool needs and we’ll talk through the options.",
+          "note": "You work directly with an owner operated team that gives clear updates and honest recommendations.",
+          "href": "/pool-renovations/"
+        }
+      ],
+      "noteLabel": "Service highlight",
+      "quoteLabel": "Get a free quote",
+      "quoteHref": "/#quote"
+    },
+    {
+      "_template": "process",
+      "anchor": "how-it-works",
+      "label": "A simple next step",
+      "title": "How to get",
+      "titleEm": "started.",
+      "steps": [
+        {
+          "title": "Share your location",
+          "description": "Tell us where your pool is and what kind of help it needs."
+        },
+        {
+          "title": "Confirm the details",
+          "description": "We confirm availability, discuss the work, and provide a clear next step."
+        },
+        {
+          "title": "Enjoy your pool",
+          "description": "Our team handles the pool care so you can spend more time enjoying it."
+        }
+      ]
+    },
+    {
+      "_template": "areas",
+      "anchor": "areas",
+      "label": "Explore more",
+      "title": "More service areas.",
+      "intro": "Choose another location or read our practical Greater Houston pool-care checklist.",
+      "linkLabel": "Read the Greater Houston checklist",
+      "linkHref": "/blog/greater-houston-pool-checklist/",
+      "exclude": "/pool-service-pearland/"
+    },
+    {
+      "_template": "callToAction",
+      "label": "Done dealing with your pool?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
+      "text": "Tell us what your Pearland pool needs. A member of our team will follow up to confirm availability and answer your questions.",
+      "button": "Get a free quote today",
+      "buttonHref": "/#quote",
+      "callLabel": "Or call"
+    }
+  ]
+}

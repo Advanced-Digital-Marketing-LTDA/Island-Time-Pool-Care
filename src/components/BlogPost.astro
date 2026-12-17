@@ -7,11 +7,12 @@ import TableOfContents from './TableOfContents.astro';
 import AuthorBox from './AuthorBox.astro';
 import Estimate from '../sections/Estimate.astro';
 import Footer from '../sections/Footer.astro';
-import { blog, type Post } from '../lib/content';
+import { blog, posts, type Post } from '../lib/content';
+import { responsive } from '../lib/assets';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const words = post.sections.flatMap((section) => [...section.paragraphs.map((paragraph) => paragraph.text), ...(section.bullets ?? [])]).join(' ').split(/\s+/).length;
+const words = [post.intro, post.answer, ...post.takeaways, ...post.sections.flatMap((section) => [section.title, ...section.paragraphs.map((paragraph) => paragraph.text), ...(section.bullets ?? [])])].join(' ').split(/\s+/).length;
 const readingTime = Math.max(1, Math.ceil(words / 220));
 const postUrl = new URL(`/blog/${post.slug}/`, Astro.site).href;
 const business = { '@id': `${Astro.site?.href}#business` };
@@ -31,6 +32,9 @@ const extraLd = [
   },
 ];
 const heroImage = await lcpImage(post.image);
+// Up to three other articles: ones that point to the same service first.
+const related = posts.filter((item) => item.slug !== post.slug).sort((a, b) => Number(b.serviceHref === post.serviceHref) - Number(a.serviceHref === post.serviceHref)).slice(0, 3);
+const labels = blog as typeof blog & { answerLabel?: string; takeawaysLabel?: string; takeawaysTitle?: string; relatedLabel?: string; relatedTitle?: string };
 ---
 <Base title={post.seoTitle} description={post.seoDescription} extraLd={extraLd}>
   <Header solid hasQuote />
@@ -50,18 +54,52 @@ const heroImage = await lcpImage(post.image);
       <div class="page-shell article-layout">
         <aside class="article-layout__aside"><TableOfContents sections={post.sections} /></aside>
         <div class="article-body">
-          <p class="article-body__intro">{post.excerpt}</p>
+          <p class="article-body__intro">{post.intro || post.excerpt}</p>
+          {post.answer && (
+            <aside class="article-answer" aria-label={labels.answerLabel || undefined}>
+              {labels.answerLabel && <p class="section-label">{labels.answerLabel}</p>}
+              <p>{post.answer}</p>
+            </aside>
+          )}
           {post.sections.map((section) => (
             <section class="article-section" id={section.id} aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               {section.paragraphs.map((paragraph) => <p>{paragraph.text}</p>)}
               {section.bullets?.length ? <ul>{section.bullets.map((bullet) => <li>{bullet}</li>)}</ul> : null}
+              {section.linkLabel && section.linkHref && <a class="text-link" href={section.linkHref}>{section.linkLabel} <Icon name="arrow-up-right" size={18} /></a>}
             </section>
           ))}
+          {post.takeaways.length > 0 && (
+            <section class="article-takeaways" aria-labelledby="takeaways-title">
+              {labels.takeawaysLabel && <p class="section-label">{labels.takeawaysLabel}</p>}
+              <h2 id="takeaways-title">{labels.takeawaysTitle || labels.takeawaysLabel}</h2>
+              <ul>{post.takeaways.map((item) => <li><Icon name="check" size={20} strokeWidth={1.6} /><span>{item}</span></li>)}</ul>
+              {post.serviceLabel && post.serviceHref && <a class="text-link" href={post.serviceHref}>{post.serviceLabel} <Icon name="arrow-right" size={18} /></a>}
+            </section>
+          )}
           <AuthorBox />
         </div>
       </div>
     </article>
+
+    {related.length > 0 && (
+      <section class="page-shell article-related" aria-labelledby="related-title">
+        {labels.relatedLabel && <p class="section-label">{labels.relatedLabel}</p>}
+        <h2 id="related-title">{labels.relatedTitle || labels.relatedLabel}</h2>
+        <div class="blog-index__posts">
+          {related.map((item) => (
+            <article class="blog-card blog-card--related">
+              <a class="blog-card__image" href={`/blog/${item.slug}/`} tabindex="-1" aria-hidden="true"><img {...responsive(item.image, '(min-width: 1024px) 33vw, 100vw')} alt="" loading="lazy" /></a>
+              <div class="blog-card__copy">
+                <p class="section-label">{item.category}</p>
+                <h3><a href={`/blog/${item.slug}/`}>{item.title}</a></h3>
+                <p>{item.excerpt}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="article-next" aria-label="Start your project">
       <div class="page-shell article-next__inner">
