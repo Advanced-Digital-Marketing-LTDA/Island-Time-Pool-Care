@@ -1,17 +1,47 @@
 {
-  "seoTitle": "Contact Island Time Pool Care | Northwest Houston Pool Service",
-  "seoDescription": "Contact Island Time Pool Care for pool service, repairs, leak detection, and renovations in Northwest Houston. Call (832) 304-4099 or request a free quote.",
+  "seoTitle": "Contact Island Time Pool Care | Greater Houston Pool Service",
+  "seoDescription": "Contact Island Time Pool Care for pool service, repairs, leak detection, and renovations in Greater Houston. Call (832) 304-4099 or request a free quote.",
   "blocks": [
     {
       "_template": "heading",
       "label": "Contact",
-      "title": "Contact our",
-      "titleEm": "service team today.",
-      "intro": "Call (832) 304-4099 or send a request below."
+      "title": "Let’s get your pool",
+      "titleEm": "back to perfect.",
+      "intro": "Talk with our Greater Houston service team about weekly care, equipment issues, tile cleaning, or renovations. Call (832) 304-4099 or send a request below."
     },
     {
       "_template": "quoteForm",
       "anchor": "quote"
+    },
+    {
+      "_template": "process",
+      "anchor": "what-to-have-ready",
+      "label": "A useful first conversation",
+      "title": "What to have",
+      "titleEm": "ready.",
+      "steps": [
+        {
+          "title": "Your service address",
+          "description": "Confirm that the pool is in our Greater Houston service area."
+        },
+        {
+          "title": "What you’ve noticed",
+          "description": "Tell us about the water, equipment, tile, or features you want help with."
+        },
+        {
+          "title": "Your preferred next step",
+          "description": "Let us know whether you need ongoing care, a repair, or a project quote."
+        }
+      ]
+    },
+    {
+      "_template": "overview",
+      "anchor": "local",
+      "label": "Local pool care",
+      "title": "Serving Greater Houston.",
+      "lede": "We provide weekly pool service, repairs, leak detection, calcium and scale removal, and renovations across the Greater Houston area. Not sure which service fits? Call (832) 304-4099 and describe what your pool is doing. We’ll help you identify the right next step.",
+      "ctaLabel": "View service areas",
+      "ctaHref": "/service-areas/"
     }
   ]
 }

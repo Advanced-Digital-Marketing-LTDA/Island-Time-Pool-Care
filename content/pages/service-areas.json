@@ -1,0 +1,33 @@
+{
+  "seoTitle": "Greater Houston Pool Service Areas | Island Time Pool Care",
+  "seoDescription": "Find your location and explore reliable pool maintenance, repairs, tile cleaning, and renovations from Island Time Pool Care across Greater Houston.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "Service areas",
+      "title": "Greater Houston",
+      "titleEm": "pool service areas.",
+      "intro": "Find your location and explore reliable pool maintenance, repairs, tile cleaning, and renovations from Island Time Pool Care."
+    },
+    {
+      "_template": "areas",
+      "anchor": "areas",
+      "label": "Where we work",
+      "title": "Choose your service area.",
+      "intro": "Select a location to see how our team can help with your pool. If your address is nearby but not listed, contact us to confirm availability.",
+      "summaries": true,
+      "linkLabel": "Contact us to confirm availability",
+      "linkHref": "/contact/"
+    },
+    {
+      "_template": "callToAction",
+      "label": "Ready for worry-free pool care?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
+      "text": "Tell us where your pool is located and what it needs. Our team will follow up to confirm availability and help with the next step.",
+      "button": "Get a free quote today",
+      "buttonHref": "/#quote",
+      "callLabel": "Or call"
+    }
+  ]
+}

@@ -208,8 +208,6 @@ const heroTrust = (pages.find((page) => page.slug === 'home').blocks.find((block
 for (const item of heroTrust) assert.ok(front.includes(escapeHtml(item.text)), `The hero trust bar is missing: ${item.text}`);
 assert.match(front, /id="mobile-menu"[^>]*aria-hidden="true"[^>]*inert/);
 
-// The list of cities is on the home page only.
-for (const page of pages.filter((item) => item.slug !== 'home')) assert.ok(!(page.blocks ?? []).some((block) => block._template === 'areas'), `/${page.path} should not carry the service areas band`);
 
 // The home page ends with the quote form, once.
 const homeBlocks = pages.find((page) => page.slug === 'home').blocks.filter((block) => !block.hidden);

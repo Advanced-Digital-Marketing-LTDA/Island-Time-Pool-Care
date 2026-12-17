@@ -1,75 +1,67 @@
 {
   "date": "2026-12-16",
-  "category": "Pool care",
+  "category": "Pool Care",
   "title": "What Weekly Pool Maintenance Actually Includes",
-  "excerpt": "A weekly visit is more than a quick skim. Here is how water care, cleaning, equipment checks, and clear communication work together to keep your pool ready to swim.",
+  "excerpt": "See how water care, cleaning, equipment checks, and clear communication work together during a weekly visit.",
   "image": "/images/clean-pool-waterline.webp",
-  "imageAlt": "Clear blue pool water at a clean tile waterline",
+  "imageAlt": "Clean pool tile and clear water at the waterline",
   "seoTitle": "What Weekly Pool Maintenance Includes | Island Time Pool Care",
-  "seoDescription": "See what a weekly pool maintenance visit covers in Northwest Houston: water testing and balancing, cleaning, equipment checks, and clear updates.",
+  "seoDescription": "See how water care, cleaning, equipment checks, and clear communication work together during a weekly visit.",
+  "intro": "A reliable weekly visit is more than a quick skim. It is a repeatable check of the pool’s water, surfaces, circulation, and equipment. Here is what each part does and why consistency matters for your pool.",
+  "answer": "Weekly pool maintenance combines water testing and balancing, physical cleaning, equipment checks, and service updates. The goal is to keep the water clean and safe while catching developing issues early.",
   "sections": [
     {
       "id": "water-care",
-      "title": "Water care and chemistry",
+      "title": "Water care keeps the pool balanced",
       "paragraphs": [
         {
-          "text": "Every visit starts with the water. We test it, balance it, and keep chemicals safe and consistent so the pool stays clear and comfortable."
+          "text": "Every visit starts with the condition of the water. Testing shows whether sanitizer and other water levels need adjustment, while balancing helps keep the pool comfortable and consistent."
         },
         {
-          "text": "Steady chemistry is also what keeps algae and other water issues from taking hold between visits."
+          "text": "Routine attention also helps prevent algae and other water issues from gaining momentum. Small, regular corrections are easier to manage than a neglected pool."
         }
       ],
       "bullets": [
-        "Test and balance water levels",
-        "Keep chemicals safe and consistent",
-        "Prevent algae and water issues"
-      ]
+        "Test current water levels",
+        "Balance chemicals as needed",
+        "Watch for early signs of algae or cloudy water"
+      ],
+      "linkLabel": "Explore weekly pool maintenance",
+      "linkHref": "/weekly-pool-maintenance/"
     },
     {
       "id": "cleaning",
-      "title": "Cleaning and maintenance",
+      "title": "Cleaning removes what chemistry cannot handle",
       "paragraphs": [
         {
-          "text": "Next comes the physical work. We skim, brush, and vacuum on every visit, clean the tile line, and remove debris."
+          "text": "Leaves, dirt, and debris affect both appearance and circulation. Skimming, brushing, and vacuuming remove material from the water and surfaces before it collects."
         },
         {
-          "text": "Emptying the baskets keeps water flowing freely through the system, which helps the filter and pump do their jobs."
+          "text": "Cleaning the tile line and emptying baskets completes the physical reset. These steps help the pool look cared for while supporting steady flow."
         }
-      ],
-      "bullets": [
-        "Skim, brush, and vacuum every visit",
-        "Clean the tile line and remove debris",
-        "Empty baskets and keep flow strong"
       ]
     },
     {
       "id": "equipment",
-      "title": "Equipment checks",
+      "title": "Equipment checks add an early-warning layer",
       "paragraphs": [
         {
-          "text": "We inspect the pumps, filters, and overall system performance, and monitor pressure as needed."
+          "text": "A clean pool still depends on a working circulation system. Pumps, filters, pressure, and general system performance deserve a regular look."
         },
         {
-          "text": "Catching a change early means you can deal with it before it turns into a bigger repair."
+          "text": "Changes in sound, flow, or pressure can provide an early clue. Clear communication helps you understand what needs attention and what can wait."
         }
       ],
-      "bullets": [
-        "Inspect pumps, filters, and system performance",
-        "Monitor pressure as needed",
-        "Catch issues before they turn into repairs"
-      ]
-    },
-    {
-      "id": "communication",
-      "title": "Clear communication",
-      "paragraphs": [
-        {
-          "text": "You should always know when we were there and what was done. If something needs attention, we tell you and give an honest recommendation."
-        },
-        {
-          "text": "The result is a clean, clear pool without you managing the weekly checklist yourself."
-        }
-      ]
+      "linkLabel": "Read about pool equipment warning signs",
+      "linkHref": "/blog/equipment-warning-signs/"
     }
-  ]
+  ],
+  "takeaways": [
+    "Test and balance the water consistently.",
+    "Skim, brush, and vacuum on every visit.",
+    "Keep baskets clear and circulation strong.",
+    "Inspect equipment and share honest updates."
+  ],
+  "serviceLabel": "Explore this service",
+  "serviceHref": "/weekly-pool-maintenance/"
 }

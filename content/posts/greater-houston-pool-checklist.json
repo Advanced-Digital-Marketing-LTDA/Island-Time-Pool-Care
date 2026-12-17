@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-17",
+  "category": "Local Pool Care",
+  "title": "A Simple Pool Care Checklist for Greater Houston",
+  "excerpt": "A practical weekly checklist covering water, cleaning, circulation, equipment, and notes for your next service visit.",
+  "image": "/images/backyard-pool-at-sunset.webp",
+  "imageAlt": "Greater Houston backyard pool ready for an evening swim",
+  "seoTitle": "Greater Houston Pool Care Checklist | Island Time Pool Care",
+  "seoDescription": "A practical weekly checklist covering water, cleaning, circulation, equipment, and notes for your next service visit.",
+  "intro": "Pool care becomes easier when every visit follows the same order. This checklist gives Greater Houston homeowners a simple way to review the whole pool, notice changes, and decide when to bring in professional help.",
+  "answer": "A useful pool checklist covers five areas: water levels and chemistry, debris and surface cleaning, baskets and circulation, equipment condition, and notes about anything changing. Consistency matters more than a complicated routine.",
+  "sections": [
+    {
+      "id": "water-and-surfaces",
+      "title": "Check the water and clean the surfaces",
+      "paragraphs": [
+        {
+          "text": "Begin with what you can see and measure. Test the water, note its clarity, and remove leaves or floating debris before they sink and break down."
+        },
+        {
+          "text": "Brush and vacuum the surfaces, then clean the tile line as needed. Keeping the same order makes changes easier to notice from week to week."
+        }
+      ],
+      "bullets": [
+        "Test and balance water levels",
+        "Skim floating debris",
+        "Brush and vacuum surfaces",
+        "Clean the tile line"
+      ]
+    },
+    {
+      "id": "flow-and-equipment",
+      "title": "Keep baskets, flow, and equipment in the routine",
+      "paragraphs": [
+        {
+          "text": "Empty the skimmer and pump baskets so collected debris does not restrict circulation. Then observe whether water movement and equipment operation look and sound normal."
+        },
+        {
+          "text": "Pay attention to filter pressure and any visible leaks. Record a change rather than relying on memory the next time you inspect the system."
+        }
+      ],
+      "linkLabel": "Get an equipment inspection",
+      "linkHref": "/pool-equipment-repair/"
+    },
+    {
+      "id": "notes-and-service",
+      "title": "Write down changes before they become mysteries",
+      "paragraphs": [
+        {
+          "text": "A short note about cloudy water, a new sound, or a pressure change can be valuable later. Include when you noticed it and whether it has happened before."
+        },
+        {
+          "text": "If the same issue keeps returning, schedule a professional evaluation. Weekly service can take the entire checklist off your hands while keeping you informed."
+        }
+      ],
+      "linkLabel": "See weekly service inclusions",
+      "linkHref": "/weekly-pool-maintenance/"
+    }
+  ],
+  "takeaways": [
+    "Use the same inspection order each week.",
+    "Clean water, surfaces, baskets, and the tile line.",
+    "Note pressure, sound, flow, and leak changes.",
+    "Bring in help when an issue repeats or persists."
+  ],
+  "serviceLabel": "Explore this service",
+  "serviceHref": "/weekly-pool-maintenance/"
+}

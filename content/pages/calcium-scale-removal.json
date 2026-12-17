@@ -1,36 +1,73 @@
 {
   "seoTitle": "Calcium Removal & Pool Tile Cleaning | Island Time Pool Care",
-  "seoDescription": "Calcium buildup removal and pool tile cleaning in Northwest Houston, starting at $599. Get a clean tile line back. Free quotes from Island Time Pool Care.",
+  "seoDescription": "Calcium buildup removal and pool tile cleaning in Greater Houston, starting at $599. Get a clean tile line back. Free quotes from Island Time Pool Care.",
   "blocks": [
     {
-      "_template": "heading",
-      "label": "Pool tile care",
-      "title": "Calcium buildup removal",
-      "titleEm": "& pool tile cleaning.",
-      "intro": "White calcium buildup on your pool tile makes the whole pool look older, cloudy, and neglected. We remove the stubborn white deposits from the tile line and bring back a clean, high-end look."
+      "_template": "pageHero",
+      "homeLabel": "Home",
+      "eyebrow": "Calcium & Scale Removal",
+      "title": "Calcium & Scale Removal",
+      "italicTitle": "",
+      "introduction": "Restore the clean, polished look of your pool tile.",
+      "ctaLabel": "Get a free quote today",
+      "ctaHref": "/#quote",
+      "image": "/images/clean-pool-tile.webp",
+      "imageAlt": "Clean, lustrous tile at a pool waterline",
+      "scrollLabel": "",
+      "scrollHref": ""
     },
     {
       "_template": "overview",
       "anchor": "included",
       "label": "Starting at $599",
-      "title": "What’s included",
-      "lede": "Book this service for visible calcium rings, hard-water buildup, or dull tile that needs a refresh.",
+      "title": "What this service covers.",
+      "lede": "Calcium rings and hard-water deposits can make an otherwise healthy pool look neglected. Our tile-cleaning service targets that stubborn white buildup and refreshes the waterline. Starting at $599. Ideal for visible calcium rings, hard-water buildup, dull-looking tile, or preparing your pool for guests, photos, or summer use.",
       "checklist": [
         "Removal of white calcium buildup around pool tile",
-        "Pool tile cleaning for a fresh, clean finish",
-        "A polished, high-end look for your pool",
-        "A good fit before guests, photos, or summer swimming"
+        "Pool tile cleaning for a refreshed appearance",
+        "Attention to visible calcium rings and hard-water deposits",
+        "A polished look for guests, photos, or summer use"
       ]
     },
     {
+      "_template": "process",
+      "anchor": "how-it-works",
+      "label": "A simple next step",
+      "title": "How to get",
+      "titleEm": "started.",
+      "intro": "Calcium buildup removal and pool tile cleaning starts at $599.",
+      "steps": [
+        {
+          "title": "Share a few details about the buildup and your pool."
+        },
+        {
+          "title": "We assess the tile and confirm the service scope."
+        },
+        {
+          "title": "We clean the deposits and restore a refreshed waterline."
+        }
+      ]
+    },
+    {
+      "_template": "feature",
+      "anchor": "related-guide",
+      "image": "/images/clean-pool-tile.webp",
+      "imageAlt": "Detailed tile installed at a swimming pool waterline",
+      "eyebrow": "Explore more",
+      "title": "How Calcium Buildup Changes Your Pool Tile",
+      "text": "Learn what those white waterline deposits do to the pool’s appearance and when professional cleaning makes sense.",
+      "linkLabel": "Read the related guide",
+      "linkHref": "/blog/calcium-buildup/"
+    },
+    {
       "_template": "callToAction",
-      "label": "Free quote",
-      "title": "Done dealing with",
-      "titleEm": "your pool?",
-      "text": "Get a free quote today.",
-      "button": "Get a free quote",
+      "label": "Done dealing with your pool?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
+      "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
+      "button": "Get a free quote today",
       "buttonHref": "/#quote",
-      "callLabel": "Prefer to talk?"
+      "callLabel": "Or call"
     }
   ]
 }

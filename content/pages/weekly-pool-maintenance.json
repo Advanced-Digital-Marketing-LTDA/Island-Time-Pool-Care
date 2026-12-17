@@ -1,44 +1,73 @@
 {
-  "seoTitle": "Weekly Pool Maintenance Northwest Houston | Island Time Pool Care",
-  "seoDescription": "Weekly pool maintenance in Northwest Houston: water chemistry, cleaning, and an equipment check on every visit. Owner operated. Get a free quote today.",
+  "seoTitle": "Weekly Pool Maintenance Greater Houston | Island Time Pool Care",
+  "seoDescription": "Weekly pool maintenance in Greater Houston: water chemistry, cleaning, and an equipment check on every visit. Owner operated. Get a free quote today.",
   "blocks": [
     {
-      "_template": "heading",
-      "label": "Weekly pool maintenance",
-      "title": "Reliable weekly",
-      "titleEm": "pool service.",
-      "intro": "Consistent weekly service for your Northwest Houston pool: water care and chemistry, cleaning and maintenance, and an equipment check."
+      "_template": "pageHero",
+      "homeLabel": "Home",
+      "eyebrow": "Weekly Pool Maintenance",
+      "title": "Weekly Pool Maintenance",
+      "italicTitle": "",
+      "introduction": "Reliable weekly care for clean, balanced, swim-ready water.",
+      "ctaLabel": "Get a free quote today",
+      "ctaHref": "/#quote",
+      "image": "/images/clean-pool-waterline.webp",
+      "imageAlt": "Clear blue pool water at a clean tile waterline",
+      "scrollLabel": "",
+      "scrollHref": ""
     },
     {
       "_template": "overview",
       "anchor": "included",
-      "label": "What’s included",
-      "title": "Everything your pool needs to stay clean, balanced, and running right.",
-      "lede": "We keep your pool clean, safe, and ready to swim.",
+      "label": "Service details",
+      "title": "What this service covers.",
+      "lede": "Consistent care helps prevent small pool issues from becoming weekend-stealing problems. We handle the routine work and keep you informed about what we find. We skim, brush, and vacuum every visit, test and balance the water, empty baskets, and inspect your pumps, filters, and system performance.",
       "checklist": [
-        "Test and balance water levels",
-        "Keep chemicals safe and consistent",
-        "Prevent algae and water issues",
-        "Skim, brush, and vacuum every visit",
-        "Clean the tile line and remove debris",
-        "Empty baskets and keep flow strong",
-        "Inspect pumps, filters, and system performance",
-        "Monitor pressure as needed",
-        "Catch issues before they turn into repairs",
-        "Reliable weekly visits",
-        "Clear communication every time",
-        "Honest recommendations when needed"
+        "Water testing and chemical balancing",
+        "Skimming, brushing, and vacuuming every visit",
+        "Tile-line cleaning, debris removal, and basket emptying",
+        "Pump, filter, pressure, and system performance checks"
       ]
     },
     {
+      "_template": "process",
+      "anchor": "how-it-works",
+      "label": "A simple next step",
+      "title": "How to get",
+      "titleEm": "started.",
+      "intro": "You get a clean, clear pool without managing the weekly checklist yourself.",
+      "steps": [
+        {
+          "title": "Tell us about your pool and its current routine."
+        },
+        {
+          "title": "We assess the water, surfaces, and equipment."
+        },
+        {
+          "title": "Your pool receives consistent care with clear updates."
+        }
+      ]
+    },
+    {
+      "_template": "feature",
+      "anchor": "related-guide",
+      "image": "/images/clean-pool-waterline.webp",
+      "imageAlt": "Clean pool tile and clear water at the waterline",
+      "eyebrow": "Explore more",
+      "title": "What Weekly Pool Maintenance Actually Includes",
+      "text": "See how water care, cleaning, equipment checks, and clear communication work together during a weekly visit.",
+      "linkLabel": "Read the related guide",
+      "linkHref": "/blog/weekly-pool-maintenance-checklist/"
+    },
+    {
       "_template": "callToAction",
-      "label": "Free quote",
-      "title": "Done dealing with",
-      "titleEm": "your pool?",
-      "text": "Get a free quote today.",
-      "button": "Get a free quote",
+      "label": "Done dealing with your pool?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
+      "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
+      "button": "Get a free quote today",
       "buttonHref": "/#quote",
-      "callLabel": "Prefer to talk?"
+      "callLabel": "Or call"
     }
   ]
 }

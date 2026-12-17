@@ -28,7 +28,7 @@ const { label = '', title = '', titleEm = '', intro = '', cta = '', ctaHref = '#
           <span class="process-step__number">0{index + 1}</span>
           <div>
             <h3>{step.title}</h3>
-            <p>{step.description}</p>
+            {step.description && <p>{step.description}</p>}
           </div>
         </li>
       ))}

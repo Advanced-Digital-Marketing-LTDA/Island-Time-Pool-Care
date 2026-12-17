@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-17",
+  "category": "Tile Cleaning",
+  "title": "How Calcium Buildup Changes Your Pool Tile",
+  "excerpt": "Learn what those white waterline deposits do to the pool’s appearance and when professional cleaning makes sense.",
+  "image": "/images/clean-pool-tile.webp",
+  "imageAlt": "Detailed tile installed at a swimming pool waterline",
+  "seoTitle": "Calcium Buildup on Pool Tile | Island Time Pool Care",
+  "seoDescription": "Learn what those white waterline deposits do to the pool’s appearance and when professional cleaning makes sense.",
+  "intro": "A white ring at the waterline can make the whole pool look older than it is. Because this buildup bonds to the tile, ordinary brushing may not be enough. Understanding the difference between routine debris and calcium deposits helps you choose the right cleaning approach.",
+  "answer": "Calcium buildup creates a white, rough-looking deposit along the pool tile and waterline. Specialized calcium removal and tile cleaning can remove the stubborn residue and restore a cleaner, more polished appearance.",
+  "sections": [
+    {
+      "id": "what-you-see",
+      "title": "Recognize calcium rings and hard-water deposits",
+      "paragraphs": [
+        {
+          "text": "Calcium buildup often appears as a white or chalky band where water meets tile. It may look cloudy from a distance and feel rough up close."
+        },
+        {
+          "text": "Unlike floating debris, these deposits stay attached to the surface. They can dull the color and detail of the waterline tile."
+        }
+      ]
+    },
+    {
+      "id": "why-cleaning-matters",
+      "title": "Cleaning restores the pool’s finished appearance",
+      "paragraphs": [
+        {
+          "text": "The waterline is one of the most visible parts of the pool. Removing the white deposits helps the tile look cleaner and restores a more cared-for appearance."
+        },
+        {
+          "text": "This can be especially useful before guests, photos, or the summer season. The goal is a refreshed tile line, not a temporary cover-up."
+        }
+      ],
+      "linkLabel": "Explore calcium and scale removal",
+      "linkHref": "/calcium-scale-removal/"
+    },
+    {
+      "id": "choose-service",
+      "title": "Choose a service matched to the buildup",
+      "paragraphs": [
+        {
+          "text": "Stubborn calcium requires a cleaning approach designed for the deposit and the tile. Aggressive do-it-yourself scraping or the wrong product can risk damaging the finish."
+        },
+        {
+          "text": "A professional assessment helps define the scope. Island Time’s calcium buildup removal and pool tile cleaning starts at $599."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "White waterline rings can be calcium or hard-water deposits.",
+    "Routine brushing may not remove bonded buildup.",
+    "Use a cleaning method suited to the tile and deposits.",
+    "Professional calcium removal starts at $599."
+  ],
+  "serviceLabel": "Explore this service",
+  "serviceHref": "/calcium-scale-removal/"
+}
