@@ -33,7 +33,6 @@ const hasDialog = items.some((item) => !item.href);
           <Fragment>
             {item.image && <img {...responsive(item.image, '(min-width: 1024px) 33vw, 100vw')} alt={item.imageAlt || ''} loading="lazy" decoding="async" />}
             <span class="service-tile__shade" aria-hidden="true"></span>
-            <span class="service-tile__number" aria-hidden="true">{number(index)}</span>
             <span class="service-tile__title">{item.title}<span class="service-tile__arrow" aria-hidden="true"><Icon name="arrow-up-right" size={18} strokeWidth={2} /></span></span>
           </Fragment>
         );

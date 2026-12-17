@@ -191,7 +191,6 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .service-tile__link { position: relative; isolation: isolate; display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 0; border-radius: var(--radius-md); padding: 0; background: var(--p-navy-deep); color: var(--p-white); text-align: left; transition: box-shadow 0.22s ease-out; }
 .service-tile__link > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .service-tile__shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgb(4 0 38 / 0.18), rgb(4 0 38 / 0.84)); }
-.service-tile__number { position: absolute; top: 18px; left: 18px; display: inline-flex; min-width: 44px; min-height: 30px; align-items: center; justify-content: center; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 999px; padding: 4px 10px; background: rgb(7 5 46 / 0.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: var(--head-font); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
 .service-tile__title { position: absolute; right: 20px; bottom: 20px; left: 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; font-family: var(--head-font); font-size: 1.35rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.15; }
 .service-tile__arrow { display: inline-flex; width: 38px; height: 38px; flex: 0 0 38px; align-items: center; justify-content: center; border-radius: 50%; background: var(--p-sun); color: var(--p-navy); }
 .service-tile__link:hover { box-shadow: 0 18px 40px rgb(2 0 30 / 0.28); }
@@ -318,7 +317,6 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
   .footer__reach { grid-column: 3; grid-row: 1; }
   .footer__hours { grid-column: 1 / -1; grid-row: 2; }
 }
-@media (max-width: 767px) { .footer__top nav { display: flex; } }
 
 /* Movement on hover only for visitors who have not asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -342,3 +340,76 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
   .site-header__links { display: flex; }
   .site-header .menu-toggle { display: none; }
 }
+
+/* Polish pass: one heading voice, equal weight for the phone and the quote, rounded photos everywhere. */
+
+/* Gradient pills paint under their transparent border too, so no off-color sliver shows at the edges. */
+.button { background-origin: border-box; }
+
+/* Headings on light surfaces share the navy and weight of the home page sections. */
+:is(.process__heading, .areas, .faq__intro, .inner-detail__copy, .blog-card__copy, .prose-page, .article-section, .article-takeaways, .article-related) :is(h2, h3) { color: var(--p-navy); }
+:is(.process__heading, .areas, .faq__intro, .inner-detail__copy) h2 { font-weight: 750; letter-spacing: -0.035em; }
+.blog-card__copy h2 { font-weight: 750; letter-spacing: -0.03em; }
+.blog-card__copy h2 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s ease-out; }
+.blog-card__copy h2 a:hover { text-decoration-color: currentColor; }
+.process__heading h2 em, .faq__intro h2 em { color: var(--p-aqua-dark); }
+.inner-hero h1 { color: var(--p-navy); font-weight: 800; letter-spacing: -0.045em; }
+.inner-hero h1 em { color: var(--p-aqua-dark); font-weight: 800; }
+.process-step__number { color: var(--p-aqua-dark); font-family: var(--head-font); font-weight: 700; }
+.process-step h3 { color: var(--p-navy); font-weight: 700; letter-spacing: -0.03em; }
+
+/* Photos round like the home page frames. */
+.inner-hero__visual img, .inner-detail__visual img { border-radius: var(--radius-lg); }
+.blog-card__image { border-radius: var(--radius-md); }
+
+/* The phone number is a pill the same height as the quote button wherever the two sit together. */
+.hero-actions .call-link, .estimate__contact a, .gallery-cta__call a {
+  display: inline-flex; min-height: 52px; align-items: center; gap: 10px; border: 1.5px solid currentColor; border-radius: 999px; padding: 12px 24px;
+  font-family: var(--head-font); font-size: 0.88rem; font-weight: 700; line-height: 1.2; text-decoration: none;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
+}
+.hero .hero-actions .call-link { border-color: rgb(255 255 255 / 0.6); }
+.hero .hero-actions .call-link:hover, .hero .hero-actions .call-link:focus-visible { border-color: var(--p-white); background: var(--p-white); color: var(--p-navy); }
+.inner-hero .hero-actions .call-link { color: var(--p-navy); }
+.inner-hero .hero-actions .call-link:hover, .inner-hero .hero-actions .call-link:focus-visible,
+.estimate__contact a:hover, .estimate__contact a:focus-visible,
+.gallery-cta__call a:hover, .gallery-cta__call a:focus-visible { background: var(--p-navy); border-color: var(--p-navy); color: var(--p-white); }
+.estimate__contact { gap: 12px; }
+.estimate__contact a { margin-top: 2px; font-size: 1rem; }
+.gallery-cta__call { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.gallery-cta__call a { padding-block: 12px; }
+@media (max-width: 420px) { .hero .hero-actions .call-link { justify-content: center; } }
+
+/* Closing band: the heading and the actions share the page's left edge instead of starting a third of the way in. */
+.gallery-cta__action p { color: var(--p-navy); font-size: 1.05rem; }
+@media (min-width: 1024px) {
+  .gallery-cta__action { margin-left: 0; gap: 48px; }
+  .gallery-cta__buttons { flex-direction: row; align-items: center; gap: 16px 20px; }
+}
+
+/* Footer: the menu runs in two columns so the footer is not one long list. */
+@media (min-width: 768px) {
+  .footer__top nav { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); align-content: start; gap: 0 40px; }
+}
+.footer__top nav .footer__heading { grid-column: 1 / -1; }
+
+/* With the phone now a pill, the hero's two actions sit side by side once there is room. */
+@media (min-width: 421px) { .hero__intro .hero-actions { flex-direction: row; align-items: center; } }
+@media (max-width: 767px) { .footer__credits { text-align: left; } }
+
+/* Guides: the title band clears the fixed header, and the article's smaller headings use the brand weight. */
+.article-hero { padding-top: calc(var(--topbar-h) + var(--header-h) + 40px); background: var(--p-navy-deep); }
+.article-hero h1 { color: var(--p-white); font-weight: 800; letter-spacing: -0.045em; }
+.article-hero .section-label { color: var(--p-sun); }
+.article-answer { border: 1px solid var(--p-aqua-pale); border-radius: var(--radius-md); background: rgb(195 237 246 / 0.35); }
+.article-section li { color: var(--p-ink); font-family: var(--body-font); }
+.article-section li::marker { color: var(--p-aqua-dark); }
+.article-related .blog-card__copy h3 { color: var(--p-navy); font-weight: 700; letter-spacing: -0.02em; }
+.author-box h2 { color: var(--p-navy); font-weight: 700; letter-spacing: -0.02em; }
+.author-box__label, .author-box__role { color: var(--p-aqua-dark); }
+.article-next { background: var(--p-aqua-pale); }
+.article-next__inner > p { color: var(--p-aqua-dark); font-weight: 600; }
+.article-hero__visual::after { background: linear-gradient(180deg, rgb(9 6 55 / 0.62), rgb(9 6 55 / 0.88)); }
+.article-next a { color: var(--p-navy); font-weight: 750; letter-spacing: -0.035em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s ease-out; }
+.article-next a:hover { text-decoration-color: currentColor; }
+.article-related .blog-card__copy { padding-top: 20px; }
