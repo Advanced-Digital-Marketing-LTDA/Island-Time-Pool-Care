@@ -408,3 +408,45 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .article-next a { color: var(--p-navy); font-weight: 750; letter-spacing: -0.035em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s ease-out; }
 .article-next a:hover { text-decoration-color: currentColor; }
 .article-related .blog-card__copy { padding-top: 20px; }
+
+/* Alignment: the top bar, the header and the hero's trust strip share the page's content edges at every width. */
+.topbar__inner, .site-header__inner { width: calc(100% - 40px); max-width: 1440px; margin-inline: auto; padding-inline: 0; }
+@media (min-width: 768px) { .topbar__inner, .site-header__inner { width: calc(100% - 64px); } }
+@media (min-width: 1024px) { .topbar__inner, .site-header__inner, .hero__trust ul, .hero__trust ul.page-shell { width: calc(100% - 80px); } }
+@media (min-width: 1280px) { .topbar__inner, .site-header__inner, .site-header.is-scrolled .site-header__inner, .hero__trust ul, .hero__trust ul.page-shell { width: calc(100% - 96px); padding-inline: 0; } }
+
+/* The service areas chevron keeps its tap area without adding to the gap before the next menu item. */
+.site-header__links .nav-item__toggle { margin-right: -8px; }
+
+/* Two-column sections split on the same twelve-column grid, so their second columns start on one line down the page. */
+@media (min-width: 800px) {
+  .inclusions__grid, .difference__grid, .services__heading { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .inclusions__grid > :first-child, .difference__grid > :first-child, .services__heading > :first-child { grid-column: 1 / 7; }
+  .inclusions__grid > :nth-child(2), .difference__grid > :nth-child(2), .services__heading > :nth-child(2) { grid-column: 8 / 13; }
+  .difference--text .difference__grid { grid-template-columns: minmax(0, 760px); }
+  .difference--text .difference__grid > * { grid-column: 1; }
+  .inclusions__visual { padding-left: 0; }
+}
+@media (min-width: 1200px) { .inclusions__grid { column-gap: 24px; } }
+@media (min-width: 1024px) {
+  .process__heading { grid-column: 1 / 7; }
+  .process__steps { grid-column: 8 / 13; }
+}
+@media (min-width: 900px) {
+  .inner-hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .inner-hero__grid > :first-child { grid-column: 1 / 7; }
+  .inner-hero__grid > :nth-child(2) { grid-column: 8 / 13; }
+}
+
+/* Footer: the contact note lines up with the links above it, and the legal links sit beside the copyright. */
+.footer__reach p { display: flex; min-height: 44px; align-items: center; }
+@media (min-width: 768px) {
+  .footer__bottom { justify-content: flex-start; align-items: center; }
+  .footer__tagline { margin-left: auto; }
+}
+
+/* Blog list: the first guide clears the title band, and each photo stops short of the next rule. */
+.blog-index__posts:not(.article-related .blog-index__posts) { padding-top: 48px; }
+.blog-index__posts:not(.article-related .blog-index__posts) > .blog-card:first-child { border-top: 0; padding-top: 0; }
+.blog-index__posts:not(.article-related .blog-index__posts) > .blog-card { padding-bottom: 32px; }
+@media (min-width: 1024px) { .blog-index__posts:not(.article-related .blog-index__posts) { padding-top: 72px; } }
