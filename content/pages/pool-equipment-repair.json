@@ -27,7 +27,9 @@
         "Circulation and system performance checks",
         "Pressure monitoring as needed",
         "Honest findings and repair recommendations"
-      ]
+      ],
+      "ctaLabel": "Losing water? See leak detection",
+      "ctaHref": "/pool-leak-detection/"
     },
     {
       "_template": "process",

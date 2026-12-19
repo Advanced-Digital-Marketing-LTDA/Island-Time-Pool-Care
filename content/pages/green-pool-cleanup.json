@@ -1,0 +1,114 @@
+{
+  "seoTitle": "Green Pool Cleanup in Greater Houston | Island Time Pool Care",
+  "seoDescription": "Green pool cleanup in Greater Houston. We clear algae, balance the water, and check your equipment, then keep it clear with weekly service. Get a free quote.",
+  "blocks": [
+    {
+      "_template": "pageHero",
+      "homeLabel": "Home",
+      "eyebrow": "Green Pool Cleanup",
+      "title": "Green Pool Cleanup",
+      "italicTitle": "",
+      "introduction": "Get your green pool clear and swim-ready again.",
+      "ctaLabel": "Get a free quote today",
+      "ctaHref": "/#quote",
+      "image": "/images/pool-and-spa-at-sunset.webp",
+      "imageAlt": "Clean residential pool and spa at sunset",
+      "scrollLabel": "",
+      "scrollHref": ""
+    },
+    {
+      "_template": "overview",
+      "anchor": "included",
+      "label": "Service details",
+      "title": "What this service covers.",
+      "lede": "Green water means algae has taken hold, usually after the chemistry slips, the filter falls behind, or a storm fills the pool with debris. We clear the debris, treat and balance the water, brush and vacuum the surfaces, and check the pump and filter so the water can clear. Then we tell you what caused it and how to keep it from coming back.",
+      "checklist": [
+        "Debris removal, skimming, and emptying baskets",
+        "Water testing, treatment, and chemical balancing",
+        "Brushing and vacuuming the walls and floor",
+        "Pump and filter checks so the water can clear"
+      ],
+      "ctaLabel": "See weekly pool maintenance",
+      "ctaHref": "/weekly-pool-maintenance/"
+    },
+    {
+      "_template": "process",
+      "anchor": "how-it-works",
+      "label": "A simple next step",
+      "title": "How to get",
+      "titleEm": "started.",
+      "intro": "Tell us how green the water is and how long it has been that way.",
+      "steps": [
+        {
+          "title": "Tell us about the water and when it turned green."
+        },
+        {
+          "title": "We clean the pool, treat the water, and check the equipment."
+        },
+        {
+          "title": "Weekly service keeps the water clear from there."
+        }
+      ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions",
+      "title": "Green pool",
+      "titleEm": "questions.",
+      "questions": [
+        {
+          "question": "Why did my pool turn green?",
+          "answer": "Algae grows when the chlorine runs low, the water falls out of balance, or the filter and pump stop moving water well. Heat, rain, and leaves speed it up.",
+          "linkLabel": "Why pool water gets cloudy",
+          "linkHref": "/blog/cloudy-pool-water/"
+        },
+        {
+          "question": "How long does a green pool cleanup take?",
+          "answer": "It depends on how green the water is, how much debris sits in the pool, and how well the filter runs. We tell you what to expect after we see the pool."
+        },
+        {
+          "question": "Can I swim in a green pool?",
+          "answer": "Stay out until the water is clear and balanced. Algae can hide the floor and the steps, and unbalanced water can irritate skin and eyes."
+        },
+        {
+          "question": "How do I stop it from turning green again?",
+          "answer": "Keep the chemistry balanced and the water moving every week. Our weekly pool maintenance covers water testing, chemical balancing, brushing, vacuuming, and equipment checks.",
+          "linkLabel": "Weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
+        },
+        {
+          "question": "Do you clean green pools in my area?",
+          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Contact us to confirm your address.",
+          "linkLabel": "See service areas",
+          "linkHref": "/service-areas/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
+    },
+    {
+      "_template": "feature",
+      "anchor": "related-guide",
+      "image": "/images/clean-pool-waterline.webp",
+      "imageAlt": "Clear blue pool water at a clean tile waterline",
+      "eyebrow": "Explore more",
+      "title": "Why Your Pool Water Gets Cloudy",
+      "text": "Cloudiness can involve water balance, filtration, debris, or circulation. Start with the most useful checks.",
+      "linkLabel": "Read the related guide",
+      "linkHref": "/blog/cloudy-pool-water/"
+    },
+    {
+      "_template": "callToAction",
+      "label": "Done with green water?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
+      "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
+      "button": "Get a free quote today",
+      "buttonHref": "/#quote",
+      "callLabel": "Or call"
+    }
+  ]
+}

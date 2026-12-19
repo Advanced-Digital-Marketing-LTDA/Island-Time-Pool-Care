@@ -51,6 +51,14 @@
         "href": "/pool-equipment-repair/"
       },
       {
+        "label": "Leak detection",
+        "href": "/pool-leak-detection/"
+      },
+      {
+        "label": "Green pool cleanup",
+        "href": "/green-pool-cleanup/"
+      },
+      {
         "label": "Calcium & scale removal",
         "href": "/calcium-scale-removal/"
       },
@@ -69,6 +77,10 @@
       {
         "label": "Blog",
         "href": "/blog/"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq/"
       },
       {
         "label": "Contact",
@@ -153,6 +165,7 @@
       "Pool equipment repair",
       "Calcium & scale removal",
       "Leak detection",
+      "Green pool cleanup",
       "Pool renovations",
       "Not sure yet"
     ],

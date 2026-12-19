@@ -1,0 +1,110 @@
+{
+  "seoTitle": "Pool Leak Detection in Greater Houston | Island Time Pool Care",
+  "seoDescription": "Losing pool water? Island Time Pool Care checks for pool leaks across Greater Houston, explains what we find, and recommends the repair. Get a free quote.",
+  "blocks": [
+    {
+      "_template": "pageHero",
+      "homeLabel": "Home",
+      "eyebrow": "Pool Leak Detection",
+      "title": "Pool Leak Detection",
+      "italicTitle": "",
+      "introduction": "Find out where your pool is losing water, and what to do next.",
+      "ctaLabel": "Get a free quote today",
+      "ctaHref": "/#quote",
+      "image": "/images/backyard-lap-pool.webp",
+      "imageAlt": "Backyard lap pool beside a wooden cabana",
+      "scrollLabel": "",
+      "scrollHref": ""
+    },
+    {
+      "_template": "overview",
+      "anchor": "included",
+      "label": "Service details",
+      "title": "What this service covers.",
+      "lede": "A pool that needs topping up every few days, a wet patch near the equipment, or a cracked tile line can point to a leak. We look at the pool, the equipment, and the spots you have noticed, then explain what we find and the repair we recommend. You hear the findings from the same owner-operated team that does the work.",
+      "checklist": [
+        "A look at the water loss you have noticed",
+        "Pump, filter, and equipment pad inspection",
+        "A check of tile lines, fittings, and visible surfaces",
+        "Honest findings and a repair recommendation"
+      ]
+    },
+    {
+      "_template": "process",
+      "anchor": "how-it-works",
+      "label": "A simple next step",
+      "title": "How to get",
+      "titleEm": "started.",
+      "intro": "Tell us how fast the water level drops and where you see wet spots.",
+      "steps": [
+        {
+          "title": "Tell us what you have noticed about the water level."
+        },
+        {
+          "title": "We inspect the pool, the equipment, and the problem areas."
+        },
+        {
+          "title": "You get clear findings and the next step for the repair."
+        }
+      ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions",
+      "title": "Pool leak",
+      "titleEm": "questions.",
+      "questions": [
+        {
+          "question": "How do I know if my pool is leaking?",
+          "answer": "Watch the water level. If you top up the pool more often than usual, see wet ground near the equipment or the pool wall, or find cracks along the tile line, call us and describe what you see."
+        },
+        {
+          "question": "Is it a leak or evaporation?",
+          "answer": "Try the bucket test. Fill a bucket with pool water, set it on a pool step, and mark the water level inside the bucket and on the pool wall. Run the pump as usual. After 24 hours, compare the two marks. If the pool dropped more than the bucket, the pool is losing water beyond evaporation."
+        },
+        {
+          "question": "What should I tell you when I call?",
+          "answer": "Tell us how much water the pool loses and how often you top it up, where you see wet spots, and whether the equipment sounds or runs differently. Those details help us know where to start."
+        },
+        {
+          "question": "Can you repair the leak too?",
+          "answer": "After we inspect the pool, we explain what we found and recommend the repair. Pump, filter, and system problems fall under our pool equipment repair service.",
+          "linkLabel": "Pool equipment repair",
+          "linkHref": "/pool-equipment-repair/"
+        },
+        {
+          "question": "Do you check for leaks in my area?",
+          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Contact us to confirm your address.",
+          "linkLabel": "See service areas",
+          "linkHref": "/service-areas/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
+    },
+    {
+      "_template": "feature",
+      "anchor": "related-guide",
+      "image": "/images/backyard-lap-pool.webp",
+      "imageAlt": "Backyard lap pool beside a wooden cabana",
+      "eyebrow": "Explore more",
+      "title": "Pool Equipment Warning Signs You Shouldn’t Ignore",
+      "text": "New noises, weak flow, and pressure changes can tell you when the system needs a closer look.",
+      "linkLabel": "Read the related guide",
+      "linkHref": "/blog/equipment-warning-signs/"
+    },
+    {
+      "_template": "callToAction",
+      "label": "Losing water?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
+      "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
+      "button": "Get a free quote today",
+      "buttonHref": "/#quote",
+      "callLabel": "Or call"
+    }
+  ]
+}
