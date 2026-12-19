@@ -427,7 +427,6 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
   .difference--text .difference__grid > * { grid-column: 1; }
   .inclusions__visual { padding-left: 0; }
 }
-@media (min-width: 1200px) { .inclusions__grid { column-gap: 24px; } }
 @media (min-width: 1024px) {
   .process__heading { grid-column: 1 / 7; }
   .process__steps { grid-column: 8 / 13; }
