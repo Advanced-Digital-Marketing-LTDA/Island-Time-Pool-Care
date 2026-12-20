@@ -1,0 +1,102 @@
+{
+  "seoTitle": "Pool Service FAQ | Island Time Pool Care, Greater Houston",
+  "seoDescription": "Answers about Island Time Pool Care: weekly pool service, repairs, leak detection, calcium removal from $599, service areas, and free quotes in Greater Houston.",
+  "blocks": [
+    {
+      "_template": "heading",
+      "label": "FAQ",
+      "title": "Pool service",
+      "titleEm": "questions, answered.",
+      "intro": "Answers about our services, service areas, and free quotes. Have a question we don’t cover? Call (832) 304-4099."
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions",
+      "title": "Common",
+      "titleEm": "questions.",
+      "questions": [
+        {
+          "question": "What services does Island Time Pool Care offer?",
+          "answer": "We offer weekly pool maintenance, commercial pool service, pool equipment repair, leak detection, green pool cleanup, calcium and scale removal, and pool renovations.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
+        },
+        {
+          "question": "What happens during a weekly visit?",
+          "answer": "We test and balance the water, skim, brush, and vacuum, clean the tile line, empty the baskets, and inspect the pump, filter, and system performance. You hear what we found.",
+          "linkLabel": "What weekly maintenance includes",
+          "linkHref": "/blog/weekly-pool-maintenance-checklist/"
+        },
+        {
+          "question": "Which areas do you serve?",
+          "answer": "We serve Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. If your address is nearby but not listed, contact us to confirm availability.",
+          "linkLabel": "See service areas",
+          "linkHref": "/service-areas/"
+        },
+        {
+          "question": "How much does weekly pool service cost?",
+          "answer": "The price depends on your pool and what it needs. Request a free quote and our team will follow up with the details.",
+          "linkLabel": "Get a free quote",
+          "linkHref": "/contact/"
+        },
+        {
+          "question": "How much does calcium removal cost?",
+          "answer": "Calcium buildup removal and pool tile cleaning starts at $599.",
+          "linkLabel": "Calcium & scale removal",
+          "linkHref": "/calcium-scale-removal/"
+        },
+        {
+          "question": "Do you service commercial pools?",
+          "answer": "Yes. We handle routine cleaning, water care, and equipment checks for commercial pools, with clear updates so issues get handled before they disrupt your guests.",
+          "linkLabel": "Commercial pool service",
+          "linkHref": "/commercial-pool-service/"
+        },
+        {
+          "question": "Can you fix my pool equipment?",
+          "answer": "We inspect the pump, filter, and system, find the issue, and give you an honest recommendation for the next step.",
+          "linkLabel": "Pool equipment repair",
+          "linkHref": "/pool-equipment-repair/"
+        },
+        {
+          "question": "I think my pool is leaking. Can you help?",
+          "answer": "Yes. We look at the water loss, the equipment, and the spots you have noticed, then explain what we find and the repair we recommend.",
+          "linkLabel": "Pool leak detection",
+          "linkHref": "/pool-leak-detection/"
+        },
+        {
+          "question": "My pool turned green. What now?",
+          "answer": "We clear the debris, treat and balance the water, brush and vacuum, and check the pump and filter. Weekly service keeps it clear afterward.",
+          "linkLabel": "Green pool cleanup",
+          "linkHref": "/green-pool-cleanup/"
+        },
+        {
+          "question": "Who will I work with?",
+          "answer": "Island Time Pool Care is owner operated. You work with a team that shows up, communicates clearly, and gives honest recommendations.",
+          "linkLabel": "About Island Time",
+          "linkHref": "/about/"
+        },
+        {
+          "question": "How do I get a quote?",
+          "answer": "Call (832) 304-4099 or send the quote form. A member of our team will follow up to confirm your details and answer your questions.",
+          "linkLabel": "Contact us",
+          "linkHref": "/contact/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": true,
+      "collapsible": true
+    },
+    {
+      "_template": "callToAction",
+      "label": "Ready for worry-free pool care?",
+      "title": "Let’s make your",
+      "titleEm": "pool perfect.",
+      "text": "Tell us what your pool needs. A member of our team will follow up to confirm the details and answer your questions.",
+      "button": "Get a free quote today",
+      "buttonHref": "/#quote",
+      "callLabel": "Or call"
+    }
+  ]
+}

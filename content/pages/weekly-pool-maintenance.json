@@ -27,7 +27,9 @@
         "Skimming, brushing, and vacuuming every visit",
         "Tile-line cleaning, debris removal, and basket emptying",
         "Pump, filter, pressure, and system performance checks"
-      ]
+      ],
+      "ctaLabel": "Pool turned green? See green pool cleanup",
+      "ctaHref": "/green-pool-cleanup/"
     },
     {
       "_template": "process",
