@@ -31,7 +31,8 @@ const loaded: Page[] = Object.entries(pageFiles).map(([file, doc]) => {
   const name = file.split('/').pop()!.replace(/\.json$/, '');
   const where = `content/pages/${name}.json`;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`${where}: page file names use lowercase letters, numbers and single dashes.`);
-  if (reserved.has(name)) throw new Error(`${where}: "${name}" is reserved for the site (an API route, an old URL redirect or the 404 page).`);
+  // The front page lives at /, so the old /home address can redirect to it.
+  if (name !== 'home' && reserved.has(name)) throw new Error(`${where}: "${name}" is reserved for the site (an API route, an old URL redirect or the 404 page).`);
   const blocks = doc.blocks ?? [];
   const anchors = new Set<string>(['top']);
   blocks.forEach((block, index) => {

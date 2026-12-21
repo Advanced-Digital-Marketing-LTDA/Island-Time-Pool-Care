@@ -5,6 +5,6 @@ export const services = [
   { slug: 'pool-equipment-repair', name: 'Pool equipment repair' },
   { slug: 'pool-leak-detection', name: 'Pool leak detection' },
   { slug: 'green-pool-cleanup', name: 'Green pool cleanup' },
-  { slug: 'calcium-scale-removal', name: 'Calcium buildup removal and pool tile cleaning' },
+  { slug: 'pool-calcium-removal', name: 'Calcium buildup removal and pool tile cleaning' },
   { slug: 'pool-renovations', name: 'Pool renovations' },
 ] as const;
