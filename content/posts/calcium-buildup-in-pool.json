@@ -34,7 +34,7 @@
         }
       ],
       "linkLabel": "Explore calcium and scale removal",
-      "linkHref": "/calcium-scale-removal/"
+      "linkHref": "/pool-calcium-removal/"
     },
     {
       "id": "choose-service",
@@ -56,5 +56,5 @@
     "Professional calcium removal starts at $599."
   ],
   "serviceLabel": "Explore this service",
-  "serviceHref": "/calcium-scale-removal/"
+  "serviceHref": "/pool-calcium-removal/"
 }
