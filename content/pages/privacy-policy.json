@@ -11,7 +11,7 @@
     },
     {
       "_template": "prose",
-      "updated": "Last updated: December 16, 2026",
+      "updated": "Last updated: December 22, 2026",
       "sections": [
         {
           "title": "Information we collect",
@@ -35,7 +35,9 @@
           "lines": [
             "We send text messages only to people who have agreed to receive them. Marketing messages and transactional messages are separate choices, and you can opt out of either at any time by replying STOP. Reply HELP for help.",
             "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent are not shared with any third parties, except the service providers that deliver our messages on our behalf.",
-            "Message and data rates may apply. Message frequency varies by subscription type."
+            "Message and data rates may apply. How often we text you depends on the messages you choose:",
+            "- Marketing messages: frequency varies (approx. 4–6 msgs/month).",
+            "- Transactional messages: frequency depends on your activity, such as service visits and quote requests."
           ]
         },
         {
@@ -53,7 +55,7 @@
         {
           "title": "Contact us",
           "lines": [
-            "Questions about this policy: call Island Time Pool Care at (832) 304-4099."
+            "Questions about this policy: call Island Time Pool Care at (832) 304-4099 or email justin@islandtimepoolcare.com."
           ]
         }
       ]

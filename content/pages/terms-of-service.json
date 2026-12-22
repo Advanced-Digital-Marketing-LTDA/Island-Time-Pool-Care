@@ -11,7 +11,7 @@
     },
     {
       "_template": "prose",
-      "updated": "Last updated: December 16, 2026",
+      "updated": "Last updated: December 22, 2026",
       "sections": [
         {
           "title": "Text message program",
@@ -26,7 +26,7 @@
           "title": "Opting out and getting help",
           "lines": [
             "Reply STOP to opt out of any or all messages at any time. After you reply STOP we will send one message confirming you are unsubscribed and no more after that. To sign up again, use the sign-up form on our website.",
-            "Reply HELP for help, or call us at (832) 304-4099."
+            "Reply HELP for help, call us at (832) 304-4099 or email justin@islandtimepoolcare.com."
           ]
         },
         {
@@ -58,7 +58,7 @@
         {
           "title": "Contact us",
           "lines": [
-            "Questions about these terms: call Island Time Pool Care at (832) 304-4099."
+            "Questions about these terms: call Island Time Pool Care at (832) 304-4099 or email justin@islandtimepoolcare.com."
           ]
         }
       ]
