@@ -151,7 +151,12 @@
       }
     ]
   },
-  "social": [],
+  "social": [
+    {
+      "label": "Island Time Pool Care on Google",
+      "href": "https://www.google.com/maps?cid=6981438015988089244"
+    }
+  ],
   "quote": {
     "label": "Get a free quote",
     "titleLine": "Request a",
