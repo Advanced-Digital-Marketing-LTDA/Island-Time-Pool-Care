@@ -15,7 +15,7 @@ export const smsConsent = {
   terms: 'I have read and agree to the Terms of Service and Privacy Policy.',
   submit: 'Yes, Sign Me Up!',
   rates: 'Msg & data rates may apply. Message frequency varies by subscription type. You are not required to consent as a condition of purchase.',
-  stopHelp: `Reply STOP to opt out of any or all messages at any time. Reply HELP for help or contact us at ${phone}.`,
+  stopHelp: `Reply STOP to opt out of any or all messages at any time. Reply HELP for help, or contact us at ${phone} or justin@islandtimepoolcare.com.`,
   confirmation: `Thanks. We received your sign-up for text messages from ${name}, for the message types you chose. Reply STOP to opt out or HELP for help at any time.`,
 };
 
