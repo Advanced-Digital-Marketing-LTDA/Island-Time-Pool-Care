@@ -1,4 +1,5 @@
-# Read from the trusted base; proposed changes cannot alter their own review.
+# RewardGuard loads this file from the PR's base commit (its `policy-base` input),
+# so edits here apply only after they merge.
 run_tests = false
 
 [judge]
