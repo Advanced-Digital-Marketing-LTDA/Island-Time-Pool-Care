@@ -17,13 +17,14 @@ const write = (name, doc) => {
 };
 
 try {
-  const real = readdirSync(pagesDir).filter((f) => f.endsWith('.json')).map((f) => ({ slug: f.slice(0, -5), ...JSON.parse(readFileSync(new URL(f, pagesDir), 'utf8')) }));
+  const real = readdirSync(pagesDir, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => ({ slug: f.slice(0, -5), ...JSON.parse(readFileSync(new URL(f, pagesDir), 'utf8')) }));
   write('zz-test-bare', { seoTitle: 'Bare', seoDescription: 'Every section with no content', blocks: blockNames.map((_template) => ({ _template })) });
   write('zz-test-empty', { seoTitle: 'Empty', blocks: [] });
   write('zz-test-nothing', {});
   write('zz-test-hidden', { seoTitle: 'Hidden', blocks: real[0].blocks.map((block) => ({ ...block, hidden: true })) });
   for (const page of real) {
-    const { slug, ...doc } = page;
+    const { slug: path, ...doc } = page;
+    const slug = path.replaceAll('/', '-');
     write(`zz-test-${slug}-rev`, { ...doc, blocks: [...doc.blocks].reverse() });
     doc.blocks.forEach((_, i) => write(`zz-test-${slug}-hide-${i}`, { ...doc, blocks: doc.blocks.map((block, j) => (j === i ? { ...block, hidden: true } : block)) }));
   }

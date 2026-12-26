@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
 // Checks the built site (run `npm run build` first). Expectations come from the page documents in
@@ -19,7 +20,7 @@ const pagesCollection = lock.schema.collections.find((collection) => collection.
 const templates = pagesCollection.fields.find((field) => field.name === 'blocks').templates.map((template) => template.name);
 assert.deepEqual([...templates].sort(), [...blockNames].sort(), 'Tina section types and the renderer differ (rebuild tina-lock.json: npx tinacms build --local --skip-cloud-checks)');
 
-const pages = readdirSync(new URL('content/pages/', site)).filter((f) => f.endsWith('.json')).map((f) => {
+const pages = readdirSync(new URL('content/pages/', site), { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => {
   const slug = f.slice(0, -5);
   return { slug, path: slug === 'home' ? '' : slug, ...json(`content/pages/${f}`) };
 });
@@ -157,6 +158,27 @@ if (outputExists('blog')) {
 
 // Old addresses go to pages that exist.
 for (const [from, to] of Object.entries(redirects)) assert.ok(outputExists(to), `${from} redirects to ${to}, which is not built`);
+
+// The running server answers every old address, with or without the closing slash, with a permanent redirect to its new page.
+const port = 4397;
+const server = spawn(process.execPath, ['server.mjs'], { cwd: site, env: { ...process.env, HOST: '127.0.0.1', PORT: String(port) }, stdio: ['ignore', 'pipe', 'inherit'] });
+try {
+  await new Promise((resolve, reject) => {
+    server.stdout.on('data', (chunk) => String(chunk).includes('listening') && resolve());
+    server.on('exit', (code) => reject(new Error(`server exited (${code})`)));
+  });
+  const origin = `http://127.0.0.1:${port}`;
+  for (const [from, to] of Object.entries(redirects)) {
+    for (const path of [from, `${from}/`]) {
+      const res = await fetch(`${origin}${path}`, { redirect: 'manual' });
+      assert.equal(res.status, 301, `${path} should redirect permanently`);
+      assert.equal(new URL(res.headers.get('location'), origin).pathname, to, `${path} should redirect to ${to}`);
+    }
+    assert.equal((await fetch(`${origin}${to}`, { redirect: 'manual' })).status, 200, `${to} should load without another redirect`);
+  }
+} finally {
+  server.kill();
+}
 
 // Both menus only link to pages that exist, and the current page marks itself.
 const navTargets = [...settings.nav, ...settings.footer.nav].map((item) => item.href).filter((href) => href.startsWith('/') && !href.startsWith('/#'));

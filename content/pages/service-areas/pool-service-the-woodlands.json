@@ -1,18 +1,18 @@
 {
-  "seoTitle": "Pool Service in Spring, TX | Island Time Pool Care",
-  "seoDescription": "Routine pool maintenance and expert help for Spring pool owners. Explore Island Time Pool Care services and request a free quote.",
+  "seoTitle": "Pool Service in The Woodlands, TX | Island Time Pool Care",
+  "seoDescription": "Thoughtful pool care for homes and businesses in The Woodlands. Explore Island Time Pool Care services and request a free quote.",
   "blocks": [
     {
       "_template": "pageHero",
       "homeLabel": "Home",
-      "eyebrow": "Pool service in Spring",
+      "eyebrow": "Pool service in The Woodlands",
       "title": "Pool service in",
-      "italicTitle": "Spring, TX",
-      "introduction": "Routine pool maintenance and expert help for Spring pool owners.",
+      "italicTitle": "The Woodlands, TX",
+      "introduction": "Thoughtful pool care for homes and businesses in The Woodlands.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
-      "image": "/images/clean-pool-waterline.webp",
-      "imageAlt": "Clear blue pool water at a clean tile waterline",
+      "image": "/images/backyard-lap-pool.webp",
+      "imageAlt": "Backyard lap pool beside a wooden cabana",
       "scrollLabel": "",
       "scrollHref": ""
     },
@@ -20,8 +20,8 @@
       "_template": "overview",
       "anchor": "overview",
       "label": "Local pool care",
-      "title": "Pool care for Spring properties.",
-      "lede": "Island Time Pool Care helps Spring pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in Spring."
+      "title": "Pool care for The Woodlands properties.",
+      "lede": "Island Time Pool Care helps The Woodlands pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in The Woodlands."
     },
     {
       "_template": "services",
@@ -100,14 +100,14 @@
       "intro": "Choose another location or read our practical Greater Houston pool-care checklist.",
       "linkLabel": "Read the Greater Houston checklist",
       "linkHref": "/blog/greater-houston-pool-checklist/",
-      "exclude": "/pool-service-spring/"
+      "exclude": "/service-areas/pool-service-the-woodlands/"
     },
     {
       "_template": "callToAction",
       "label": "Done dealing with your pool?",
       "title": "Let’s make your",
       "titleEm": "pool perfect.",
-      "text": "Tell us what your Spring pool needs. A member of our team will follow up to confirm availability and answer your questions.",
+      "text": "Tell us what your The Woodlands pool needs. A member of our team will follow up to confirm availability and answer your questions.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"
