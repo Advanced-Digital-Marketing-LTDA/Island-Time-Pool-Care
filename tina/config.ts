@@ -173,7 +173,7 @@ const templates = [
     str('label', 'Small heading (optional)'), str('title', 'Heading (optional)', 'Leave empty to use the service areas heading from Site settings.'), text('intro', 'Introduction (optional)'),
     str('linkLabel', 'Link label (optional)', 'Shown under the list. Leave empty to show the line under the service areas from Site settings.'), href('linkHref', 'Link'),
     { type: 'boolean', name: 'summaries', label: 'Show each area’s short line', description: 'The short line comes from Site settings, footer, service areas.' },
-    str('exclude', 'Leave out this area page (optional)', 'For example "/pool-service-cypress/" on the Cypress page, so the list shows the other areas.'),
+    str('exclude', 'Leave out this area page (optional)', 'For example "/service-areas/pool-service-cypress/" on the Cypress page, so the list shows the other areas.'),
   ], { anchor: 'areas', linkHref: '/contact/' }),
   block('inclusions', 'What’s included: list beside a photo', [
     str('label', 'Small heading'), text('title', 'Heading', 'Press Enter to start a new line.'),
@@ -233,7 +233,7 @@ export default defineConfig({
           str('contactTitle', 'Contact column heading', 'Shown over the phone number, the quote link and the line under the service areas.'),
           str('areasTitle', 'Service areas heading'),
           text('areasNote', 'Line under the service areas', 'Shown under the service areas section, for example that you serve the Greater Houston area.'),
-          items('areas', 'Service areas', 'name', [str('name', 'City'), str('href', 'City page (optional)', 'For example "/pool-service-cypress/". The area becomes a link in the service areas sections and the footer. Leave empty for an area without its own page.'), str('summary', 'Short line (optional)', 'Shown under the city name on the service areas page.')]),
+          items('areas', 'Service areas', 'name', [str('name', 'City'), str('href', 'City page (optional)', 'For example "/service-areas/pool-service-cypress/". The area becomes a link in the service areas sections and the footer. Leave empty for an area without its own page.'), str('summary', 'Short line (optional)', 'Shown under the city name on the service areas page.')]),
           str('hoursTitle', 'Hours heading'),
           items('hours', 'Hours', 'days', [str('days', 'Days'), str('time', 'Hours')]),
           str('copyright', 'Copyright name', 'Shown after © and the current year.'),
@@ -262,13 +262,13 @@ export default defineConfig({
         path: 'content/pages',
         format: 'json',
         ui: {
-          // Pages are flat files: the file name is the address, so no folders.
+          // The folder and file name are the address. City pages live in the service-areas folder; editors cannot add folders.
           allowedActions: { createNestedFolder: false },
           filename: { slugify: slugifyFrom('seoTitle') },
           defaultItem: () => ({ seoTitle: 'New page', blocks: [] }),
         },
         fields: [
-          { ...str('seoTitle', 'Page title', 'Also the title in search results and browser tabs. The file name becomes the page address: "custom-patios" is /custom-patios/. The page named "home" is the front page: never delete it, or the site stops building.'), isTitle: true, required: true },
+          { ...str('seoTitle', 'Page title', 'Also the title in search results and browser tabs. The file name becomes the page address: "custom-patios" is /custom-patios/, and a page in the service-areas folder is under /service-areas/. The page named "home" is the front page: never delete it, or the site stops building.'), isTitle: true, required: true },
           text('seoDescription', 'Search description'),
           { type: 'boolean', name: 'noindex', label: 'Keep out of search results', description: 'For pages such as the thank-you page: search engines skip the page and it is left out of the sitemap.' },
           {
