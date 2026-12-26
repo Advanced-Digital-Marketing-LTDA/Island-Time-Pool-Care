@@ -22,7 +22,7 @@ node scripts/test-forms.mjs    # runs both form endpoints against a stand-in Fra
 
 ## Content
 
-- `content/pages/*.json`: every page. The file name is the address (`weekly-pool-maintenance.json` is `/weekly-pool-maintenance/`, `home.json` is the front page); a page is a list of sections. Never delete `home`.
+- `content/pages/*.json`: every page. The file name is the address (`weekly-pool-maintenance.json` is `/weekly-pool-maintenance/`, `service-areas/pool-service-katy.json` is `/service-areas/pool-service-katy/`, `home.json` is the front page); a page is a list of sections. Never delete `home`.
 - `content/settings.json`: business name, logo, phone, menu, footer, social links, the quote form copy and its service choices.
 - `content/posts/*.json` and `content/blog.json`: blog articles (none yet).
 - `tina/config.ts`: the editor schema. After changing it, run `npx tinacms build --local --skip-cloud-checks` and commit `tina/tina-lock.json` (CI checks this).

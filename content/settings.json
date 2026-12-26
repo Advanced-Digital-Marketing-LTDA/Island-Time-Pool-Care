@@ -101,42 +101,42 @@
     "areas": [
       {
         "name": "Houston",
-        "href": "/pool-service-houston/",
+        "href": "/service-areas/pool-service-houston/",
         "summary": "Weekly service, repairs, and renovations."
       },
       {
         "name": "Cypress",
-        "href": "/pool-service-cypress/",
+        "href": "/service-areas/pool-service-cypress/",
         "summary": "Hands-on care for residential and commercial pools."
       },
       {
         "name": "Tomball",
-        "href": "/pool-service-tomball/",
+        "href": "/service-areas/pool-service-tomball/",
         "summary": "Dependable cleaning, water care, and equipment support."
       },
       {
         "name": "Spring",
-        "href": "/pool-service-spring/",
+        "href": "/service-areas/pool-service-spring/",
         "summary": "Routine maintenance and expert pool solutions."
       },
       {
         "name": "Katy",
-        "href": "/pool-service-katy/",
+        "href": "/service-areas/pool-service-katy/",
         "summary": "Cleaning, equipment care, and pool renovations."
       },
       {
         "name": "The Woodlands",
-        "href": "/pool-service-the-woodlands/",
+        "href": "/service-areas/pool-service-the-woodlands/",
         "summary": "Thoughtful pool care for homes and businesses."
       },
       {
         "name": "Sugar Land",
-        "href": "/pool-service-sugar-land/",
+        "href": "/service-areas/pool-service-sugar-land/",
         "summary": "Weekly service, repairs, and tile cleaning."
       },
       {
         "name": "Pearland",
-        "href": "/pool-service-pearland/",
+        "href": "/service-areas/pool-service-pearland/",
         "summary": "Reliable care for residential and commercial pools."
       }
     ],

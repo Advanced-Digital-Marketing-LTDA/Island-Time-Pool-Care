@@ -1,18 +1,18 @@
 {
-  "seoTitle": "Pool Service in Pearland, TX | Island Time Pool Care",
-  "seoDescription": "Friendly, reliable pool care for Pearland homes and commercial properties. Explore Island Time Pool Care services and request a free quote.",
+  "seoTitle": "Pool Service in Cypress, TX | Island Time Pool Care",
+  "seoDescription": "Hands-on pool care for Cypress homeowners and commercial pools. Explore Island Time Pool Care services and request a free quote.",
   "blocks": [
     {
       "_template": "pageHero",
       "homeLabel": "Home",
-      "eyebrow": "Pool service in Pearland",
+      "eyebrow": "Pool service in Cypress",
       "title": "Pool service in",
-      "italicTitle": "Pearland, TX",
-      "introduction": "Friendly, reliable pool care for Pearland homes and commercial properties.",
+      "italicTitle": "Cypress, TX",
+      "introduction": "Hands-on pool care for Cypress homeowners and commercial pools.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
-      "image": "/images/backyard-pool-at-sunset.webp",
-      "imageAlt": "Backyard pool beside an outdoor living space at sunset",
+      "image": "/images/pool-and-spa-at-sunset.webp",
+      "imageAlt": "Clean residential pool and spa at sunset",
       "scrollLabel": "",
       "scrollHref": ""
     },
@@ -20,8 +20,8 @@
       "_template": "overview",
       "anchor": "overview",
       "label": "Local pool care",
-      "title": "Pool care for Pearland properties.",
-      "lede": "Island Time Pool Care helps Pearland pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in Pearland."
+      "title": "Pool care for Cypress properties.",
+      "lede": "Island Time Pool Care helps Cypress pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in Cypress."
     },
     {
       "_template": "services",
@@ -100,14 +100,14 @@
       "intro": "Choose another location or read our practical Greater Houston pool-care checklist.",
       "linkLabel": "Read the Greater Houston checklist",
       "linkHref": "/blog/greater-houston-pool-checklist/",
-      "exclude": "/pool-service-pearland/"
+      "exclude": "/service-areas/pool-service-cypress/"
     },
     {
       "_template": "callToAction",
       "label": "Done dealing with your pool?",
       "title": "Let’s make your",
       "titleEm": "pool perfect.",
-      "text": "Tell us what your Pearland pool needs. A member of our team will follow up to confirm availability and answer your questions.",
+      "text": "Tell us what your Cypress pool needs. A member of our team will follow up to confirm availability and answer your questions.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"
