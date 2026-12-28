@@ -14,10 +14,12 @@ const json = (status: number, body: object) =>
   });
 
 // Every accepted request sends a paid text to a number someone typed, so sends are capped: per number and in all per day, and
-// per address per hour. The counts live in this process, which is the site's only one.
+// per address per hour. Two per number leaves room for one correction, such as another ZIP code. Every text handed to Twilio counts,
+// even one it refuses. Numbers that replied STOP are blocked by Twilio itself (error 21610). The counts live in this process,
+// which is the site's only one.
 const HOUR = 60 * 60_000;
 const DAY = 24 * HOUR;
-const LIMITS = { number: 3, address: 10, total: 100 };
+const LIMITS = { number: 2, address: 10, total: 100 };
 let sends: { time: number; phone: string; ip: string }[] = [];
 
 // Requests with the same number and answers share one lead and one outcome for a day: a double click gets the first one's
@@ -62,10 +64,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const now = Date.now();
   for (const [key, { time }] of requests) if (now - time > DAY) requests.delete(key);
   const key = JSON.stringify([phone, name, zip, water]);
-  let entry = requests.get(key);
-  if (!entry) requests.set(key, (entry = { time: now, lead: false }));
+  const entry = requests.get(key) ?? { time: now, lead: false };
   if (!entry.outcome) {
-    const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress;
+    // The last address is the one our own proxy added; a visitor can write anything in front of it.
+    const ip = request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || clientAddress;
     sends = sends.filter(({ time }) => now - time < DAY);
     const over = sends.length >= LIMITS.total
       || sends.filter((send) => send.phone === phone).length >= LIMITS.number
@@ -74,14 +76,19 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       console.error('Pool quote: sending limit reached');
       return json(429, { error: 'too_many' });
     }
-    sends.push({ time: now, phone, ip });
+    const send = { time: now, phone, ip };
+    sends.push(send);
+    requests.set(key, entry);
     entry.outcome = leadThenText(entry, sms, { name, phone, zip, water }, [
       `Received: ${new Date(now).toISOString()}`,
       `Page: ${text('page').slice(0, 1000) || '(not sent)'}`,
       `Came from: ${text('referrer').slice(0, 300) || '(not sent)'}`,
       `IP address: ${ip}`,
       `Browser: ${request.headers.get('user-agent') ?? '(not sent)'}`,
-    ]);
+    ]).finally(() => {
+      // Without a lead no text was tried, so a CRM outage does not use up the limits.
+      if (!entry.lead) sends = sends.filter((other) => other !== send);
+    });
   }
   const { status, body } = await entry.outcome;
   // Anything but a sent text can be tried again.

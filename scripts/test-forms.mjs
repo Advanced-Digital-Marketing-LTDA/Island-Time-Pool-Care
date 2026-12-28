@@ -195,11 +195,15 @@ try {
   refuseTexts = true;
   assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...retry, phone: '8323041238' }))), [textFailed, textFailed]);
   refuseTexts = false;
-  // Limits: three texts a day to one number, whatever the answers, and ten an hour from one address.
+  // Limits: two texts a day to one number, whatever the answers, and ten an hour from one address, whatever addresses the
+  // visitor claims in front of the one the proxy adds. Requests the CRM refused do not count.
   const tooMany = { status: 429, body: { error: 'too_many' } };
   const zips = ['77375', '77377', '77379', '77429'];
-  for (const [i, zip] of zips.entries()) assert.deepEqual(await sendPool({ ...pool, zip, phone: '8323041239' }, 4395, '198.51.100.2'), i < 3 ? accepted : tooMany);
-  for (let i = 0; i < 11; i++) assert.deepEqual(await sendPool({ ...pool, phone: `83230450${10 + i}` }, 4395, '198.51.100.3'), i < 10 ? accepted : tooMany);
+  failOn = 'CRM Lead';
+  for (const zip of zips) assert.equal((await sendPool({ ...pool, zip, phone: '8323041239' }, 4395, '198.51.100.2')).status, 502);
+  failOn = '';
+  for (const [i, zip] of zips.entries()) assert.deepEqual(await sendPool({ ...pool, zip, phone: '8323041239' }, 4395, '198.51.100.2'), i < 2 ? accepted : tooMany);
+  for (let i = 0; i < 11; i++) assert.deepEqual(await sendPool({ ...pool, phone: `83230450${10 + i}` }, 4395, `203.0.113.${i}, 198.51.100.3`), i < 10 ? accepted : tooMany);
   // Without the Twilio, reCAPTCHA or CRM settings nothing is created.
   received.length = texts.length = 0;
   for (const port of [4393, 4394, 4396]) assert.deepEqual(await sendPool(retry, port), { status: 503, body: { error: 'not_configured' } });

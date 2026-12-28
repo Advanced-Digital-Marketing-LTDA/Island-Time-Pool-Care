@@ -31,8 +31,8 @@ export async function recaptcha(secret: string, token: string, form: string, log
       return 'rejected';
     }
     return 'ok';
-  } catch {
-    console.error(`${logLabel}: reCAPTCHA could not be checked`);
+  } catch (err) {
+    console.error(`${logLabel}: reCAPTCHA could not be checked:`, err instanceof Error ? err.message : 'unknown error');
     return 'unchecked';
   }
 }
