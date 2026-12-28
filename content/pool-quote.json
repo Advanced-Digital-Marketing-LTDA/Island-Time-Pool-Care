@@ -1,0 +1,115 @@
+{
+  "headline": "Stop overpaying for bad pool service.",
+  "ownerName": "Justin",
+  "ownerPhoto": "/images/justin-owner.webp",
+  "city": "Houston",
+  "rating": "5.0",
+  "guarantees": [
+    "No skipped stops or bad communication",
+    "Neighborhood special pricing (if you qualify)",
+    "A photo as proof after every clean"
+  ],
+  "callHours": "Mon–Fri, 8am–5pm",
+  "turnaround": "Usually the same day.",
+  "waterLevels": [
+    {
+      "max": 22,
+      "label": "Crystal clear",
+      "sub": "Just needs upkeep",
+      "pill": "Swim today"
+    },
+    {
+      "max": 45,
+      "label": "Slightly hazy",
+      "sub": "Losing its shine",
+      "pill": "Clear in 24 hours"
+    },
+    {
+      "max": 72,
+      "label": "Cloudy",
+      "sub": "Can't see the bottom clearly",
+      "pill": "Clear in 48 hours"
+    },
+    {
+      "max": 100,
+      "label": "Green or murky",
+      "sub": "Algae has taken hold",
+      "pill": "Swimmable in 3–5 days"
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Rickie",
+      "area": "Houston",
+      "quote": "Island Time Pool Care has been critical in maintaining our pool. They are quick, professional, reliable and easy to work with. I would recommend their services to anyone who needs help with their pool!"
+    },
+    {
+      "name": "Donna",
+      "area": "Houston",
+      "quote": "Awesome people, they worked hard all weekend until the job was done. Made sure that our pool was as best as it could be."
+    }
+  ],
+  "mapCenter": [
+    29.92268,
+    -95.55226
+  ],
+  "serviceZips": {
+    "77007": "Houston",
+    "77008": "Houston",
+    "77009": "Houston",
+    "77014": "Houston",
+    "77018": "Houston",
+    "77022": "Houston",
+    "77024": "Houston",
+    "77032": "Houston",
+    "77037": "Houston",
+    "77038": "Houston",
+    "77040": "Houston",
+    "77041": "Houston",
+    "77043": "Houston",
+    "77055": "Houston",
+    "77060": "Houston",
+    "77064": "Houston",
+    "77065": "Houston",
+    "77066": "Houston",
+    "77067": "Houston",
+    "77068": "Houston",
+    "77069": "Houston",
+    "77070": "Houston",
+    "77073": "Houston",
+    "77076": "Houston",
+    "77079": "Houston",
+    "77080": "Houston",
+    "77084": "Houston",
+    "77086": "Houston",
+    "77088": "Houston",
+    "77090": "Houston",
+    "77091": "Houston",
+    "77092": "Houston",
+    "77093": "Houston",
+    "77095": "Houston",
+    "77354": "Magnolia",
+    "77355": "Magnolia",
+    "77362": "Pinehurst",
+    "77373": "Spring",
+    "77375": "Tomball",
+    "77377": "Tomball",
+    "77379": "Spring",
+    "77380": "Spring",
+    "77381": "Spring",
+    "77382": "Spring",
+    "77384": "Conroe",
+    "77385": "Conroe",
+    "77386": "Spring",
+    "77388": "Spring",
+    "77389": "Spring",
+    "77429": "Cypress",
+    "77433": "Cypress",
+    "77447": "Hockley",
+    "77449": "Katy",
+    "77450": "Katy",
+    "77484": "Waller",
+    "77493": "Katy",
+    "77494": "Katy"
+  }
+}

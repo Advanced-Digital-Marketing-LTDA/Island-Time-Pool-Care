@@ -3,8 +3,8 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 
-// Runs the built server (run `npm run build` first) against a stand-in Frappe CRM and checks what /api/quote and
-// /api/sms-opt-in accept, what they send to the CRM, and that a CRM failure reaches the visitor as an error.
+// Runs the built server (run `npm run build` first) against a stand-in Frappe CRM and a stand-in Twilio, and checks what /api/quote,
+// /api/sms-opt-in and /api/pool-quote accept, what they send, and that a CRM failure reaches the visitor as an error.
 const site = new URL('../', import.meta.url);
 
 // The stand-in CRM records each request. `failOn` names a doctype it refuses, to test failures.
@@ -24,6 +24,19 @@ const crm = createServer((req, res) => {
 });
 await new Promise((resolve) => crm.listen(0, '127.0.0.1', resolve));
 
+// The stand-in Twilio records each text, and refuses them all while `refuseTexts` is on.
+const texts = [];
+let refuseTexts = false;
+const twilio = createServer((req, res) => {
+  let raw = '';
+  req.on('data', (chunk) => (raw += chunk));
+  req.on('end', () => {
+    texts.push({ url: req.url, auth: req.headers.authorization, ...Object.fromEntries(new URLSearchParams(raw)) });
+    res.writeHead(refuseTexts ? 400 : 201, { 'Content-Type': 'application/json' }).end(JSON.stringify(refuseTexts ? { code: 21614 } : { sid: 'SM1', status: 'queued' }));
+  });
+});
+await new Promise((resolve) => twilio.listen(0, '127.0.0.1', resolve));
+
 const start = async (port, extra) => {
   const env = { ...process.env, HOST: '127.0.0.1', PORT: String(port), ...extra };
   for (const name of ['RECAPTCHA_SECRET', ...Object.keys(extra).filter((key) => extra[key] === undefined)]) delete env[name];
@@ -35,8 +48,10 @@ const start = async (port, extra) => {
   return server;
 };
 const crmEnv = { FRAPPE_URL: `http://127.0.0.1:${crm.address().port}`, FRAPPE_API_KEY: 'key123', FRAPPE_API_SECRET: 'secret456' };
-const configured = await start(4399, crmEnv);
-const unconfigured = await start(4398, { FRAPPE_URL: undefined, FRAPPE_API_KEY: undefined, FRAPPE_API_SECRET: undefined });
+const twilioEnv = { TWILIO_API_URL: `http://127.0.0.1:${twilio.address().port}`, TWILIO_ACCOUNT_SID: 'AC123', TWILIO_AUTH_TOKEN: 'token789', TWILIO_FROM_NUMBER: '+18323044099' };
+const configured = await start(4399, { ...crmEnv, ...twilioEnv });
+const unconfigured = await start(4398, { FRAPPE_URL: undefined, FRAPPE_API_KEY: undefined, FRAPPE_API_SECRET: undefined, ...twilioEnv });
+const noTwilio = await start(4396, { ...crmEnv, TWILIO_ACCOUNT_SID: undefined, TWILIO_AUTH_TOKEN: undefined, TWILIO_FROM_NUMBER: undefined });
 
 const post = async (path, fields, port = 4399) => {
   const body = new FormData();
@@ -109,9 +124,59 @@ try {
   failOn = '';
   assert.deepEqual(await post('/api/sms-opt-in', sms, 4398), { status: 503, body: { error: 'not_configured' } });
   assert.deepEqual(await post('/api/quote', quote, 4398), { status: 503, body: { error: 'not_configured' } });
+
+  // A pool quote becomes a lead whose note holds the answers, then one text from the Twilio number that asks for a YES.
+  const pool = { firstName: 'Ana', phone: '(832) 304-1234', zip: '77375', water: 'Cloudy', page: 'https://example.com/pool-quote/?utm_source=facebook&fbclid=abc' };
+  const accepted = { status: 200, body: { ok: true, from: '(832) 304-4099' } };
+  received.length = 0;
+  assert.deepEqual(await post('/api/pool-quote', pool), accepted);
+  assert.deepEqual(received[0].body, { first_name: 'Ana', mobile_no: '+18323041234', status: 'New', source: 'Website' });
+  for (const part of [/Water today: Cloudy/, /ZIP code: 77375 \(Tomball\)/, /utm_source=facebook&amp;fbclid=abc/, /Reply STOP to opt out/]) assert.match(received[1].body.content, part);
+  assert.equal(texts.length, 1);
+  assert.equal(texts[0].url, '/2010-04-01/Accounts/AC123/Messages.json');
+  assert.equal(texts[0].auth, `Basic ${btoa('AC123:token789')}`);
+  assert.equal(texts[0].To, '+18323041234');
+  assert.equal(texts[0].From, '+18323044099');
+  assert.match(texts[0].Body, /Ana.*YES.*77375.*STOP/);
+  // The same number again right away, or twice at once, gets no second text and no second lead.
+  assert.deepEqual(await post('/api/pool-quote', { ...pool, phone: '+1 832 304 1234' }), accepted);
+  assert.deepEqual(await Promise.all([1, 2].map(() => post('/api/pool-quote', { ...pool, phone: '8323041235' }))), [accepted, accepted]);
+  assert.equal(texts.length, 2);
+  assert.equal(received.length, 4);
+  // Refused before anything is sent: a ZIP code off the route, an unknown water level, a bad name or a number that cannot be texted.
+  received.length = texts.length = 0;
+  const refusedPool = [
+    { zip: '10001' }, { zip: '' }, { zip: 'toString' }, { water: '' }, { water: 'Purple' },
+    { firstName: 'A' }, { firstName: 'Ana 2' }, { firstName: 'www.spam.com/x' }, { firstName: 'A'.repeat(41) },
+    { phone: '' }, { phone: '304-1236' }, { phone: '(800) 304-1236' }, { phone: '(832) 555-1236' }, { phone: '(132) 304-1236' }, { phone: '(911) 304-1236' }, { phone: '(832) 104-1236' }, { phone: '2222222222' },
+  ];
+  for (const change of refusedPool) assert.deepEqual(await post('/api/pool-quote', { ...pool, phone: '(832) 304-1236', ...change }), { status: 400, body: { error: 'invalid' } }, `Should be refused: ${JSON.stringify(change)}`);
+  assert.equal((await post('/api/pool-quote', { ...pool, phone: '(832) 304-1236', website: 'spam' })).status, 200);
+  assert.equal(received.length + texts.length, 0, 'Refused and spam pool quotes must not reach the CRM or Twilio');
+  // No lead, no text. A text Twilio refuses is reported as such, and the number can be tried again.
+  const retry = { ...pool, phone: '(832) 304-1237' };
+  failOn = 'CRM Lead';
+  assert.deepEqual(await post('/api/pool-quote', retry), { status: 502, body: { error: 'send_failed' } });
+  assert.equal(texts.length, 0);
+  failOn = '';
+  refuseTexts = true;
+  assert.deepEqual(await post('/api/pool-quote', retry), { status: 502, body: { error: 'text_failed' } });
+  refuseTexts = false;
+  assert.deepEqual(await post('/api/pool-quote', retry), accepted);
+  // Without the Twilio settings nothing is created, because the page promises a text.
+  received.length = 0;
+  assert.deepEqual(await post('/api/pool-quote', retry, 4396), { status: 503, body: { error: 'not_configured' } });
+  assert.deepEqual(await post('/api/pool-quote', retry, 4398), { status: 503, body: { error: 'not_configured' } });
+  assert.equal(received.length, 0);
+  // Every served ZIP code has an outline for the map.
+  const { serviceZips } = JSON.parse(readFileSync(new URL('content/pool-quote.json', site), 'utf8'));
+  const shapes = JSON.parse(readFileSync(new URL('src/data/service-zip-shapes.json', site), 'utf8'));
+  assert.deepEqual(Object.keys(shapes).sort((a, b) => a - b), Object.keys(serviceZips).sort((a, b) => a - b));
   console.log('form checks passed');
 } finally {
   configured.kill();
   unconfigured.kill();
+  noTwilio.kill();
   crm.close();
+  twilio.close();
 }

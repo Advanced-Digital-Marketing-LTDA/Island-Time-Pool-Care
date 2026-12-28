@@ -1,0 +1,600 @@
+---
+import 'leaflet/dist/leaflet.css';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { settings } from '../lib/content';
+import { consentText, poolQuote } from '../lib/poolQuote';
+
+// The step-by-step quote page for ads: pool type, water, ZIP code, then a first name and mobile number. /api/pool-quote creates
+// the lead and sends the text. Every step is a section below, and the script shows one at a time. Facts and ZIP codes are in
+// content/pool-quote.json. It has its own look (from the page it replaces), so it carries no site header or footer.
+const { headline, ownerName, ownerPhoto, city, rating, guarantees, callHours, turnaround, reviews } = poolQuote;
+const { name, phone, phoneHref } = settings;
+const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? settings.recaptchaSiteKey : '';
+const checks = ['Confirming your zip code', 'Checking our weekly route', 'Building your quote request'];
+const stars = [1, 2, 3, 4, 5];
+const description = `Reliable weekly pool service in ${city}. Get a free, no-obligation quote by text.`;
+---
+<Base title={`Pool Quote | ${name}`} description={description} noindex>
+  <main id="top" class="pq">
+    <div class="pq-card">
+
+      <section data-step="pool">
+        <div class="pq-strip"><span class="pq-stars">{stars.map(() => <Icon name="star" size={13} fill />)}</span>{rating} rating <i>·</i> Locally owned in {city}</div>
+        <header class="pq-bar"><img src={settings.logo} alt={name} width="477" height="136" /></header>
+        <div class="pq-intro">
+          <h1>{headline}</h1>
+          <div class="pq-hello">
+            <img src={ownerPhoto} alt={`${ownerName}, owner`} width="168" height="168" />
+            <div>
+              <p class="pq-hand">Hi, I'm {ownerName} <span aria-hidden="true">👋</span></p>
+              <p>As the owner of {name}, here's what I guarantee you:</p>
+            </div>
+          </div>
+          <ul class="pq-promises">{guarantees.map((item) => <li><span><Icon name="check" size={14} strokeWidth={3} /></span>{item}</li>)}</ul>
+          <p class="pq-rating"><span class="pq-stars">{stars.map(() => <Icon name="star" size={16} fill />)}</span><b>{rating}</b> · rated on Google</p>
+          <Icon name="chevron-down" size={26} strokeWidth={2.5} class="pq-bounce" />
+        </div>
+        <div class="pq-ask">
+          <p class="pq-pill"><Icon name="clock" size={14} strokeWidth={2.5} /><b>Step 1 of 3</b> <i>·</i> 15 seconds</p>
+          <h2>What kind of pool do you have?</h2>
+          <p class="pq-ask__sub">Get My Pool Service Price. <u>No Phone Tag.</u></p>
+          <div class="pq-pools">
+            <button type="button" data-pool="inground">
+              <span class="pq-pools__art"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="8" width="46" height="36" rx="12" fill="#61cb78"/><rect x="10" y="13" width="36" height="25" rx="10" fill="#e5f6ff"/><ellipse cx="28" cy="26" rx="15" ry="9" fill="#4aa7de"/><path d="M16 27c4-4 9 3 13-1s8 2 12-1M37 18v8M40 19v8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span>
+              Inground
+              <span class="pq-radio"><Icon name="check" size={13} strokeWidth={3.5} /></span>
+            </button>
+            <button type="button" data-pool="above">
+              <span class="pq-pools__art"><svg viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="39" rx="22" ry="8" fill="#61cb78"/><rect x="10" y="22" width="36" height="17" rx="8" fill="#82d3f5"/><ellipse cx="28" cy="22" rx="18" ry="7" fill="#9bdaf7"/><ellipse cx="28" cy="22" rx="14" ry="4.5" fill="#66bee9"/><path d="M36 16v8M39 17v8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              Above ground
+              <span class="pq-radio"><Icon name="check" size={13} strokeWidth={3.5} /></span>
+            </button>
+          </div>
+          <p class="pq-ask__note"><span aria-hidden="true">🔒</span> No spam. We only use your info to send your quote.</p>
+        </div>
+      </section>
+
+      <section data-step="above" hidden>
+        <header class="pq-bar"><button type="button" data-back="pool"><Icon name="chevron-left" size={16} />Back</button><img src={settings.logo} alt={name} width="477" height="136" /></header>
+        <div class="pq-declined">
+          <span><Icon name="circle-minus" size={32} /></span>
+          <h2 tabindex="-1">Sorry, we don't currently service above ground pools.</h2>
+          <p>We only take care of inground pools right now.</p>
+          <button type="button" class="pq-button" data-pool="inground">I have an inground pool</button>
+        </div>
+      </section>
+
+      <section data-step="water" hidden>
+        <header class="pq-bar"><button type="button" data-back="pool"><Icon name="chevron-left" size={16} />Back</button><img src={settings.logo} alt={name} width="477" height="136" /></header>
+        <div class="pq-body">
+          <p class="pq-progress"><i class="on"></i><i class="on"></i><i></i>2 of 3</p>
+          <h2 tabindex="-1">How's the water looking right now?</h2>
+          <p class="pq-lead">Drag with your finger until it matches your pool, then click continue!</p>
+          <div class="pq-water">
+            <div class="pq-water__view"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">{[18, 30, 42].map((y) => <path d={`M0 ${y} C 10 ${y - 4}, 20 ${y + 4}, 32 ${y} S 54 ${y - 4}, 66 ${y} S 88 ${y + 4}, 100 ${y}`} vector-effect="non-scaling-stroke" />)}</svg></div>
+            <div class="pq-water__label">
+              <div><b data-water="label"></b><span data-water="sub"></span></div>
+              <em data-water="pill"></em>
+            </div>
+          </div>
+          <input class="pq-range" type="range" min="0" max="100" step="1" value="30" aria-label="Water condition" autocomplete="off" />
+          <p class="pq-scale" aria-hidden="true"><span>Clear</span><span>Cloudy</span><span>Green</span></p>
+          <p class="pq-tip">Monthly price is the same at every position. Recovery work is quoted once, up front.</p>
+          <button type="button" class="pq-button" data-water-next disabled data-ready="Confirm Neighborhood Pricing">Drag the slider to continue</button>
+          <p class="pq-safe pq-safe--rule"><Icon name="lock" size={14} />No spam guaranteed.</p>
+        </div>
+      </section>
+
+      <section data-step="zip" hidden>
+        <header class="pq-bar"><button type="button" data-back="water"><Icon name="chevron-left" size={16} />Back</button><img src={settings.logo} alt={name} width="477" height="136" /></header>
+        <div class="pq-body pq-zip">
+          <p class="pq-progress"><i class="on"></i><i class="on"></i><i class="on"></i>3 of 3</p>
+          <h2>What's your zip code?</h2>
+          <p class="pq-lead">See if you qualify for our neighborhood special rate.</p>
+          <div class="pq-digits">
+            {stars.map(() => <span aria-hidden="true"></span>)}
+            <input data-zip type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-label="Zip code" aria-describedby="pq-zip-result" />
+          </div>
+          <div class="pq-map"><div data-map></div><p data-map-hint>Type your zip to see your area</p></div>
+          <div id="pq-zip-result" aria-live="polite">
+            <div class="pq-zip__ok" hidden>
+              <span class="pq-tick"><Icon name="check" size={16} strokeWidth={3.5} /></span>
+              <p><b>Neighborhood rate unlocked</b><span data-zip-place></span> is on our weekly route.</p>
+              <button type="button" class="pq-button" data-zip-next>Confirm &amp; continue</button>
+            </div>
+            <p class="pq-zip__out" hidden><Icon name="map-pin" size={18} strokeWidth={2.5} />Sorry, we don't currently service this area.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-step="checking" class="pq-checking" hidden>
+        <span class="pq-checking__spin"><Icon name="loader-circle" size={34} strokeWidth={2.5} class="spin" /></span>
+        <h2 tabindex="-1" data-out="zip"></h2>
+        <p>We're putting your details together.</p>
+        <div class="pq-checking__bar"><i></i></div>
+        <ul>{checks.map((item) => <li><span><Icon name="check" size={14} strokeWidth={3.5} /><Icon name="loader-circle" size={13} strokeWidth={3} class="spin" /></span>{item}</li>)}</ul>
+        <p class="pq-safe"><Icon name="lock" size={13} strokeWidth={2.5} />No spam guaranteed.</p>
+      </section>
+
+      <section data-step="contact" hidden>
+        <header class="pq-bar"><button type="button" data-back="zip"><Icon name="chevron-left" size={16} />Back</button><img src={settings.logo} alt={name} width="477" height="136" /></header>
+        <form class="pq-body" novalidate method="post" action="/api/pool-quote" data-recaptcha={recaptchaKey || undefined}>
+          <h2 tabindex="-1">Where should we send your price?</h2>
+          <p class="pq-lead">Three of five done. Fill the last two and it goes out.</p>
+          <div class="pq-sheet">
+            <p><span class="pq-tick"><Icon name="check" size={13} strokeWidth={3.5} /></span>Pool type<b>Inground</b></p>
+            <p><span class="pq-tick"><Icon name="check" size={13} strokeWidth={3.5} /></span>Water today<b data-out="water"></b></p>
+            <p><span class="pq-tick"><Icon name="check" size={13} strokeWidth={3.5} /></span>Service area<b data-out="place"></b><em><Icon name="tag" size={13} strokeWidth={2.5} />Neighborhood rate applied</em></p>
+            <div>
+              <span class="pq-radio"><Icon name="check" size={13} strokeWidth={3.5} /></span>
+              <label for="pq-name">First name</label>
+              <input id="pq-name" name="firstName" type="text" autocomplete="given-name" maxlength="40" placeholder="Your name here..." aria-describedby="pq-name-error" />
+              <small id="pq-name-error"></small>
+            </div>
+            <div>
+              <span class="pq-radio"><Icon name="check" size={13} strokeWidth={3.5} /></span>
+              <label for="pq-phone">Mobile</label>
+              <input id="pq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(832) 555-0123" aria-describedby="pq-phone-error" />
+              <small id="pq-phone-error"></small>
+            </div>
+          </div>
+          <label class="hp-field" aria-hidden="true"><span>Leave this empty</span><input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit" class="pq-button pq-button--big" disabled>Text me my price</button>
+          <p class="pq-error" role="alert" hidden></p>
+          <p class="pq-consent">{consentText(name)} <a href="/terms-of-service/" target="_blank">Terms</a> and <a href="/privacy-policy/" target="_blank">Privacy Policy</a>.</p>
+          <p class="pq-safe"><Icon name="lock" size={14} />No spam. We only use your info to send your quote.</p>
+        </form>
+      </section>
+
+      <section data-step="done" class="pq-done" hidden>
+        <header class="pq-bar"><img src={settings.logo} alt={name} width="477" height="136" /></header>
+        <div class="pq-body">
+          <div class="pq-owner">
+            <img src={ownerPhoto} alt="" width="168" height="168" />
+            <p><b>{ownerName}, owner</b>{name}, {city}<span class="pq-stars">{stars.map(() => <Icon name="star" size={14} fill />)}</span></p>
+          </div>
+          <h2 tabindex="-1">{ownerName} is texting you right now.</h2>
+          <p class="pq-lead">Just one word back to confirm your zip code. Once that lands, your price gets put together and sent over.</p>
+          <div class="pq-status" role="status">
+            <span><Icon name="check" size={19} /></span>
+            <p><b>Sent to <span data-out="phone"></span></b><span data-status>Typically arrives within 60 seconds.</span></p>
+            <i></i>
+          </div>
+          <div class="pq-reply">
+            <h3>Do this one thing</h3>
+            <p class="pq-reply__yes">Reply <b>YES</b></p>
+            <p>That confirms <span data-out="zip"></span> is your zip code so {ownerName} can price it against the right route. Nothing else is needed from you.</p>
+          </div>
+          <h3 class="pq-next">What happens next</h3>
+          <ol class="pq-steps">
+            <li class="complete"><span><Icon name="check" size={16} strokeWidth={3} /></span><div><b>Confirmation text goes out</b>From <span data-out="from"></span>, within about 60 seconds.</div></li>
+            <li class="active"><span>2</span><div><b>You reply YES</b>One word. It confirms your zip code, <span data-out="zip"></span>.</div></li>
+            <li><span>3</span><div><b>{ownerName} sends your price</b>Your pool gets priced against the route, with a reply in the same thread. {turnaround}</div></li>
+          </ol>
+          <div class="pq-call">
+            <div class="pq-owner">
+              <img src={ownerPhoto} alt="" width="168" height="168" />
+              <p><b>{ownerName}, owner</b>Answers the phone personally, {callHours}</p>
+            </div>
+            <p>Would rather not wait for the text? Call and get your pool priced while you're on the line.</p>
+            <a class="pq-button" href={phoneHref}><Icon name="phone" size={20} />Click to call {ownerName}</a>
+            <small>{phone}</small>
+          </div>
+          <div class="pq-reviews">
+            <h2>Real reviews from pool owners we service</h2>
+            <p class="pq-rating"><span class="pq-stars">{stars.map(() => <Icon name="star" size={16} fill />)}</span><b>{rating} · rated on Google</b></p>
+            {reviews.map((review) => (
+              <figure>
+                <span class="pq-stars">{stars.map(() => <Icon name="star" size={14} fill />)}</span>
+                <blockquote>“{review.quote}”</blockquote>
+                <figcaption><span>{review.name.charAt(0)}</span>{review.name} <i>·</i> <Icon name="map-pin" size={13} />{review.area}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p class="pq-badges"><span><Icon name="star" size={14} fill class="pq-gold" />{rating} on Google</span><span><Icon name="map-pin" size={14} />Locally owned in {city}</span></p>
+          <p class="pq-fine">We only text you about this quote. Reply STOP to opt out. Your number is never sold.<br /> {name}</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { loadRecaptcha, recaptchaToken } from '../lib/recaptchaClient';
+  import { formatMobile, mobileProblem, nameProblem, poolQuote, serviceZips } from '../lib/poolQuote';
+  import { settings } from '../lib/content';
+
+  const root = document.querySelector<HTMLElement>('.pq')!;
+  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const answers = { water: '', zip: '' };
+  const out = (key: string, value: string) => root.querySelectorAll(`[data-out="${key}"]`).forEach((el) => (el.textContent = value));
+
+  const show = (step: string) => {
+    root.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => (el.hidden = el.dataset.step !== step));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (step === 'zip') {
+      openMap();
+      zipInput.focus({ preventScroll: true });
+    } else $(`[data-step="${step}"] h2[tabindex]`)?.focus({ preventScroll: true });
+  };
+  root.querySelectorAll<HTMLElement>('[data-back]').forEach((button) => button.addEventListener('click', () => show(button.dataset.back!)));
+
+  // Step 1: the pool. The tick shows for a moment before the next step.
+  root.querySelectorAll<HTMLButtonElement>('[data-pool]').forEach((button) => button.addEventListener('click', () => {
+    button.classList.add('picked');
+    setTimeout(() => {
+      button.classList.remove('picked');
+      show(button.dataset.pool === 'above' ? 'above' : 'water');
+    }, 320);
+  }));
+
+  // Step 2: the water. The color runs from blue through gray to green with the slider.
+  const range = $<HTMLInputElement>('.pq-range');
+  const waterNext = $<HTMLButtonElement>('[data-water-next]');
+  const levelAt = (value: number) => poolQuote.waterLevels.find((level) => value <= level.max)!;
+  const mix = (from: number[], to: number[], share: number) => `rgb(${from.map((c, i) => Math.round(c + (to[i] - c) * share)).join(' ')})`;
+  const blue = [56, 189, 248], gray = [166, 181, 194], green = [92, 122, 58];
+  const paintWater = () => {
+    const value = Number(range.value);
+    const level = levelAt(value);
+    $('.pq-water__view').style.background = value <= 50 ? mix(blue, gray, value / 50) : mix(gray, green, (value - 50) / 50);
+    for (const key of ['label', 'sub', 'pill'] as const) $(`[data-water="${key}"]`).textContent = level[key];
+    range.setAttribute('aria-valuetext', level.label);
+  };
+  paintWater();
+  range.addEventListener('input', () => {
+    paintWater();
+    waterNext.disabled = false;
+    waterNext.textContent = waterNext.dataset.ready!;
+  });
+  waterNext.addEventListener('click', () => {
+    answers.water = levelAt(Number(range.value)).label;
+    out('water', answers.water);
+    show('zip');
+  });
+
+  // Step 3: the ZIP code. The service list decides; the map only draws the area. Leaflet and the shapes load on this step.
+  const zipInput = $<HTMLInputElement>('[data-zip]');
+  const digits = root.querySelectorAll<HTMLElement>('.pq-digits span');
+  let drawZip: ((zip: string) => void) | undefined;
+  let mapStarted = false;
+  const openMap = async () => {
+    if (mapStarted) return;
+    mapStarted = true;
+    const [{ default: L }, { default: shapes }] = await Promise.all([import('leaflet'), import('../data/service-zip-shapes.json')]);
+    const map = L.map($('[data-map]'), { zoomControl: false, scrollWheelZoom: false }).setView(poolQuote.mapCenter as [number, number], 9);
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+    const color = getComputedStyle(root).getPropertyValue('--blue').trim();
+    let area: ReturnType<typeof L.geoJSON> | undefined;
+    drawZip = (zip) => {
+      area?.remove();
+      area = undefined;
+      const shape = (shapes as unknown as Record<string, GeoJSON.Geometry>)[zip];
+      if (!shape) return;
+      area = L.geoJSON(shape, { style: { color, weight: 3, fillColor: color, fillOpacity: 0.18 } }).addTo(map);
+      map.flyToBounds(area.getBounds(), { padding: [24, 24], duration: 1.1 });
+    };
+    drawZip(zipInput.value);
+  };
+  const paintZip = () => {
+    const zip = zipInput.value.replace(/\D/g, '').slice(0, 5);
+    zipInput.value = zip;
+    digits.forEach((box, i) => {
+      box.textContent = zip[i] ?? '';
+      box.className = i < zip.length ? 'filled' : i === zip.length ? 'next' : '';
+    });
+    const full = zip.length === 5;
+    const served = full && Object.hasOwn(serviceZips, zip);
+    $('.pq-zip__ok').hidden = !served;
+    $('.pq-zip__out').hidden = !full || served;
+    $('[data-map-hint]').hidden = full;
+    if (served) $('[data-zip-place]').textContent = `${serviceZips[zip]} ${zip}`;
+    drawZip?.(zip);
+  };
+  zipInput.addEventListener('input', paintZip);
+  paintZip();
+  const checks = root.querySelectorAll<HTMLElement>('.pq-checking li');
+  const confirmZip = () => {
+    answers.zip = zipInput.value;
+    out('zip', answers.zip);
+    out('place', `${serviceZips[answers.zip]} ${answers.zip}`);
+    checks.forEach((item, i) => {
+      item.className = i === 0 ? 'now' : '';
+      setTimeout(() => {
+        item.className = 'ok';
+        if (checks[i + 1]) checks[i + 1].className = 'now';
+      }, 1150 * (i + 1));
+    });
+    show('checking');
+    setTimeout(() => show('contact'), 4000);
+  };
+  $('[data-zip-next]').addEventListener('click', confirmZip);
+  zipInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && Object.hasOwn(serviceZips, zipInput.value)) confirmZip();
+  });
+
+  // Step 4: name and mobile number. A message shows once there is enough typed to judge.
+  const form = $<HTMLFormElement>('form');
+  const nameInput = $<HTMLInputElement>('#pq-name');
+  const phoneInput = $<HTMLInputElement>('#pq-phone');
+  const submit = $<HTMLButtonElement>('button[type="submit"]');
+  const error = $('.pq-error');
+  const recaptchaKey = form.dataset.recaptcha || '';
+  if (recaptchaKey) form.addEventListener('focusin', () => loadRecaptcha(recaptchaKey), { once: true });
+  const paintField = (field: HTMLInputElement, problem: string, judge: boolean) => {
+    field.parentElement!.classList.toggle('ok', !problem);
+    const message = judge ? problem : '';
+    field.parentElement!.querySelector('small')!.textContent = message;
+    field.setAttribute('aria-invalid', String(!!message));
+  };
+  // A number the text could not reach has to be changed before the form can be sent again; its lead is already in the CRM.
+  let unreachable = '';
+  let pending = false;
+  const paintForm = () => {
+    const nameIssue = nameProblem(nameInput.value);
+    const phoneIssue = mobileProblem(phoneInput.value);
+    paintField(nameInput, nameIssue, nameInput.value.trim().length > 1);
+    paintField(phoneInput, phoneIssue, phoneInput.value.replace(/\D/g, '').length >= 10);
+    submit.disabled = pending || !!nameIssue || !!phoneIssue || phoneInput.value === unreachable;
+    submit.textContent = pending ? 'Sending…' : 'Text me my price';
+  };
+  nameInput.addEventListener('input', paintForm);
+  phoneInput.addEventListener('input', () => {
+    // Reformat only when typing at the end, so fixing a digit in the middle keeps the cursor in place.
+    if (phoneInput.selectionStart === phoneInput.value.length) phoneInput.value = formatMobile(phoneInput.value);
+    paintForm();
+  });
+  phoneInput.addEventListener('change', () => {
+    phoneInput.value = formatMobile(phoneInput.value);
+    paintForm();
+  });
+  paintForm();
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    pending = true;
+    error.hidden = true;
+    paintForm();
+    const mobile = formatMobile(phoneInput.value);
+    try {
+      const body = new FormData(form);
+      body.set('water', answers.water);
+      body.set('zip', answers.zip);
+      body.set('page', window.location.href);
+      body.set('referrer', document.referrer);
+      if (recaptchaKey) body.set('g-recaptcha-response', await recaptchaToken(recaptchaKey, 'pool_quote'));
+      const response = await fetch(form.action, { method: 'POST', body });
+      const result = await response.json();
+      if (result.error === 'text_failed') {
+        unreachable = phoneInput.value;
+        error.textContent = `We have your request, but the text to ${mobile} didn’t go through. Check the number, or call ${poolQuote.ownerName} at ${settings.phone}.`;
+        error.hidden = false;
+        return;
+      }
+      if (!response.ok || !result.from) throw new Error(`Pool quote failed (${response.status})`);
+      out('phone', mobile);
+      out('from', result.from);
+      show('done');
+      $('.pq-status').classList.add('running');
+      setTimeout(() => {
+        $('.pq-status').classList.add('late');
+        $('[data-status]').textContent = `Not seeing it? Call ${poolQuote.ownerName} below to get priced on the phone.`;
+      }, 60_000);
+    } catch (err) {
+      console.error(err);
+      error.textContent = `We couldn’t send your request. Please try again, or call ${settings.phone}.`;
+      error.hidden = false;
+    } finally {
+      pending = false;
+      paintForm();
+    }
+  });
+</script>
+
+{/* Global so the rules reach the svgs of the Icon component; every selector is tied to this page's own names. */}
+<style is:global>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../assets/fonts/bricolage-grotesque-variable.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("../assets/fonts/hanken-grotesk-variable.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+  @font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  .pq {
+    --blue: #0e81aa; --navy: #0d1d30; --ink: #0f172a; --soft: #475569; --quiet: #64748b; --line: #e2e8f0; --pale: #eaf6ff;
+    --green: #1e7d46; --mint: #dff7e8; --mint-line: #9ee3bd; --star: #f5b324;
+    --display: "Bricolage Grotesque", Georgia, serif;
+    min-height: 100dvh; background: #fff; color: var(--ink); font: 400 15px/1.45 "Hanken Grotesk", system-ui, sans-serif;
+  }
+  .pq [hidden] { display: none !important; }
+  .pq-card { width: 100%; max-width: 430px; margin-inline: auto; overflow: hidden; background: #fff; }
+  @media (min-width: 640px) {
+    .pq { background: #f8fafc; padding-block: 32px; }
+    .pq-card { border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 8px 30px rgb(15 23 42 / 0.08); }
+  }
+  .pq p, .pq h3 { font-family: inherit; }
+  .pq h1, .pq h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; }
+  .pq h2:focus { outline: 0; }
+  .pq h3 { letter-spacing: 0; line-height: 1.3; }
+  .pq i { font-style: normal; }
+  .pq :focus-visible { outline-color: var(--blue); }
+  .pq [data-step] { animation: pq-enter 0.34s cubic-bezier(0.22, 0.85, 0.3, 1) both; }
+  @keyframes pq-enter { from { opacity: 0; transform: translateY(12px); } }
+
+  .pq-strip { display: flex; height: 28px; align-items: center; justify-content: center; gap: 8px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .pq-stars { display: inline-flex; gap: 2px; color: var(--star); }
+  .pq-bar { position: relative; display: flex; min-height: 62px; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); }
+  .pq [data-step="pool"] .pq-bar { min-height: 45px; }
+  .pq-bar img { width: auto; height: 34px; }
+  .pq-bar button { position: absolute; left: 10px; display: flex; min-height: 44px; align-items: center; gap: 4px; padding-inline: 8px; color: var(--soft); font-size: 14px; font-weight: 600; }
+  .pq-body { padding: 22px 18px 32px; }
+  .pq-body > h2 { font-size: 31px; }
+  .pq-lead { margin-top: 12px; color: var(--soft); }
+  .pq-button { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; border-radius: 10px; background: var(--blue); color: #fff; font-size: 17px; font-weight: 700; transition: background-color 0.2s, color 0.2s; }
+  .pq-button:disabled { background: #f1f5f9; box-shadow: inset 0 0 0 1px #cbd5e1; color: var(--soft); cursor: default; }
+  .pq-button--big { min-height: 64px; font-size: 20px; }
+  .pq-safe { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--quiet); font-size: 12px; }
+  .pq-safe svg { flex: none; color: #047857; }
+  .pq-safe--rule { justify-content: center; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .pq-tick, .pq-radio { display: grid; flex: none; width: 22px; height: 22px; place-items: center; border-radius: 50%; }
+  .pq-tick { background: #047857; color: #fff; }
+  .pq-radio { border: 2px solid #cbd5e1; background: #fff; color: #fff; }
+  .pq-radio svg { visibility: hidden; }
+  .pq .picked .pq-radio, .pq .ok > .pq-radio { border-color: var(--blue); background: var(--blue); }
+  .pq .picked .pq-radio svg, .pq .ok > .pq-radio svg { visibility: visible; }
+
+  /* Step 1 */
+  .pq-intro { padding: 32px 24px 4px; color: var(--navy); }
+  .pq-intro h1 { max-width: 360px; margin-inline: auto; font-size: 36px; line-height: 1.02; text-align: center; }
+  .pq-hello { display: flex; gap: 14px; margin-top: 24px; padding-left: 16px; color: var(--soft); font-size: 14px; line-height: 1.4; }
+  .pq-hello img { flex: none; width: 54px; height: 54px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px #e0f2fe; }
+  .pq .pq-hand { margin-bottom: 6px; color: var(--blue); font: 700 28px/0.95 "Caveat", cursive; }
+  .pq-promises { display: grid; max-width: 320px; gap: 12px; margin: 16px auto 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .pq-promises li { display: flex; align-items: center; gap: 12px; }
+  .pq-promises span { display: grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--mint); color: var(--green); }
+  .pq-rating { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; color: #5b6e86; font-size: 14px; }
+  .pq-bounce { margin: 8px auto 0; color: rgb(14 129 170 / 0.6); animation: pq-bounce 1.6s ease-in-out infinite; }
+  @keyframes pq-bounce { 50% { transform: translateY(-25%); } }
+  .pq-ask { margin: 0 16px 32px; border-radius: 32px; background: var(--blue); padding: 28px 20px; box-shadow: 0 20px 44px -24px rgb(14 129 170 / 0.55); color: #fff; text-align: center; }
+  .pq-pill { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 999px; background: rgb(255 255 255 / 0.15); padding-inline: 20px; font-weight: 600; }
+  .pq-pill b { font-weight: 800; }
+  .pq-ask h2 { margin-top: 24px; font-size: 30px; }
+  .pq-ask__sub { margin-top: 12px; font-size: 14px; }
+  .pq-ask__sub u { text-underline-offset: 2px; }
+  .pq-pools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .pq-pools button { display: flex; flex-direction: column; align-items: center; gap: 12px; border-radius: 20px; background: #fff; padding: 20px 8px; color: var(--navy); font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .pq-pools button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .pq-pools__art { display: grid; width: 60px; height: 60px; place-items: center; border-radius: 14px; background: var(--pale); }
+  .pq-pools__art svg { width: 50px; height: 50px; }
+  .pq-pools .pq-radio { border-color: rgb(14 129 170 / 0.6); animation: pq-hint 1.8s ease-out infinite; }
+  @keyframes pq-hint { 0%, 100% { box-shadow: 0 0 0 0 rgb(14 129 170 / 0.45); } 50% { box-shadow: 0 0 0 6px rgb(14 129 170 / 0); } }
+  .pq-ask__note { margin-top: 24px; font-size: 12px; }
+
+  .pq-declined { display: flex; flex-direction: column; align-items: center; padding: 56px 22px 64px; text-align: center; }
+  .pq-declined > span { display: grid; width: 64px; height: 64px; place-items: center; border-radius: 50%; background: #f1f5f9; color: #94a3b8; }
+  .pq-declined h2 { margin-top: 24px; font-size: 27px; }
+  .pq-declined p { max-width: 300px; margin-top: 12px; color: var(--soft); }
+
+  /* Step 2 */
+  .pq-progress { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; color: var(--quiet); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pq-progress i { flex: 1; height: 6px; border-radius: 99px; background: var(--line); }
+  .pq-progress .on { background: var(--blue); }
+  .pq-water { margin-top: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+  .pq-water__view { height: 150px; }
+  .pq-water__view svg { width: 100%; height: 100%; fill: none; stroke: rgb(255 255 255 / 0.5); stroke-width: 2; stroke-linecap: round; }
+  .pq-water__label { display: flex; min-height: 84px; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+  .pq-water__label b, .pq-water__label span { display: block; }
+  .pq-water__label b { font-size: 19px; line-height: 1.3; }
+  .pq-water__label span { color: var(--soft); font-size: 13px; }
+  .pq-water__label em { flex: none; border-radius: 99px; background: #ecfdf5; padding: 8px 12px; color: #047857; font-size: 12px; font-weight: 700; }
+  .pq-range { width: 100%; height: 44px; margin-top: 12px; appearance: none; background: none; cursor: pointer; }
+  .pq-range::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #a6b5c2 50%, #5c7a3a); }
+  .pq-range::-webkit-slider-thumb { width: 30px; height: 30px; margin-top: -10px; appearance: none; border: 3px solid var(--blue); border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(15 23 42 / 0.25); }
+  .pq-range::-moz-range-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #a6b5c2 50%, #5c7a3a); }
+  .pq-range::-moz-range-thumb { width: 24px; height: 24px; border: 3px solid var(--blue); border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(15 23 42 / 0.25); }
+  .pq-scale { display: flex; justify-content: space-between; color: var(--quiet); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .pq-tip { margin-top: 20px; border: 1px solid #b6dceb; border-radius: 10px; background: #eff8fc; padding: 14px 16px; color: #0a5f7e; font-size: 13px; }
+
+  /* Step 3 */
+  .pq-zip { color: var(--navy); text-align: center; }
+  .pq-zip > h2 { max-width: 330px; margin-inline: auto; font-size: 34px; }
+  .pq-digits { position: relative; display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
+  .pq-digits span { display: grid; width: 54px; height: 64px; place-items: center; border: 2px solid var(--line); border-radius: 16px; font-size: 26px; font-weight: 800; transition: background-color 0.2s, border-color 0.2s; }
+  .pq-digits .filled { border-color: var(--blue); background: var(--pale); }
+  .pq-digits .next { border-color: var(--blue); animation: pq-pulse 2s ease-in-out infinite; }
+  @keyframes pq-pulse { 50% { opacity: 0.5; } }
+  /* The real field lies over the boxes. 16px text keeps iPhones from zooming in on it. */
+  .pq-digits input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+  .pq-digits:has(input:focus) :is(.next, .filled:nth-of-type(5)) { box-shadow: 0 0 0 4px rgb(14 129 170 / 0.25); }
+  .pq-map { position: relative; isolation: isolate; height: 240px; margin-top: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--pale); }
+  .pq-map > div { height: 100%; font: inherit; }
+  .pq-map .leaflet-control-attribution { font: 10px/1.4 "Hanken Grotesk", system-ui, sans-serif; }
+  .pq-map > p { position: absolute; z-index: 1000; inset: 0; display: grid; place-items: center; background: rgb(255 255 255 / 0.7); color: var(--soft); font-size: 14px; font-weight: 600; pointer-events: none; }
+  .pq #pq-zip-result { min-height: 92px; margin-top: 20px; text-align: left; }
+  .pq-zip__ok { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; border: 1px solid var(--mint-line); border-radius: 20px; background: var(--mint); padding: 16px; color: var(--green); font-size: 13px; font-weight: 600; animation: pq-enter 0.35s ease-out; }
+  .pq-zip__ok .pq-tick { width: 28px; height: 28px; background: var(--green); }
+  .pq-zip__ok b { display: block; font-size: 18px; font-weight: 800; line-height: 1.3; }
+  .pq-zip__ok .pq-button { grid-column: 1 / -1; margin-top: 12px; border-radius: 16px; font-weight: 800; }
+  .pq-zip__out { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 20px; background: #f8fafc; padding: 16px; font-size: 16px; font-weight: 800; }
+  .pq-zip__out svg { flex: none; color: var(--quiet); }
+
+  .pq-checking { display: flex; min-height: 560px; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; color: var(--navy); }
+  .pq-checking__spin { display: grid; width: 68px; height: 68px; place-items: center; border-radius: 50%; background: rgb(14 129 170 / 0.1); color: var(--blue); }
+  .pq-checking h2 { margin-top: 24px; font-size: 26px; }
+  .pq-checking > p { margin-top: 8px; color: var(--soft); font-weight: 600; }
+  .pq-checking__bar { width: 100%; height: 8px; margin-top: 28px; overflow: hidden; border-radius: 99px; background: #f1f5f9; }
+  .pq-checking__bar i { display: block; height: 100%; border-radius: 99px; background: var(--blue); animation: pq-fill 4s linear both; }
+  @keyframes pq-fill { from { transform: translateX(-100%); } }
+  .pq-checking ul { display: grid; width: 100%; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .pq-checking li { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; font-weight: 700; opacity: 0.5; transition: background-color 0.3s, opacity 0.3s; }
+  .pq-checking li span { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--line); color: var(--blue); }
+  .pq-checking li svg { display: none; }
+  .pq-checking .now, .pq-checking .ok { opacity: 1; }
+  .pq-checking .now svg:last-child, .pq-checking .ok svg:first-child { display: block; }
+  .pq-checking .ok { border-color: var(--mint-line); background: var(--mint); color: var(--green); }
+  .pq-checking .ok span { background: var(--green); color: #fff; }
+
+  /* Step 4 */
+  .pq-sheet { margin-top: 20px; overflow: hidden; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 12px; }
+  .pq-sheet > * { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 16px; color: var(--soft); }
+  .pq-sheet > * + * { border-top: 1px solid var(--line); }
+  .pq-sheet b { margin-left: auto; color: var(--ink); font-size: 16px; }
+  .pq-sheet em { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; border: 1px solid #a7f3d0; border-radius: 99px; background: #ecfdf5; padding: 4px 12px; color: #047857; font-size: 13px; font-weight: 700; }
+  .pq-sheet label { color: var(--blue); font-weight: 700; }
+  .pq-sheet input { flex: 1; min-width: 0; height: 52px; border: 2px solid #7fbfd6; border-radius: 8px; padding-inline: 12px; color: var(--navy); font-size: 19px; font-weight: 600; text-align: right; }
+  .pq-sheet input::placeholder { color: #7b8aa0; opacity: 1; }
+  .pq-sheet input:focus { border-color: var(--blue); outline: 0; box-shadow: 0 0 0 4px rgb(14 129 170 / 0.15); }
+  .pq-sheet input[aria-invalid="true"] { border-color: #dc2626; }
+  .pq-sheet small { flex-basis: 100%; color: #b91c1c; font-size: 13px; font-weight: 600; text-align: right; }
+  .pq-sheet small:empty { display: none; }
+  .pq-error { margin-top: 12px; color: #b91c1c; font-size: 14px; font-weight: 600; }
+  .pq-consent { margin-top: 14px; color: var(--quiet); font-size: 12px; line-height: 1.5; }
+  .pq-consent a { text-decoration: underline; }
+
+  /* After sending */
+  .pq-done { background: #f8fafc; }
+  .pq-done .pq-bar { border-bottom: 4px solid var(--blue); background: #fff; }
+  .pq-owner { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 13px; }
+  .pq-owner img { width: 54px; height: 54px; border-radius: 50%; }
+  .pq-owner b { display: block; color: var(--blue); font-size: 16px; }
+  .pq-owner .pq-stars { display: flex; margin-top: 4px; }
+  .pq-done .pq-body > h2 { margin-top: 20px; }
+  .pq-status { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 20px; overflow: hidden; border: 1px solid #a7f3d0; border-radius: 12px; background: #ecfdf5; padding: 16px 16px 20px; color: #065f46; font-size: 14px; }
+  .pq-status > span { display: grid; flex: none; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #059669; color: #fff; }
+  .pq-status b { display: block; font-size: 16px; }
+  .pq-status > i { position: absolute; right: 0; bottom: 0; left: 0; height: 4px; background: #059669; }
+  .pq-status.running > i { animation: pq-fill 60s linear both; }
+  .pq-status.late { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+  .pq-status.late > span, .pq-status.late > i { background: #b45309; }
+  .pq-reply { margin-top: 20px; border: 2px solid var(--blue); border-radius: 12px; background: #fff; padding: 20px 16px; color: var(--soft); }
+  .pq-reply h3 { color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  .pq-reply .pq-reply__yes { display: flex; align-items: center; gap: 12px; margin-block: 8px 12px; color: var(--ink); font: 800 34px/1.3 var(--display); letter-spacing: -0.03em; }
+  .pq-reply__yes b { border-radius: 8px; background: var(--blue); padding: 4px 16px; color: #fff; font: 800 26px/34px "Hanken Grotesk", system-ui, sans-serif; letter-spacing: 0; }
+  .pq-next { margin-top: 28px; font-size: 15px; font-weight: 700; }
+  .pq-steps { margin: 16px 0 0; padding: 0; list-style: none; }
+  .pq-steps li { position: relative; display: flex; gap: 12px; padding-bottom: 20px; color: var(--soft); font-size: 14px; }
+  .pq-steps li:not(:last-child)::before { position: absolute; top: 28px; bottom: 0; left: 13px; width: 2px; background: var(--line); content: ""; }
+  .pq-steps li > span { display: grid; flex: none; width: 28px; height: 28px; place-items: center; border: 2px solid #cbd5e1; border-radius: 50%; background: #fff; color: var(--quiet); font-size: 13px; font-weight: 700; }
+  .pq-steps .complete > span { border-color: #059669; background: #059669; color: #fff; }
+  .pq-steps .complete::before { background: #a7f3d0 !important; }
+  .pq-steps .active > span { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .pq-steps b { display: block; color: var(--ink); font-size: 16px; }
+  .pq-call { margin-top: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 20px 16px; }
+  .pq-call .pq-owner b { color: var(--ink); }
+  .pq-call > p { margin-top: 16px; color: #334155; }
+  .pq-call .pq-button { min-height: 58px; margin-top: 16px; font-size: 19px; animation: pq-ring 2.6s ease-out 1.2s infinite; }
+  @keyframes pq-ring { from { box-shadow: 0 0 0 0 rgb(14 129 170 / 0.35); } to { box-shadow: 0 0 0 14px rgb(14 129 170 / 0); } }
+  .pq-call small { display: block; margin-top: 12px; color: var(--soft); font-size: 13px; font-weight: 600; text-align: center; }
+  .pq-reviews { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 28px; }
+  .pq-reviews h2 { font-size: 24px; text-align: center; }
+  .pq-reviews .pq-rating { margin-top: 8px; color: var(--soft); font-size: 13px; }
+  .pq-reviews figure { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 16px; }
+  .pq-reviews blockquote { margin-top: 10px; color: #1e293b; line-height: 1.55; }
+  .pq-reviews figcaption { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--soft); font-size: 13px; font-weight: 600; }
+  .pq-reviews figcaption span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: #d8eef6; color: #0a5f7e; font-size: 12px; font-weight: 700; }
+  .pq-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 32px; color: var(--soft); font-size: 12px; font-weight: 600; }
+  .pq-badges span { display: inline-flex; align-items: center; gap: 6px; }
+  .pq-gold { color: var(--star); }
+  .pq-fine { margin-top: 16px; color: var(--quiet); font-size: 11px; line-height: 1.8; text-align: center; }
+</style>
