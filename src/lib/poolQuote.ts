@@ -10,10 +10,11 @@ export const consentText = (business: string) =>
 const tollFree = new Set(['800', '833', '844', '855', '866', '877', '880', '881', '882', '888']);
 
 // What is wrong with a first name or mobile number, in words for the visitor; an empty string means it is fine.
+// The name goes into the text, so a web address (letters right after a dot) is refused; "J.R." is fine.
 export const nameProblem = (value: string) => {
   const name = value.trim();
   if (name.length > 40) return 'Please enter your first name only.';
-  return name.length >= 2 && /^\p{L}[\p{L}'’.\- ]*$/u.test(name) ? '' : 'Please enter your first name.';
+  return name.length >= 2 && /^\p{L}[\p{L}'’.\- ]*$/u.test(name) && !/\.\p{L}{2}/u.test(name) ? '' : 'Please enter your first name.';
 };
 
 export const tenDigits = (value: string) => value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');

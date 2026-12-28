@@ -162,7 +162,7 @@ try {
   received.length = texts.length = 0;
   const refusedPool = [
     { zip: '10001' }, { zip: '' }, { zip: 'toString' }, { water: '' }, { water: 'Purple' },
-    { firstName: 'A' }, { firstName: 'Ana 2' }, { firstName: 'www.spam.com/x' }, { firstName: 'A'.repeat(41) },
+    { firstName: 'A' }, { firstName: 'Ana 2' }, { firstName: 'www.spam.com' }, { firstName: 'spam.com' }, { firstName: 'Ana/x' }, { firstName: 'A'.repeat(41) },
     { phone: '' }, { phone: '304-1236' }, { phone: '(800) 304-1236' }, { phone: '(832) 555-1236' }, { phone: '(132) 304-1236' }, { phone: '(911) 304-1236' }, { phone: '(832) 104-1236' }, { phone: '2222222222' },
   ];
   for (const change of refusedPool) assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236', ...change }), { status: 400, body: { error: 'invalid' } }, `Should be refused: ${JSON.stringify(change)}`);
@@ -174,6 +174,7 @@ try {
   assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236' }), { status: 503, body: { error: 'captcha_unavailable' } });
   captchaDown = false;
   assert.equal(received.length + texts.length, 0);
+  assert.deepEqual(await sendPool({ ...pool, firstName: 'J.R.', phone: '8323041241' }), accepted);
   // A corrected ZIP code is a new request, so the text names the ZIP code the visitor sees.
   assert.deepEqual(await sendPool({ ...pool, zip: '77379' }), accepted);
   assert.match(texts.at(-1).Body, /77379/);
