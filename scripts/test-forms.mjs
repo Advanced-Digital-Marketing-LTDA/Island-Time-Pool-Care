@@ -160,7 +160,10 @@ try {
   assert.equal(texts.length, 0);
   failOn = '';
   refuseTexts = true;
-  assert.deepEqual(await post('/api/pool-quote', retry), { status: 502, body: { error: 'text_failed' } });
+  const textFailed = { status: 502, body: { error: 'text_failed' } };
+  assert.deepEqual(await post('/api/pool-quote', retry), textFailed);
+  // Sent twice at once, both hear that the text failed.
+  assert.deepEqual(await Promise.all([1, 2].map(() => post('/api/pool-quote', retry))), [textFailed, textFailed]);
   refuseTexts = false;
   assert.deepEqual(await post('/api/pool-quote', retry), accepted);
   // Without the Twilio settings nothing is created, because the page promises a text.

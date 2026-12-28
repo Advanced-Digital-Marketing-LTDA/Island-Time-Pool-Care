@@ -14,8 +14,10 @@ const json = (status: number, body: object) =>
   });
 
 // A number that was just texted is not texted again: a repeat within ten minutes gets the same answer and no second lead.
+// The stored answer is the first request's own outcome, so a double click never hears "sent" for a text that failed.
 const REPEAT_MS = 10 * 60_000;
-const recent = new Map<string, number>();
+type Outcome = { status: number; body: object };
+const recent = new Map<string, { time: number; outcome: Promise<Outcome> }>();
 
 // The pool quote page: creates a Frappe CRM lead, then texts the visitor to confirm their ZIP code.
 export const POST: APIRoute = async ({ request, clientAddress }) => {
@@ -49,18 +51,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     console.error('Pool quote: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_FROM_NUMBER must be set');
     return json(503, { error: 'not_configured' });
   }
-  const sent = { ok: true, from: formatMobile(sms.from) };
 
   const now = Date.now();
-  for (const [number, time] of recent) if (now - time > REPEAT_MS) recent.delete(number);
-  if (recent.has(phone)) return json(200, sent);
-  // Reserved before the first await below, so a double click cannot send two.
-  recent.set(phone, now);
-
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress;
-  const lead = await sendToCrm('Pool quote', { first_name: name, mobile_no: `+1${phone}` }, {
-    title: 'Pool quote by text',
-    lines: [
+  for (const [number, { time }] of recent) if (now - time > REPEAT_MS) recent.delete(number);
+  let entry = recent.get(phone);
+  if (!entry) {
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress;
+    const lines = [
       'Pool type: Inground',
       `Water today: ${water}`,
       `ZIP code: ${zip} (${serviceZips[zip]})`,
@@ -73,17 +70,20 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       '',
       'Text consent shown on the form:',
       consentText(settings.name),
-    ],
-  });
-  if (!lead.ok) {
-    recent.delete(phone);
-    return json(lead.error === 'not_configured' ? 503 : 502, { error: lead.error === 'not_configured' ? 'not_configured' : 'send_failed' });
+    ];
+    entry = { time: now, outcome: leadThenText(sms, { name, phone, zip, lines }) };
+    recent.set(phone, entry);
   }
-
-  const body = `Hi ${name}, it's ${poolQuote.ownerName} with ${settings.name}. Reply YES to confirm ${zip} is your zip code and I'll text you your pool service price. Reply STOP to opt out.`;
-  if (!(await sendSms(sms, `+1${phone}`, body))) {
-    recent.delete(phone);
-    return json(502, { error: 'text_failed' });
-  }
-  return json(200, sent);
+  const { status, body } = await entry.outcome;
+  // Anything but a sent text can be tried again.
+  if (status !== 200 && recent.get(phone) === entry) recent.delete(phone);
+  return json(status, body);
 };
+
+async function leadThenText(sms: NonNullable<ReturnType<typeof smsSettings>>, { name, phone, zip, lines }: { name: string; phone: string; zip: string; lines: string[] }): Promise<Outcome> {
+  const lead = await sendToCrm('Pool quote', { first_name: name, mobile_no: `+1${phone}` }, { title: 'Pool quote by text', lines });
+  if (!lead.ok) return lead.error === 'not_configured' ? { status: 503, body: { error: 'not_configured' } } : { status: 502, body: { error: 'send_failed' } };
+  const message = `Hi ${name}, it's ${poolQuote.ownerName} with ${settings.name}. Reply YES to confirm ${zip} is your zip code and I'll text you your pool service price. Reply STOP to opt out.`;
+  if (!(await sendSms(sms, `+1${phone}`, message))) return { status: 502, body: { error: 'text_failed' } };
+  return { status: 200, body: { ok: true, from: formatMobile(sms.from) } };
+}
