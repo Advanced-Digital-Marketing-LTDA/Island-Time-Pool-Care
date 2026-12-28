@@ -25,14 +25,14 @@ export const blog = { ...rawBlog, author: rawBlog.author ?? ({} as Partial<typeo
 // blocks are the sections, in order. Anything an editor could get wrong fails the build with a clear message
 // instead of publishing a broken page.
 export interface Page { slug: string; seoTitle: string; seoDescription: string; noindex: boolean; blocks: Block[] }
-const reserved = new Set(['404', 'api', 'healthz', 'build.json', ...Object.keys(redirects).map((path) => path.slice(1))]);
+const reserved = new Set(['404', 'api', 'healthz', 'build.json', 'pool-quote', ...Object.keys(redirects).map((path) => path.slice(1))]);
 const pageFiles = import.meta.glob<{ seoTitle?: string; seoDescription?: string; noindex?: boolean; blocks?: Block[] }>('../../content/pages/**/*.json', { eager: true, import: 'default' });
 const loaded: Page[] = Object.entries(pageFiles).map(([file, doc]) => {
   const name = file.split('/content/pages/').pop()!.replace(/\.json$/, '');
   const where = `content/pages/${name}.json`;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/.test(name)) throw new Error(`${where}: page file and folder names use lowercase letters, numbers and single dashes.`);
   // The front page lives at /, so the old /home address can redirect to it.
-  if (name !== 'home' && reserved.has(name)) throw new Error(`${where}: "${name}" is reserved for the site (an API route, an old URL redirect or the 404 page).`);
+  if (name !== 'home' && reserved.has(name)) throw new Error(`${where}: "${name}" is reserved for the site (an API route, the pool quote page, an old URL redirect or the 404 page).`);
   const blocks = doc.blocks ?? [];
   const anchors = new Set<string>(['top']);
   blocks.forEach((block, index) => {

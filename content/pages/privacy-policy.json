@@ -11,15 +11,16 @@
     },
     {
       "_template": "prose",
-      "updated": "Last updated: December 22, 2026",
+      "updated": "Last updated: December 28, 2026",
       "sections": [
         {
           "title": "Information we collect",
           "lines": [
             "We collect the information you choose to send us:",
             "- Quote requests: your name, email address, phone number, ZIP code, the service you are interested in and any message you write.",
+            "- Pool quotes by text: your first name, mobile phone number, ZIP code, pool type, water condition, the page address and link that brought you here, your IP address and browser type, and the date and time you agreed to be texted.",
             "- Text message sign-up: your mobile phone number, the types of messages you chose and the date and time you agreed.",
-            "When you visit the site, our web server records standard technical details such as your IP address, browser type and the pages you request. Our forms use Google reCAPTCHA to block spam, which sends Google information about your visit under Google’s own privacy policy."
+            "When you visit the site, our web server records standard technical details such as your IP address, browser type and the pages you request. Our forms use Google reCAPTCHA to block spam, which sends Google information about your visit under Google’s own privacy policy. The map on our pool quote page loads from OpenStreetMap, which receives your IP address."
           ]
         },
         {
