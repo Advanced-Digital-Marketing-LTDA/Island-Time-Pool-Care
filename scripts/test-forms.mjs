@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 
-// Runs the built server (run `npm run build` first) against a stand-in Frappe CRM and a stand-in Twilio, and checks what /api/quote,
+// Runs the built server (run `npm run build` first) against stand-ins for Frappe CRM, Twilio and Google reCAPTCHA, and checks what /api/quote,
 // /api/sms-opt-in and /api/pool-quote accept, what they send, and that a CRM failure reaches the visitor as an error.
 const site = new URL('../', import.meta.url);
 
@@ -37,9 +37,19 @@ const twilio = createServer((req, res) => {
 });
 await new Promise((resolve) => twilio.listen(0, '127.0.0.1', resolve));
 
+// The stand-in Google passes the token "person", rejects others, and answers with an error page while `captchaDown` is on.
+let captchaDown = false;
+const google = createServer((req, res) => {
+  let raw = '';
+  req.on('data', (chunk) => (raw += chunk));
+  req.on('end', () => res.end(captchaDown ? '<html>' : JSON.stringify({ success: new URLSearchParams(raw).get('response') === 'person', score: 0.9, action: 'pool_quote' })));
+});
+await new Promise((resolve) => google.listen(0, '127.0.0.1', resolve));
+
 const start = async (port, extra) => {
   const env = { ...process.env, HOST: '127.0.0.1', PORT: String(port), ...extra };
-  for (const name of ['RECAPTCHA_SECRET', ...Object.keys(extra).filter((key) => extra[key] === undefined)]) delete env[name];
+  if (!extra.RECAPTCHA_SECRET) delete env.RECAPTCHA_SECRET;
+  for (const name of Object.keys(extra).filter((key) => extra[key] === undefined)) delete env[name];
   const server = spawn(process.execPath, ['server.mjs'], { cwd: site, env, stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((resolve, reject) => {
     server.stdout.on('data', (chunk) => String(chunk).includes('listening') && resolve());
@@ -49,14 +59,18 @@ const start = async (port, extra) => {
 };
 const crmEnv = { FRAPPE_URL: `http://127.0.0.1:${crm.address().port}`, FRAPPE_API_KEY: 'key123', FRAPPE_API_SECRET: 'secret456' };
 const twilioEnv = { TWILIO_API_URL: `http://127.0.0.1:${twilio.address().port}`, TWILIO_ACCOUNT_SID: 'AC123', TWILIO_AUTH_TOKEN: 'token789', TWILIO_FROM_NUMBER: '+18323044099' };
-const configured = await start(4399, { ...crmEnv, ...twilioEnv });
-const unconfigured = await start(4398, { FRAPPE_URL: undefined, FRAPPE_API_KEY: undefined, FRAPPE_API_SECRET: undefined, ...twilioEnv });
-const noTwilio = await start(4396, { ...crmEnv, TWILIO_ACCOUNT_SID: undefined, TWILIO_AUTH_TOKEN: undefined, TWILIO_FROM_NUMBER: undefined });
+const captchaEnv = { RECAPTCHA_SECRET: 'secret', RECAPTCHA_VERIFY_URL: `http://127.0.0.1:${google.address().port}` };
+const configured = await start(4399, crmEnv);
+const poolServer = await start(4395, { ...crmEnv, ...twilioEnv, ...captchaEnv });
+const noCaptcha = await start(4394, { ...crmEnv, ...twilioEnv });
+const unconfigured = await start(4398, { FRAPPE_URL: undefined, FRAPPE_API_KEY: undefined, FRAPPE_API_SECRET: undefined });
+const noCrm = await start(4393, { ...twilioEnv, ...captchaEnv, FRAPPE_URL: undefined, FRAPPE_API_KEY: undefined, FRAPPE_API_SECRET: undefined });
+const noTwilio = await start(4396, { ...crmEnv, ...captchaEnv, TWILIO_ACCOUNT_SID: undefined, TWILIO_AUTH_TOKEN: undefined, TWILIO_FROM_NUMBER: undefined });
 
-const post = async (path, fields, port = 4399) => {
+const post = async (path, fields, port = 4399, headers = {}) => {
   const body = new FormData();
   for (const [name, value] of Object.entries(fields)) body.set(name, value);
-  const res = await fetch(`http://127.0.0.1:${port}${path}`, { method: 'POST', body });
+  const res = await fetch(`http://127.0.0.1:${port}${path}`, { method: 'POST', body, headers });
   return { status: res.status, body: await res.json() };
 };
 const sms = { phone: '(832) 555-0123', marketing: 'yes', transactional: 'yes', terms: 'yes' };
@@ -127,9 +141,10 @@ try {
 
   // A pool quote becomes a lead whose note holds the answers, then one text from the Twilio number that asks for a YES.
   const pool = { firstName: 'Ana', phone: '(832) 304-1234', zip: '77375', water: 'Cloudy', page: 'https://example.com/pool-quote/?utm_source=facebook&fbclid=abc' };
+  const sendPool = (fields, port = 4395, ip = '198.51.100.1') => post('/api/pool-quote', { 'g-recaptcha-response': 'person', ...fields }, port, { 'X-Forwarded-For': ip });
   const accepted = { status: 200, body: { ok: true, from: '(832) 304-4099' } };
   received.length = 0;
-  assert.deepEqual(await post('/api/pool-quote', pool), accepted);
+  assert.deepEqual(await sendPool(pool), accepted);
   assert.deepEqual(received[0].body, { first_name: 'Ana', mobile_no: '+18323041234', status: 'New', source: 'Website' });
   for (const part of [/Water today: Cloudy/, /ZIP code: 77375 \(Tomball\)/, /utm_source=facebook&amp;fbclid=abc/, /Reply STOP to opt out/]) assert.match(received[1].body.content, part);
   assert.equal(texts.length, 1);
@@ -139,8 +154,8 @@ try {
   assert.equal(texts[0].From, '+18323044099');
   assert.match(texts[0].Body, /Ana.*YES.*77375.*STOP/);
   // The same number again right away, or twice at once, gets no second text and no second lead.
-  assert.deepEqual(await post('/api/pool-quote', { ...pool, phone: '+1 832 304 1234' }), accepted);
-  assert.deepEqual(await Promise.all([1, 2].map(() => post('/api/pool-quote', { ...pool, phone: '8323041235' }))), [accepted, accepted]);
+  assert.deepEqual(await sendPool({ ...pool, phone: '+1 832 304 1234' }), accepted);
+  assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...pool, phone: '8323041235' }))), [accepted, accepted]);
   assert.equal(texts.length, 2);
   assert.equal(received.length, 4);
   // Refused before anything is sent: a ZIP code off the route, an unknown water level, a bad name or a number that cannot be texted.
@@ -150,32 +165,54 @@ try {
     { firstName: 'A' }, { firstName: 'Ana 2' }, { firstName: 'www.spam.com/x' }, { firstName: 'A'.repeat(41) },
     { phone: '' }, { phone: '304-1236' }, { phone: '(800) 304-1236' }, { phone: '(832) 555-1236' }, { phone: '(132) 304-1236' }, { phone: '(911) 304-1236' }, { phone: '(832) 104-1236' }, { phone: '2222222222' },
   ];
-  for (const change of refusedPool) assert.deepEqual(await post('/api/pool-quote', { ...pool, phone: '(832) 304-1236', ...change }), { status: 400, body: { error: 'invalid' } }, `Should be refused: ${JSON.stringify(change)}`);
-  assert.equal((await post('/api/pool-quote', { ...pool, phone: '(832) 304-1236', website: 'spam' })).status, 200);
+  for (const change of refusedPool) assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236', ...change }), { status: 400, body: { error: 'invalid' } }, `Should be refused: ${JSON.stringify(change)}`);
+  assert.equal((await sendPool({ ...pool, phone: '(832) 304-1236', website: 'spam' })).status, 200);
   assert.equal(received.length + texts.length, 0, 'Refused and spam pool quotes must not reach the CRM or Twilio');
+  // A bot, or a visitor Google could not check, gets no text.
+  assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236', 'g-recaptcha-response': 'robot' }), { status: 403, body: { error: 'captcha' } });
+  captchaDown = true;
+  assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236' }), { status: 503, body: { error: 'captcha_unavailable' } });
+  captchaDown = false;
+  assert.equal(received.length + texts.length, 0);
+  // A corrected ZIP code is a new request, so the text names the ZIP code the visitor sees.
+  assert.deepEqual(await sendPool({ ...pool, zip: '77379' }), accepted);
+  assert.match(texts.at(-1).Body, /77379/);
+  received.length = texts.length = 0;
   // No lead, no text. A text Twilio refuses is reported as such, and the number can be tried again.
   const retry = { ...pool, phone: '(832) 304-1237' };
   failOn = 'CRM Lead';
-  assert.deepEqual(await post('/api/pool-quote', retry), { status: 502, body: { error: 'send_failed' } });
+  assert.deepEqual(await sendPool(retry), { status: 502, body: { error: 'send_failed' } });
   assert.equal(texts.length, 0);
   failOn = '';
   refuseTexts = true;
   const textFailed = { status: 502, body: { error: 'text_failed' } };
-  assert.deepEqual(await post('/api/pool-quote', retry), textFailed);
-  // Sent twice at once, both hear that the text failed.
-  assert.deepEqual(await Promise.all([1, 2].map(() => post('/api/pool-quote', retry))), [textFailed, textFailed]);
+  assert.deepEqual(await sendPool(retry), textFailed);
   refuseTexts = false;
-  assert.deepEqual(await post('/api/pool-quote', retry), accepted);
-  // Without the Twilio settings nothing is created, because the page promises a text.
-  received.length = 0;
-  assert.deepEqual(await post('/api/pool-quote', retry, 4396), { status: 503, body: { error: 'not_configured' } });
-  assert.deepEqual(await post('/api/pool-quote', retry, 4398), { status: 503, body: { error: 'not_configured' } });
-  assert.equal(received.length, 0);
+  assert.deepEqual(await sendPool(retry), accepted);
+  // The failed text and the retry share one lead (after the refused lead attempt above).
+  assert.equal(received.filter(({ doctype }) => doctype === 'FCRM Note').length, 1);
+  // Sent twice at once, both hear that the text failed.
+  refuseTexts = true;
+  assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...retry, phone: '8323041238' }))), [textFailed, textFailed]);
+  refuseTexts = false;
+  // Limits: three texts a day to one number, whatever the answers, and ten an hour from one address.
+  const tooMany = { status: 429, body: { error: 'too_many' } };
+  const zips = ['77375', '77377', '77379', '77429'];
+  for (const [i, zip] of zips.entries()) assert.deepEqual(await sendPool({ ...pool, zip, phone: '8323041239' }, 4395, '198.51.100.2'), i < 3 ? accepted : tooMany);
+  for (let i = 0; i < 11; i++) assert.deepEqual(await sendPool({ ...pool, phone: `83230450${10 + i}` }, 4395, '198.51.100.3'), i < 10 ? accepted : tooMany);
+  // Without the Twilio, reCAPTCHA or CRM settings nothing is created.
+  received.length = texts.length = 0;
+  for (const port of [4393, 4394, 4396]) assert.deepEqual(await sendPool(retry, port), { status: 503, body: { error: 'not_configured' } });
+  assert.equal(received.length + texts.length, 0);
   console.log('form checks passed');
 } finally {
   configured.kill();
   unconfigured.kill();
   noTwilio.kill();
+  poolServer.kill();
+  noCaptcha.kill();
+  noCrm.kill();
   crm.close();
   twilio.close();
+  google.close();
 }

@@ -2,9 +2,9 @@
 const MIN_SCORE = 0.5;
 
 // 'rejected' only for a token Google says is bad, a low score or a token made for another form. If Google cannot be reached,
-// or our own secret is wrong, the request goes through (and the log says so): losing a real lead costs more than letting one
-// spam message in. `form` names the form in the log and is the action its script asked Google for.
-export async function recaptcha(secret: string, token: string, form: string, logLabel: string): Promise<'ok' | 'rejected'> {
+// or our own secret is wrong, the answer is 'unchecked' (and the log says so). The quote and SMS sign-up forms let that through, since
+// losing a real lead costs more than one spam message; the pool quote route does not, because it sends a text. `form` names the form in the log and is the action its script asked Google for.
+export async function recaptcha(secret: string, token: string, form: string, logLabel: string): Promise<'ok' | 'rejected' | 'unchecked'> {
   if (!token) {
     console.error(`${logLabel}: reCAPTCHA token missing`);
     return 'rejected';
@@ -21,7 +21,7 @@ export async function recaptcha(secret: string, token: string, form: string, log
     if (!data.success) {
       if (codes.some((c) => c === 'invalid-input-secret' || c === 'missing-input-secret')) {
         console.error(`${logLabel}: RECAPTCHA_SECRET is wrong, so reCAPTCHA is not being checked:`, codes.join(','));
-        return 'ok';
+        return 'unchecked';
       }
       console.error(`${logLabel}: reCAPTCHA rejected`, codes.join(','));
       return 'rejected';
@@ -32,7 +32,7 @@ export async function recaptcha(secret: string, token: string, form: string, log
     }
     return 'ok';
   } catch {
-    console.error(`${logLabel}: reCAPTCHA could not be checked, letting the request through`);
-    return 'ok';
+    console.error(`${logLabel}: reCAPTCHA could not be checked`);
+    return 'unchecked';
   }
 }

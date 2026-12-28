@@ -13,11 +13,18 @@ const json = (status: number, body: object) =>
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 
-// A number that was just texted is not texted again: a repeat within ten minutes gets the same answer and no second lead.
-// The stored answer is the first request's own outcome, so a double click never hears "sent" for a text that failed.
-const REPEAT_MS = 10 * 60_000;
+// Every accepted request sends a paid text to a number someone typed, so sends are capped: per number and in all per day, and
+// per address per hour. The counts live in this process, which is the site's only one.
+const HOUR = 60 * 60_000;
+const DAY = 24 * HOUR;
+const LIMITS = { number: 3, address: 10, total: 100 };
+let sends: { time: number; phone: string; ip: string }[] = [];
+
+// Requests with the same number and answers share one lead and one outcome for a day: a double click gets the first one's
+// result, and trying again after a failed text only sends the text again.
 type Outcome = { status: number; body: object };
-const recent = new Map<string, { time: number; outcome: Promise<Outcome> }>();
+type Quote = { name: string; phone: string; zip: string; water: string };
+const requests = new Map<string, { time: number; lead: boolean; outcome?: Promise<Outcome> }>();
 
 // The pool quote page: creates a Frappe CRM lead, then texts the visitor to confirm their ZIP code.
 export const POST: APIRoute = async ({ request, clientAddress }) => {
@@ -41,48 +48,56 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json(400, { error: 'invalid' });
   }
 
+  // Unlike the other forms, this one refuses to run without a working reCAPTCHA check, a Twilio number or the CRM.
   const { RECAPTCHA_SECRET } = process.env;
-  if (RECAPTCHA_SECRET && settings.recaptchaSiteKey && (await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'pool_quote', 'Pool quote')) === 'rejected') {
-    return json(403, { error: 'captcha' });
-  }
-
   const sms = smsSettings();
-  if (!sms) {
-    console.error('Pool quote: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_FROM_NUMBER must be set');
+  if (!sms || !RECAPTCHA_SECRET || !settings.recaptchaSiteKey) {
+    console.error('Pool quote: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER, RECAPTCHA_SECRET and the reCAPTCHA site key must be set');
     return json(503, { error: 'not_configured' });
   }
+  const check = await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'pool_quote', 'Pool quote');
+  if (check === 'rejected') return json(403, { error: 'captcha' });
+  if (check === 'unchecked') return json(503, { error: 'captcha_unavailable' });
 
   const now = Date.now();
-  for (const [number, { time }] of recent) if (now - time > REPEAT_MS) recent.delete(number);
-  let entry = recent.get(phone);
-  if (!entry) {
+  for (const [key, { time }] of requests) if (now - time > DAY) requests.delete(key);
+  const key = JSON.stringify([phone, name, zip, water]);
+  let entry = requests.get(key);
+  if (!entry) requests.set(key, (entry = { time: now, lead: false }));
+  if (!entry.outcome) {
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress;
-    const lines = [
-      'Pool type: Inground',
-      `Water today: ${water}`,
-      `ZIP code: ${zip} (${serviceZips[zip]})`,
-      '',
+    sends = sends.filter(({ time }) => now - time < DAY);
+    const over = sends.length >= LIMITS.total
+      || sends.filter((send) => send.phone === phone).length >= LIMITS.number
+      || sends.filter((send) => send.ip === ip && now - send.time < HOUR).length >= LIMITS.address;
+    if (over) {
+      console.error('Pool quote: sending limit reached');
+      return json(429, { error: 'too_many' });
+    }
+    sends.push({ time: now, phone, ip });
+    entry.outcome = leadThenText(entry, sms, { name, phone, zip, water }, [
       `Received: ${new Date(now).toISOString()}`,
       `Page: ${text('page').slice(0, 1000) || '(not sent)'}`,
       `Came from: ${text('referrer').slice(0, 300) || '(not sent)'}`,
       `IP address: ${ip}`,
       `Browser: ${request.headers.get('user-agent') ?? '(not sent)'}`,
-      '',
-      'Text consent shown on the form:',
-      consentText(settings.name),
-    ];
-    entry = { time: now, outcome: leadThenText(sms, { name, phone, zip, lines }) };
-    recent.set(phone, entry);
+    ]);
   }
   const { status, body } = await entry.outcome;
   // Anything but a sent text can be tried again.
-  if (status !== 200 && recent.get(phone) === entry) recent.delete(phone);
+  if (status !== 200) entry.outcome = undefined;
   return json(status, body);
 };
 
-async function leadThenText(sms: NonNullable<ReturnType<typeof smsSettings>>, { name, phone, zip, lines }: { name: string; phone: string; zip: string; lines: string[] }): Promise<Outcome> {
-  const lead = await sendToCrm('Pool quote', { first_name: name, mobile_no: `+1${phone}` }, { title: 'Pool quote by text', lines });
-  if (!lead.ok) return lead.error === 'not_configured' ? { status: 503, body: { error: 'not_configured' } } : { status: 502, body: { error: 'send_failed' } };
+async function leadThenText(entry: { lead: boolean }, sms: NonNullable<ReturnType<typeof smsSettings>>, { name, phone, zip, water }: Quote, visit: string[]): Promise<Outcome> {
+  if (!entry.lead) {
+    const lead = await sendToCrm('Pool quote', { first_name: name, mobile_no: `+1${phone}` }, {
+      title: 'Pool quote by text',
+      lines: ['Pool type: Inground', `Water today: ${water}`, `ZIP code: ${zip} (${serviceZips[zip]})`, '', ...visit, '', 'Text consent shown on the form:', consentText(settings.name)],
+    });
+    if (!lead.ok) return lead.error === 'not_configured' ? { status: 503, body: { error: 'not_configured' } } : { status: 502, body: { error: 'send_failed' } };
+    entry.lead = true;
+  }
   const message = `Hi ${name}, it's ${poolQuote.ownerName} with ${settings.name}. Reply YES to confirm ${zip} is your zip code and I'll text you your pool service price. Reply STOP to opt out.`;
   if (!(await sendSms(sms, `+1${phone}`, message))) return { status: 502, body: { error: 'text_failed' } };
   return { status: 200, body: { ok: true, from: formatMobile(sms.from) } };
