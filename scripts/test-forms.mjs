@@ -24,15 +24,15 @@ const crm = createServer((req, res) => {
 });
 await new Promise((resolve) => crm.listen(0, '127.0.0.1', resolve));
 
-// The stand-in Twilio records each text, and answers with `textError` (an HTTP status) while it is set.
+// The stand-in Twilio records each text, and answers with `textError` (an HTTP status and error code) while it is set.
 const texts = [];
-let textError = 0;
+let textError = null;
 const twilio = createServer((req, res) => {
   let raw = '';
   req.on('data', (chunk) => (raw += chunk));
   req.on('end', () => {
     texts.push({ url: req.url, auth: req.headers.authorization, ...Object.fromEntries(new URLSearchParams(raw)) });
-    res.writeHead(textError || 201, { 'Content-Type': 'application/json' }).end(JSON.stringify(textError ? { code: 21614 } : { sid: 'SM1', status: 'queued' }));
+    res.writeHead(textError?.status ?? 201, { 'Content-Type': 'application/json' }).end(JSON.stringify(textError ? { code: textError.code } : { sid: 'SM1', status: 'queued' }));
   });
 });
 await new Promise((resolve) => twilio.listen(0, '127.0.0.1', resolve));
@@ -189,18 +189,18 @@ try {
   assert.equal(texts.length, 0);
   failOn = '';
   received.length = 0;
-  textError = 503;
+  textError = { status: 503, code: 20503 };
   const textFailed = { status: 502, body: { error: 'text_failed' } };
   assert.deepEqual(await sendPool(retry), textFailed);
-  textError = 0;
+  textError = null;
   assert.deepEqual(await sendPool(retry), accepted);
   assert.deepEqual(received.map(({ doctype, body }) => [doctype, body.reference_docname]), [['FCRM Note', `CRM-LEAD-2026-${String(counter).padStart(5, '0')}`]]);
-  // Sent twice at once, both hear that the text failed. A number Twilio will not text is told apart.
-  textError = 500;
+  // Sent twice at once, both hear that the text failed, here because our own number is set up wrong. A number Twilio will not text is told apart.
+  textError = { status: 400, code: 21606 };
   assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...retry, phone: '8323041238' }))), [textFailed, textFailed]);
-  textError = 400;
+  textError = { status: 400, code: 21614 };
   assert.deepEqual(await sendPool({ ...retry, phone: '8323041240' }), { status: 502, body: { error: 'text_refused' } });
-  textError = 0;
+  textError = null;
   // Limits: two texts a day to one number, whatever the answers, and ten an hour from one address, whatever addresses the
   // visitor claims in front of the one the proxy adds. Requests the CRM refused do not count.
   const tooMany = { status: 429, body: { error: 'too_many' } };

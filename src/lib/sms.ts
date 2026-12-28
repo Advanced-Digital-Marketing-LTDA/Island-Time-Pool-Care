@@ -7,8 +7,11 @@ export const smsSettings = () => {
     : null;
 };
 
-// 'refused' is a number Twilio will not text (HTTP 400: not a mobile number, or it replied STOP). 'failed' is anything that can
-// work on another try: Twilio is down, busy or set up wrong.
+// Twilio's error codes about the visitor's number: not valid, replied STOP, not a mobile number.
+const NUMBER_ERRORS = [21211, 21610, 21614];
+
+// 'refused' is a number Twilio will not text. 'failed' is anything that can work on another try: Twilio is down, busy or set up
+// wrong on our side.
 export async function sendSms({ sid, token, from }: NonNullable<ReturnType<typeof smsSettings>>, to: string, body: string): Promise<'sent' | 'refused' | 'failed'> {
   try {
     // TWILIO_API_URL exists only so sending can be tested without Twilio.
@@ -22,7 +25,7 @@ export async function sendSms({ sid, token, from }: NonNullable<ReturnType<typeo
     // Log Twilio's error code only: its message can repeat the visitor's number.
     const error = (await res.json().catch(() => null)) as { code?: number } | null;
     console.error('Pool quote: Twilio did not send the text: HTTP', res.status, error?.code ?? '');
-    return res.status === 400 ? 'refused' : 'failed';
+    return NUMBER_ERRORS.includes(error?.code ?? 0) ? 'refused' : 'failed';
   } catch (err) {
     console.error('Pool quote: Twilio could not be reached:', err instanceof Error ? err.message : 'unknown error');
     return 'failed';
