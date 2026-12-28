@@ -3,13 +3,17 @@ import 'leaflet/dist/leaflet.css';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { settings } from '../lib/content';
-import { consentText, poolQuote } from '../lib/poolQuote';
+import { consentText, poolQuote, serviceZips } from '../lib/poolQuote';
+import shapes from '../data/service-zip-shapes.json';
 
 // The step-by-step quote page for ads: pool type, water, ZIP code, then a first name and mobile number. /api/pool-quote creates
 // the lead and sends the text. Every step is a section below, and the script shows one at a time. Facts and ZIP codes are in
 // content/pool-quote.json. It has its own look (from the page it replaces), so it carries no site header or footer.
 const { headline, ownerName, ownerPhoto, city, rating, guarantees, callHours, turnaround, reviews } = poolQuote;
 const { name, phone, phoneHref } = settings;
+// A served ZIP code without an outline would leave the map empty, so it stops the build.
+const unmapped = Object.keys(serviceZips).filter((zip) => !Object.hasOwn(shapes, zip));
+if (unmapped.length) throw new Error(`content/pool-quote.json: no outline in src/data/service-zip-shapes.json for ${unmapped.join(', ')}.`);
 const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? settings.recaptchaSiteKey : '';
 const checks = ['Confirming your zip code', 'Checking our weekly route', 'Building your quote request'];
 const stars = [1, 2, 3, 4, 5];

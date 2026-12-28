@@ -171,10 +171,6 @@ try {
   assert.deepEqual(await post('/api/pool-quote', retry, 4396), { status: 503, body: { error: 'not_configured' } });
   assert.deepEqual(await post('/api/pool-quote', retry, 4398), { status: 503, body: { error: 'not_configured' } });
   assert.equal(received.length, 0);
-  // Every served ZIP code has an outline for the map.
-  const { serviceZips } = JSON.parse(readFileSync(new URL('content/pool-quote.json', site), 'utf8'));
-  const shapes = JSON.parse(readFileSync(new URL('src/data/service-zip-shapes.json', site), 'utf8'));
-  assert.deepEqual(Object.keys(shapes).sort((a, b) => a - b), Object.keys(serviceZips).sort((a, b) => a - b));
   console.log('form checks passed');
 } finally {
   configured.kill();
