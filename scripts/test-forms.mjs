@@ -24,15 +24,15 @@ const crm = createServer((req, res) => {
 });
 await new Promise((resolve) => crm.listen(0, '127.0.0.1', resolve));
 
-// The stand-in Twilio records each text, and refuses them all while `refuseTexts` is on.
+// The stand-in Twilio records each text, and answers with `textError` (an HTTP status) while it is set.
 const texts = [];
-let refuseTexts = false;
+let textError = 0;
 const twilio = createServer((req, res) => {
   let raw = '';
   req.on('data', (chunk) => (raw += chunk));
   req.on('end', () => {
     texts.push({ url: req.url, auth: req.headers.authorization, ...Object.fromEntries(new URLSearchParams(raw)) });
-    res.writeHead(refuseTexts ? 400 : 201, { 'Content-Type': 'application/json' }).end(JSON.stringify(refuseTexts ? { code: 21614 } : { sid: 'SM1', status: 'queued' }));
+    res.writeHead(textError || 201, { 'Content-Type': 'application/json' }).end(JSON.stringify(textError ? { code: 21614 } : { sid: 'SM1', status: 'queued' }));
   });
 });
 await new Promise((resolve) => twilio.listen(0, '127.0.0.1', resolve));
@@ -178,23 +178,29 @@ try {
   assert.deepEqual(await sendPool({ ...pool, zip: '77379' }), accepted);
   assert.match(texts.at(-1).Body, /77379/);
   received.length = texts.length = 0;
-  // No lead, no text. A text Twilio refuses is reported as such, and the number can be tried again.
+  // No lead, no text. When only the note fails, the next try adds the note to the same lead. A text Twilio could not send is
+  // reported as such, and the number can be tried again.
   const retry = { ...pool, phone: '(832) 304-1237' };
   failOn = 'CRM Lead';
   assert.deepEqual(await sendPool(retry), { status: 502, body: { error: 'send_failed' } });
   assert.equal(texts.length, 0);
+  failOn = 'FCRM Note';
+  assert.deepEqual(await sendPool(retry), { status: 502, body: { error: 'send_failed' } });
+  assert.equal(texts.length, 0);
   failOn = '';
-  refuseTexts = true;
+  received.length = 0;
+  textError = 503;
   const textFailed = { status: 502, body: { error: 'text_failed' } };
   assert.deepEqual(await sendPool(retry), textFailed);
-  refuseTexts = false;
+  textError = 0;
   assert.deepEqual(await sendPool(retry), accepted);
-  // The failed text and the retry share one lead (after the refused lead attempt above).
-  assert.equal(received.filter(({ doctype }) => doctype === 'FCRM Note').length, 1);
-  // Sent twice at once, both hear that the text failed.
-  refuseTexts = true;
+  assert.deepEqual(received.map(({ doctype, body }) => [doctype, body.reference_docname]), [['FCRM Note', `CRM-LEAD-2026-${String(counter).padStart(5, '0')}`]]);
+  // Sent twice at once, both hear that the text failed. A number Twilio will not text is told apart.
+  textError = 500;
   assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...retry, phone: '8323041238' }))), [textFailed, textFailed]);
-  refuseTexts = false;
+  textError = 400;
+  assert.deepEqual(await sendPool({ ...retry, phone: '8323041240' }), { status: 502, body: { error: 'text_refused' } });
+  textError = 0;
   // Limits: two texts a day to one number, whatever the answers, and ten an hour from one address, whatever addresses the
   // visitor claims in front of the one the proxy adds. Requests the CRM refused do not count.
   const tooMany = { status: 429, body: { error: 'too_many' } };

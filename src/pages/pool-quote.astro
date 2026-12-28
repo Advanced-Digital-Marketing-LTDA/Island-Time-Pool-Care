@@ -334,7 +334,7 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
     field.parentElement!.querySelector('small')!.textContent = message;
     field.setAttribute('aria-invalid', String(!!message));
   };
-  // A number the text could not reach has to be changed before the form can be sent again; its lead is already in the CRM.
+  // A number Twilio will not text has to be changed before the form can be sent again; its lead is already in the CRM.
   let unreachable = '';
   let pending = false;
   const paintForm = () => {
@@ -374,6 +374,11 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
       const response = await fetch(form.action, { method: 'POST', body });
       const result = await response.json();
       if (result.error === 'text_failed') {
+        error.textContent = `We have your request, but couldn’t send the text to ${mobile}. Please try again, or call ${poolQuote.ownerName} at ${settings.phone}.`;
+        error.hidden = false;
+        return;
+      }
+      if (result.error === 'text_refused') {
         unreachable = phoneInput.value;
         error.textContent = `We have your request, but the text to ${mobile} didn’t go through. Check the number, or call ${poolQuote.ownerName} at ${settings.phone}.`;
         error.hidden = false;

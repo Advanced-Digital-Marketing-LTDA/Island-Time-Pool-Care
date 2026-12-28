@@ -26,7 +26,7 @@ let sends: { time: number; phone: string; ip: string }[] = [];
 // result, and trying again after a failed text only sends the text again.
 type Outcome = { status: number; body: object };
 type Quote = { name: string; phone: string; zip: string; water: string };
-const requests = new Map<string, { time: number; lead: boolean; outcome?: Promise<Outcome> }>();
+const requests = new Map<string, { time: number; lead: string; noted: boolean; outcome?: Promise<Outcome> }>();
 
 // The pool quote page: creates a Frappe CRM lead, then texts the visitor to confirm their ZIP code.
 export const POST: APIRoute = async ({ request, clientAddress }) => {
@@ -64,7 +64,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const now = Date.now();
   for (const [key, { time }] of requests) if (now - time > DAY) requests.delete(key);
   const key = JSON.stringify([phone, name, zip, water]);
-  const entry = requests.get(key) ?? { time: now, lead: false };
+  const entry = requests.get(key) ?? { time: now, lead: '', noted: false };
   if (!entry.outcome) {
     // The last address is the one our own proxy added; a visitor can write anything in front of it.
     const ip = request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || clientAddress;
@@ -86,8 +86,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       `IP address: ${ip}`,
       `Browser: ${request.headers.get('user-agent') ?? '(not sent)'}`,
     ]).finally(() => {
-      // Without a lead no text was tried, so a CRM outage does not use up the limits.
-      if (!entry.lead) sends = sends.filter((other) => other !== send);
+      // Without a complete lead no text was tried, so a CRM outage does not use up the limits.
+      if (!entry.noted) sends = sends.filter((other) => other !== send);
     });
   }
   const { status, body } = await entry.outcome;
@@ -96,16 +96,18 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   return json(status, body);
 };
 
-async function leadThenText(entry: { lead: boolean }, sms: NonNullable<ReturnType<typeof smsSettings>>, { name, phone, zip, water }: Quote, visit: string[]): Promise<Outcome> {
-  if (!entry.lead) {
+async function leadThenText(entry: { lead: string; noted: boolean }, sms: NonNullable<ReturnType<typeof smsSettings>>, { name, phone, zip, water }: Quote, visit: string[]): Promise<Outcome> {
+  if (!entry.noted) {
     const lead = await sendToCrm('Pool quote', { first_name: name, mobile_no: `+1${phone}` }, {
       title: 'Pool quote by text',
       lines: ['Pool type: Inground', `Water today: ${water}`, `ZIP code: ${zip} (${serviceZips[zip]})`, '', ...visit, '', 'Text consent shown on the form:', consentText(settings.name)],
-    });
+    }, entry.lead);
+    entry.lead = lead.lead;
     if (!lead.ok) return lead.error === 'not_configured' ? { status: 503, body: { error: 'not_configured' } } : { status: 502, body: { error: 'send_failed' } };
-    entry.lead = true;
+    entry.noted = true;
   }
   const message = `Hi ${name}, it's ${poolQuote.ownerName} with ${settings.name}. Reply YES to confirm ${zip} is your zip code and I'll text you your pool service price. Reply STOP to opt out.`;
-  if (!(await sendSms(sms, `+1${phone}`, message))) return { status: 502, body: { error: 'text_failed' } };
+  const sent = await sendSms(sms, `+1${phone}`, message);
+  if (sent !== 'sent') return { status: 502, body: { error: sent === 'refused' ? 'text_refused' : 'text_failed' } };
   return { status: 200, body: { ok: true, from: formatMobile(sms.from) } };
 }
