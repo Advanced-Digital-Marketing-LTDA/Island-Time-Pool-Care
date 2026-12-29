@@ -112,6 +112,11 @@ const thankYouHref = '/thank-you/';
       input('phone').setCustomValidity(texts && input('phone').value && !usMobile(input('phone').value) ? 'Enter a 10-digit US mobile number to get texts, like (832) 555-0123.' : '');
       input('terms').setCustomValidity(texts && !input('terms').checked ? 'Agree to the Terms of Service and Privacy Policy to get texts.' : '');
     };
+    // Unticking the text boxes takes away the errors that applied only to texts.
+    for (const name of ['marketing', 'transactional']) input(name).addEventListener('change', () => {
+      checkTexts();
+      for (const field of [input('phone'), input('terms')]) if (field.validity.valid) clearField(field);
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

@@ -14,6 +14,11 @@ const json = (status: number, body: object) =>
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 
+// Leads whose notes are not all saved yet, by the visitor's details. Sending the form again within a day finishes that lead
+// instead of making a second one. `quoteNote` is the quote note already on it. Kept in this process, the site's only one.
+const DAY = 24 * 60 * 60_000;
+const unfinished = new Map<string, { time: number; lead: string; quoteNote: string }>();
+
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   let form: FormData;
   try {
@@ -58,12 +63,28 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // The CRM lead's name (for example CRM-LEAD-2026-00042) is the reference.
   const [first, ...rest] = q.name.split(/\s+/);
   const lead = { first_name: first, last_name: rest.join(' '), email: q.email, mobile_no: q.phone };
-  let sent = await sendToCrm('Quote form', lead, {
+  const quoteNote = {
     title: `Quote request: ${q.interest}`,
     lines: [`Interested in: ${q.interest}`, `ZIP code: ${q.zip}`, '', q.message || '(no message)'],
-  });
+  };
+  const notes = [quoteNote];
   // The consent record is its own note on the same lead, as on the SMS sign-up page.
-  if (sent.ok && texts && mobile) sent = await sendToCrm('Quote form', lead, consentNote({ phone: mobile, marketing, transactional, request, clientAddress }), sent.lead);
+  if (texts && mobile) notes.push(consentNote({ phone: mobile, marketing, transactional, request, clientAddress }));
+
+  const now = Date.now();
+  for (const [key, { time }] of unfinished) if (now - time > DAY) unfinished.delete(key);
+  const key = JSON.stringify(lead);
+  const entry = unfinished.get(key) ?? { time: now, lead: '', quoteNote: '' };
+  let sent: Awaited<ReturnType<typeof sendToCrm>> = { ok: true, lead: entry.lead };
+  for (const note of notes) {
+    if (note === quoteNote && entry.quoteNote === JSON.stringify(quoteNote)) continue;
+    sent = await sendToCrm('Quote form', lead, note, entry.lead);
+    entry.lead = sent.lead;
+    if (!sent.ok) break;
+    if (note === quoteNote) entry.quoteNote = JSON.stringify(quoteNote);
+  }
+  if (!sent.ok && entry.lead) unfinished.set(key, entry);
+  else unfinished.delete(key);
   if (!sent.ok) return json(sent.error === 'not_configured' ? 503 : 502, { error: sent.error === 'not_configured' ? 'not_configured' : 'send_failed' });
   return json(200, { ok: true, reference: sent.lead });
 };

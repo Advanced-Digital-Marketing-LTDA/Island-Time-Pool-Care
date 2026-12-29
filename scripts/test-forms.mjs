@@ -146,6 +146,28 @@ try {
   for (const fields of [{ ...quoteTexts, terms: '' }, { ...quoteTexts, phone: '555-0199' }]) assert.equal((await post('/api/quote', fields)).status, 400, `Should be refused: ${JSON.stringify(fields)}`);
   assert.equal(received.length, 0, 'Refused quotes must not reach the CRM');
   assert.equal((await post('/api/quote', { ...quote, phone: '555-0199', terms: 'yes' })).status, 200, 'A quote without texts keeps accepting any number');
+  // When a note fails after the lead is saved, sending the form again finishes that lead: no second lead, no repeated note.
+  for (const [title, firstTry, secondTry] of [
+    ['SMS opt-in consent', ['CRM Lead', 'FCRM Note', 'FCRM Note'], ['FCRM Note']],
+    ['Quote request', ['CRM Lead', 'FCRM Note'], ['FCRM Note', 'FCRM Note']],
+  ]) {
+    const again = { ...quoteTexts, email: `${firstTry.length}@example.com` };
+    received.length = 0;
+    failOnTitle = title;
+    assert.deepEqual(await post('/api/quote', again), { status: 502, body: { error: 'send_failed' } });
+    failOnTitle = '';
+    assert.deepEqual(received.map(({ doctype }) => doctype), firstTry);
+    const leadName = received[1].body.reference_docname;
+    received.length = 0;
+    assert.deepEqual(await post('/api/quote', again), { status: 200, body: { ok: true, reference: leadName } });
+    assert.deepEqual(received.map(({ doctype }) => doctype), secondTry);
+    for (const { body } of received) assert.equal(body.reference_docname, leadName);
+    assert.equal(received.at(-1).body.title, 'SMS opt-in consent');
+    // Once finished, the same visitor's next request is a new lead.
+    received.length = 0;
+    assert.equal((await post('/api/quote', again)).status, 200);
+    assert.equal(received[0].doctype, 'CRM Lead');
+  }
   const quoteForm = readFileSync(new URL('dist/client/contact/index.html', site), 'utf8').match(/<form class="estimate-form"[\s\S]*?<\/form>/)[0];
   const boxes = quoteForm.match(/<input[^>]*type="checkbox"[^>]*>/g);
   assert.equal(boxes.length, 3);
