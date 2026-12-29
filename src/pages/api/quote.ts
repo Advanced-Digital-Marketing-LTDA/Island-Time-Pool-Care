@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import { interests } from '../../lib/content';
 import { recaptcha } from '../../lib/recaptcha';
-import { sendToCrm } from '../../lib/crm';
+import { sendToCrm, type CrmLead } from '../../lib/crm';
 import { consentNote } from '../../lib/smsConsent';
 import { usMobile } from '../../lib/usMobile';
 
@@ -18,6 +18,29 @@ const json = (status: number, body: object) =>
 // instead of making a second one. `quoteNote` is the quote note already on it. Kept in this process, the site's only one.
 const DAY = 24 * 60 * 60_000;
 const unfinished = new Map<string, { time: number; lead: string; quoteNote: string }>();
+
+type Note = { title: string; lines: string[] };
+
+async function saveLead(lead: CrmLead, quoteNote: Note, consent: Note | null) {
+  const now = Date.now();
+  for (const [key, { time }] of unfinished) if (now - time > DAY) unfinished.delete(key);
+  const key = JSON.stringify(lead);
+  const quote = JSON.stringify(quoteNote);
+  const earlier = unfinished.get(key);
+  let quoteSaved = earlier?.quoteNote ?? '';
+  const save = (note: Note, existing?: string) => sendToCrm('Quote form', lead, note, existing);
+
+  let sent: Awaited<ReturnType<typeof sendToCrm>> = { ok: true, lead: earlier?.lead ?? '' };
+  if (quoteSaved !== quote) {
+    sent = await save(quoteNote, sent.lead);
+    if (sent.ok) quoteSaved = quote;
+  }
+  if (sent.ok && consent) sent = await save(consent, sent.lead);
+
+  if (sent.ok) unfinished.delete(key);
+  else if (sent.lead) unfinished.set(key, { time: earlier?.time ?? now, lead: sent.lead, quoteNote: quoteSaved });
+  return sent;
+}
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   let form: FormData;
@@ -67,24 +90,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     title: `Quote request: ${q.interest}`,
     lines: [`Interested in: ${q.interest}`, `ZIP code: ${q.zip}`, '', q.message || '(no message)'],
   };
-  const notes = [quoteNote];
   // The consent record is its own note on the same lead, as on the SMS sign-up page.
-  if (texts && mobile) notes.push(consentNote({ phone: mobile, marketing, transactional, request, clientAddress }));
-
-  const now = Date.now();
-  for (const [key, { time }] of unfinished) if (now - time > DAY) unfinished.delete(key);
-  const key = JSON.stringify(lead);
-  const entry = unfinished.get(key) ?? { time: now, lead: '', quoteNote: '' };
-  let sent: Awaited<ReturnType<typeof sendToCrm>> = { ok: true, lead: entry.lead };
-  for (const note of notes) {
-    if (note === quoteNote && entry.quoteNote === JSON.stringify(quoteNote)) continue;
-    sent = await sendToCrm('Quote form', lead, note, entry.lead);
-    entry.lead = sent.lead;
-    if (!sent.ok) break;
-    if (note === quoteNote) entry.quoteNote = JSON.stringify(quoteNote);
-  }
-  if (!sent.ok && entry.lead) unfinished.set(key, entry);
-  else unfinished.delete(key);
+  const consent = texts && mobile ? consentNote({ phone: mobile, marketing, transactional, request, clientAddress }) : null;
+  const sent = await saveLead(lead, quoteNote, consent);
   if (!sent.ok) return json(sent.error === 'not_configured' ? 503 : 502, { error: sent.error === 'not_configured' ? 'not_configured' : 'send_failed' });
   return json(200, { ok: true, reference: sent.lead });
 };
