@@ -158,20 +158,21 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
             <img src={ownerPhoto} alt="" width="168" height="168" />
             <p><b>{ownerName}, owner</b>{name}, {city}<span class="pq-stars">{stars.map(() => <Icon name="star" size={14} fill />)}</span></p>
           </div>
-          <h2 tabindex="-1">{ownerName} is texting you right now.</h2>
-          <p class="pq-lead">Just one word back to confirm your zip code. Once that lands, your price gets put together and sent over.</p>
-          <div class="pq-status" role="status">
+          <h2 tabindex="-1" data-done-title>{ownerName} is texting you right now.</h2>
+          <p class="pq-lead" data-untexted hidden>Your details are saved. Call {ownerName} to get your pool priced while you're on the line.</p>
+          <p class="pq-lead" data-texted>Just one word back to confirm your zip code. Once that lands, your price gets put together and sent over.</p>
+          <div class="pq-status" role="status" data-texted>
             <span><Icon name="check" size={19} /></span>
             <p><b>Sent to <span data-out="phone"></span></b><span data-status>Typically arrives within 60 seconds.</span></p>
             <i></i>
           </div>
-          <div class="pq-reply">
+          <div class="pq-reply" data-texted>
             <h3>Do this one thing</h3>
             <p class="pq-reply__yes">Reply <b>YES</b></p>
             <p>That confirms <span data-out="zip"></span> is your zip code so {ownerName} can price it against the right route. Nothing else is needed from you.</p>
           </div>
-          <h3 class="pq-next">What happens next</h3>
-          <ol class="pq-steps">
+          <h3 class="pq-next" data-texted>What happens next</h3>
+          <ol class="pq-steps" data-texted>
             <li class="complete"><span><Icon name="check" size={16} strokeWidth={3} /></span><div><b>Confirmation text goes out</b>From <span data-out="from"></span>, within about 60 seconds.</div></li>
             <li class="active"><span>2</span><div><b>You reply YES</b>One word. It confirms your zip code, <span data-out="zip"></span>.</div></li>
             <li><span>3</span><div><b>{ownerName} sends your price</b>Your pool gets priced against the route, with a reply in the same thread. {turnaround}</div></li>
@@ -181,7 +182,7 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
               <img src={ownerPhoto} alt="" width="168" height="168" />
               <p><b>{ownerName}, owner</b>Answers the phone personally, {callHours}</p>
             </div>
-            <p>Would rather not wait for the text? Call and get your pool priced while you're on the line.</p>
+            <p data-texted>Would rather not wait for the text? Call and get your pool priced while you're on the line.</p>
             <a class="pq-button" href={phoneHref}><Icon name="phone" size={20} />Click to call {ownerName}</a>
             <small>{phone}</small>
           </div>
@@ -384,6 +385,14 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
         error.hidden = false;
         return;
       }
+      if (result.texted === false) {
+        // The lead is saved, but no text is coming, so the page must not promise one.
+        root.querySelectorAll<HTMLElement>('[data-texted]').forEach((el) => (el.hidden = true));
+        $('[data-untexted]').hidden = false;
+        $('[data-done-title]').textContent = 'We have your request.';
+        show('done');
+        return;
+      }
       if (!response.ok || !result.from) throw new Error(`Pool quote failed (${response.status})`);
       out('phone', mobile);
       out('from', result.from);
@@ -417,6 +426,7 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
     min-height: 100dvh; background: #fff; color: var(--ink); font: 400 15px/1.45 "Hanken Grotesk", system-ui, sans-serif;
   }
   .pq [hidden] { display: none !important; }
+  .pq [data-untexted] { margin-bottom: 18px; }
   .pq-card { width: 100%; max-width: 430px; margin-inline: auto; overflow: hidden; background: #fff; }
   @media (min-width: 640px) {
     .pq { background: #f8fafc; padding-block: 32px; }

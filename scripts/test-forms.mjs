@@ -142,7 +142,10 @@ try {
   // A pool quote becomes a lead whose note holds the answers, then one text from the Twilio number that asks for a YES.
   const pool = { firstName: 'Ana', phone: '(832) 304-1234', zip: '77375', water: 'Cloudy', page: 'https://example.com/pool-quote/?utm_source=facebook&fbclid=abc' };
   const sendPool = (fields, port = 4395, ip = '198.51.100.1') => post('/api/pool-quote', { 'g-recaptcha-response': 'person', ...fields }, port, { 'X-Forwarded-For': ip });
-  const accepted = { status: 200, body: { ok: true, from: '(832) 304-4099' } };
+  const accepted = { status: 200, body: { ok: true, texted: true, from: '(832) 304-4099' } };
+  const saved = { status: 200, body: { ok: true, texted: false } };
+  const notes = () => received.filter(({ doctype }) => doctype === 'FCRM Note').map(({ body }) => body.content);
+  const leads = () => received.filter(({ doctype }) => doctype === 'CRM Lead').length;
   received.length = 0;
   assert.deepEqual(await sendPool(pool), accepted);
   assert.deepEqual(received[0].body, { first_name: 'Ana', mobile_no: '+18323041234', status: 'New', source: 'Website' });
@@ -168,12 +171,23 @@ try {
   for (const change of refusedPool) assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236', ...change }), { status: 400, body: { error: 'invalid' } }, `Should be refused: ${JSON.stringify(change)}`);
   assert.equal((await sendPool({ ...pool, phone: '(832) 304-1236', website: 'spam' })).status, 200);
   assert.equal(received.length + texts.length, 0, 'Refused and spam pool quotes must not reach the CRM or Twilio');
-  // A bot, or a visitor Google could not check, gets no text.
-  assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236', 'g-recaptcha-response': 'robot' }), { status: 403, body: { error: 'captcha' } });
+  // A visitor who failed reCAPTCHA, has it blocked, or whom Google could not check is saved with a second note, and gets no text.
+  for (const [i, token] of ['robot', ''].entries()) {
+    received.length = 0;
+    assert.deepEqual(await sendPool({ ...pool, phone: `832304126${i}`, 'g-recaptcha-response': token }), saved);
+    assert.equal(leads(), 1);
+    assert.equal(notes().length, 2);
+    assert.match(notes()[0], /may be spam/);
+  }
+  received.length = 0;
   captchaDown = true;
-  assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236' }), { status: 503, body: { error: 'captcha_unavailable' } });
+  assert.deepEqual(await sendPool({ ...pool, phone: '8323041262' }), saved);
   captchaDown = false;
-  assert.equal(received.length + texts.length, 0);
+  assert.equal(leads(), 1);
+  assert.equal(texts.length, 0);
+  // Requests that failed reCAPTCHA stop being saved after ten an hour from one address; a passed one from there still is.
+  for (let i = 0; i < 11; i++) assert.equal((await sendPool({ ...pool, phone: `83230460${10 + i}`, 'g-recaptcha-response': 'robot' }, 4395, '198.51.100.4')).status, i < 10 ? 200 : 429);
+  assert.deepEqual(await sendPool({ ...pool, phone: '8323046030' }, 4395, '198.51.100.4'), accepted);
   assert.deepEqual(await sendPool({ ...pool, firstName: 'J.R.', phone: '8323041241' }), accepted);
   // A corrected ZIP code is a new request, so the text names the ZIP code the visitor sees.
   assert.deepEqual(await sendPool({ ...pool, zip: '77379' }), accepted);
@@ -195,7 +209,7 @@ try {
   assert.deepEqual(await sendPool(retry), textFailed);
   textError = null;
   assert.deepEqual(await sendPool(retry), accepted);
-  assert.deepEqual(received.map(({ doctype, body }) => [doctype, body.reference_docname]), [['FCRM Note', `CRM-LEAD-2026-${String(counter).padStart(5, '0')}`]]);
+  assert.deepEqual(received.map(({ doctype, body }) => [doctype, body.reference_docname]), Array(2).fill(['FCRM Note', `CRM-LEAD-2026-${String(counter).padStart(5, '0')}`]));
   // Sent twice at once, both hear that the text failed, here because our own number is set up wrong. A number Twilio will not text is told apart.
   textError = { status: 400, code: 21606 };
   assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...retry, phone: '8323041238' }))), [textFailed, textFailed]);
@@ -203,17 +217,21 @@ try {
   assert.deepEqual(await sendPool({ ...retry, phone: '8323041240' }), { status: 502, body: { error: 'text_refused' } });
   textError = null;
   // Limits: two texts a day to one number, whatever the answers, and ten an hour from one address, whatever addresses the
-  // visitor claims in front of the one the proxy adds. Requests the CRM refused do not count.
-  const tooMany = { status: 429, body: { error: 'too_many' } };
+  // visitor claims in front of the one the proxy adds. Requests the CRM refused do not count. Over a limit, the lead is
+  // still saved.
   const zips = ['77375', '77377', '77379', '77429'];
   failOn = 'CRM Lead';
   for (const zip of zips) assert.equal((await sendPool({ ...pool, zip, phone: '8323041239' }, 4395, '198.51.100.2')).status, 502);
   failOn = '';
-  for (const [i, zip] of zips.entries()) assert.deepEqual(await sendPool({ ...pool, zip, phone: '8323041239' }, 4395, '198.51.100.2'), i < 2 ? accepted : tooMany);
-  for (let i = 0; i < 11; i++) assert.deepEqual(await sendPool({ ...pool, phone: `83230450${10 + i}` }, 4395, `203.0.113.${i}, 198.51.100.3`), i < 10 ? accepted : tooMany);
-  // Without the Twilio, reCAPTCHA or CRM settings nothing is created.
+  for (const [i, zip] of zips.entries()) assert.deepEqual(await sendPool({ ...pool, zip, phone: '8323041239' }, 4395, '198.51.100.2'), i < 2 ? accepted : saved);
+  for (let i = 0; i < 11; i++) assert.deepEqual(await sendPool({ ...pool, phone: `83230450${10 + i}` }, 4395, `203.0.113.${i}, 198.51.100.3`), i < 10 ? accepted : saved);
+  // Without the Twilio or reCAPTCHA settings the lead is still saved, and no text goes out. Without the CRM settings nothing can be.
   received.length = texts.length = 0;
-  for (const port of [4393, 4394, 4396]) assert.deepEqual(await sendPool(retry, port), { status: 503, body: { error: 'not_configured' } });
+  for (const port of [4394, 4396]) assert.deepEqual(await sendPool(retry, port), saved);
+  assert.equal(leads(), 2);
+  assert.equal(texts.length, 0);
+  received.length = 0;
+  assert.deepEqual(await sendPool(retry, 4393), { status: 503, body: { error: 'not_configured' } });
   assert.equal(received.length + texts.length, 0);
   console.log('form checks passed');
 } finally {
