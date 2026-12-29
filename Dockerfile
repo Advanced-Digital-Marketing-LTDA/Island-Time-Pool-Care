@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 # The image can be built from the repository root or from site/ (Coolify's "Base Directory"): the first stage
 # keeps whichever folder holds package.json, so both ways of starting the build work.
-FROM node:24.19.0-slim AS source
+FROM node:24.24.0-slim AS source
 WORKDIR /ctx
 COPY . .
 RUN mkdir /src && if [ -f site/package.json ]; then cp -a site/. /src/; else cp -a . /src/; fi
 
-FROM node:24.19.0-slim AS npm
+FROM node:24.24.0-slim AS npm
 WORKDIR /app
 ENV ASTRO_TELEMETRY_DISABLED=1
 COPY --from=source /src/package.json /src/package-lock.json ./
@@ -52,7 +52,7 @@ RUN case "$SITE_URL" in https://*) ;; *) echo "SITE_URL build argument must be t
 RUN if [ -n "$TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then npx tinacms build --skip-cloud-checks; fi \
     && npm run build
 
-FROM node:24.19.0-slim
+FROM node:24.24.0-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 COPY --from=build --chown=node:node /app/dist ./dist
