@@ -4,9 +4,10 @@ import { smsConsent } from '../lib/smsConsent';
 // The rates, STOP and HELP disclosures under a form with SMS consent boxes.
 interface Props { linkTarget?: string }
 const { linkTarget } = Astro.props;
+const newTab = linkTarget === '_blank';
 ---
 <div class="sms-form__fine">
   <p>{smsConsent.rates}</p>
   <p>{smsConsent.stopHelp}</p>
-  <p>For more information, see our <a href="/terms-of-service/" target={linkTarget}>Terms of Service</a> and <a href="/privacy-policy/" target={linkTarget}>Privacy Policy</a>.</p>
+  <p>For more information, see our <a href="/terms-of-service/" target={linkTarget}>Terms of Service{newTab && <span class="sr-only"> (opens in a new tab)</span>}</a> and <a href="/privacy-policy/" target={linkTarget}>Privacy Policy{newTab && <span class="sr-only"> (opens in a new tab)</span>}</a>.</p>
 </div>

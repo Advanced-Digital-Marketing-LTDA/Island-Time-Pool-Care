@@ -7,19 +7,22 @@ import { readFileSync } from 'node:fs';
 // /api/sms-opt-in and /api/pool-quote accept, what they send, and that a CRM failure reaches the visitor as an error.
 const site = new URL('../', import.meta.url);
 
-// The stand-in CRM records each request. `failOn` names a doctype it refuses, and `failOnTitle` the start of a note title, to test failures.
+// The stand-in CRM records each request. `failOn` names a doctype it refuses, and `failOnTitle` the start of a note title, to test failures. `crmDelay` slows its answers.
 const received = [];
 let failOn = '';
 let failOnTitle = '';
+let crmDelay = 0;
 let counter = 0;
 const crm = createServer((req, res) => {
   let raw = '';
   req.on('data', (chunk) => (raw += chunk));
-  req.on('end', () => {
+  req.on('end', async () => {
     const doctype = decodeURIComponent(req.url.replace('/api/resource/', ''));
     received.push({ method: req.method, doctype, auth: req.headers.authorization, body: JSON.parse(raw) });
+    const { title } = received.at(-1).body;
     res.setHeader('Content-Type', 'application/json');
-    if (doctype === failOn || (failOnTitle && received.at(-1).body.title?.startsWith(failOnTitle))) return res.writeHead(417).end(JSON.stringify({ exc_type: 'ValidationError' }));
+    if (crmDelay) await new Promise((resolve) => setTimeout(resolve, crmDelay));
+    if (doctype === failOn || (failOnTitle && title?.startsWith(failOnTitle))) return res.writeHead(417).end(JSON.stringify({ exc_type: 'ValidationError' }));
     res.end(JSON.stringify({ data: { name: doctype === 'CRM Lead' ? `CRM-LEAD-2026-${String(++counter).padStart(5, '0')}` : 'note-1' } }));
   });
 });
@@ -232,6 +235,21 @@ try {
     assert.deepEqual(received.map(({ body }) => body.title), ['SMS opt-in consent']);
     assert.equal(texts.length, 1);
   }
+  // Sending again without the box after the text went out does not claim that no text was sent.
+  received.length = texts.length = 0;
+  const sentTo = { ...pool, phone: '8323041283' };
+  assert.deepEqual(await sendChoice(sentTo), accepted);
+  received.length = 0;
+  assert.deepEqual(await sendChoice({ ...sentTo, transactional: '', terms: '' }), accepted);
+  assert.deepEqual([received.length, texts.length], [0, 1]);
+  // Requests with different boxes ticked that overlap take turns, so the lead gets one text.
+  received.length = texts.length = 0;
+  const overlap = { ...pool, phone: '8323041284' };
+  crmDelay = 150;
+  await Promise.all([{ transactional: '' }, {}, { marketing: 'yes' }].map((choice) => sendChoice({ ...overlap, ...choice })));
+  crmDelay = 0;
+  assert.equal(leads(), 1);
+  assert.equal(texts.length, 1);
   // No text goes out until the consent record is saved; trying again adds only that record.
   received.length = texts.length = 0;
   failOnTitle = 'SMS opt-in consent';

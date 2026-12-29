@@ -80,10 +80,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   for (const [key, { time }] of requests) if (now - time > DAY) requests.delete(key);
   const key = JSON.stringify([phone, name, zip, water]);
   const entry: Entry = requests.get(key) ?? { time: now, lead: '', noted: false, flagged: false, choices: consent.choices, recorded: '' };
-  if (entry.choices !== consent.choices) {
-    await entry.outcome;
-    // Another request with these choices may have started during the wait; then its outcome is shared.
-    if (entry.choices !== consent.choices) entry.outcome = undefined;
+  // Requests with other boxes ticked take turns: each waits for the one under way, and again if another started in the meantime.
+  while (entry.outcome && entry.choices !== consent.choices) {
+    const current = entry.outcome;
+    await current;
+    if (entry.outcome === current) entry.outcome = undefined;
   }
   if (!entry.outcome) {
     // The last address is the one our own proxy added; a visitor can write anything in front of it.
@@ -107,9 +108,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       `Browser: ${request.headers.get('user-agent') ?? '(not sent)'}`,
     ]);
   }
-  const { status, body } = await entry.outcome;
+  const { outcome } = entry;
+  const { status, body } = await outcome;
   // A lead, a text or a "No text sent" note that failed can be tried again.
-  if (status !== 200 || ('text' in body && body.text === 'not_sent' && !entry.flagged)) entry.outcome = undefined;
+  const unfinished = status !== 200 || ('text' in body && body.text === 'not_sent' && !entry.flagged);
+  if (unfinished && entry.outcome === outcome) entry.outcome = undefined;
   return json(status, body);
 };
 
@@ -149,7 +152,7 @@ async function leadThenText(entry: Entry, check: 'ok' | 'rejected' | 'unchecked'
   // Both are saved before any text goes out.
   const failure = await saveLead(entry, lead, ['Pool type: Inground', `Water today: ${water}`, `ZIP code: ${zip} (${serviceZips[zip]})`, '', ...visit], consent);
   if (failure) return failure;
-  if (consent.transactional && entry.texted) return entry.texted;
+  if (entry.texted) return entry.texted;
   const addNote = async (title: string, line: string) => (await sendToCrm('Pool quote', lead, { title, lines: [line] }, entry.lead)).ok;
   // Tells whoever opens the lead that the visitor is not waiting on a text. One note per lead is enough.
   const flag = async (reason: string) => {
