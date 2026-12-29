@@ -47,6 +47,8 @@ ARG SOURCE_COMMIT=local
 # --skip-cloud-checks keeps a Tina Cloud problem from failing the deploy.
 ARG TINA_CLIENT_ID=
 ARG TINA_TOKEN=
+# The public reCAPTCHA v3 key, built into the forms. Its private half is the RECAPTCHA_SECRET runtime variable.
+ARG RECAPTCHA_SITE_KEY=
 # Canonical links, the sitemap, robots.txt and the structured data all use this address, so a missing or localhost value must stop the build.
 RUN case "$SITE_URL" in https://*) ;; *) echo "SITE_URL build argument must be the public https address, for example https://www.islandtimepoolcare.com" >&2; exit 1;; esac
 RUN if [ -n "$TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then npx tinacms build --skip-cloud-checks; fi \

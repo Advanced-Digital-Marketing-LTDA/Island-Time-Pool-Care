@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { settings } from '../../lib/content';
+import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import { recaptcha } from '../../lib/recaptcha';
 import { sendToCrm } from '../../lib/crm';
 import { smsConsent, usMobile } from '../../lib/smsConsent';
@@ -35,7 +35,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!phone || !(marketing || transactional) || !terms) return json(400, { error: 'invalid' });
 
   const { RECAPTCHA_SECRET } = process.env;
-  if (RECAPTCHA_SECRET && settings.recaptchaSiteKey && (await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'sms_opt_in', 'SMS opt-in form')) === 'rejected') {
+  if (RECAPTCHA_SECRET && RECAPTCHA_SITE_KEY && (await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'sms_opt_in', 'SMS opt-in form')) === 'rejected') {
     return json(403, { error: 'captcha' });
   }
 

@@ -1,4 +1,5 @@
 ---
+import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import 'leaflet/dist/leaflet.css';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -14,7 +15,6 @@ const { name, phone, phoneHref } = settings;
 // A served ZIP code without an outline would leave the map empty, so it stops the build.
 const unmapped = Object.keys(serviceZips).filter((zip) => !Object.hasOwn(shapes, zip));
 if (unmapped.length) throw new Error(`content/pool-quote.json: no outline in src/data/service-zip-shapes.json for ${unmapped.join(', ')}.`);
-const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? settings.recaptchaSiteKey : '';
 const checks = ['Confirming your zip code', 'Checking our weekly route', 'Building your quote request'];
 const stars = [1, 2, 3, 4, 5];
 const description = `Reliable weekly pool service in ${city}. Get a free, no-obligation quote by text.`;
@@ -123,7 +123,7 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
 
       <section data-step="contact" hidden>
         <header class="pq-bar"><button type="button" data-back="zip"><Icon name="chevron-left" size={16} />Back</button><img src={settings.logo} alt={name} width="477" height="136" /></header>
-        <form class="pq-body" novalidate method="post" action="/api/pool-quote" data-recaptcha={recaptchaKey || undefined}>
+        <form class="pq-body" novalidate method="post" action="/api/pool-quote" data-recaptcha={RECAPTCHA_SITE_KEY}>
           <h2 tabindex="-1">Where should we send your price?</h2>
           <p class="pq-lead">Three of five done. Fill the last two and it goes out.</p>
           <div class="pq-sheet">

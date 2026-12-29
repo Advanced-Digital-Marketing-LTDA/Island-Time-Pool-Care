@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { interests, settings } from '../../lib/content';
+import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
+import { interests } from '../../lib/content';
 import { recaptcha } from '../../lib/recaptcha';
 import { sendToCrm } from '../../lib/crm';
 
@@ -41,9 +42,9 @@ export const POST: APIRoute = async ({ request }) => {
     q.message.length <= 2000;
   if (!valid) return json(400, { error: 'invalid' });
 
-  // Checked after the cheap field checks and before anything is sent. Off until both the secret (Coolify) and the site key (Site settings) are set.
+  // Checked after the cheap field checks and before anything is sent. Off until both the secret and RECAPTCHA_SITE_KEY are set.
   const { RECAPTCHA_SECRET } = process.env;
-  if (RECAPTCHA_SECRET && settings.recaptchaSiteKey && (await recaptcha(RECAPTCHA_SECRET, v('g-recaptcha-response'), 'quote', 'Quote form')) === 'rejected') {
+  if (RECAPTCHA_SECRET && RECAPTCHA_SITE_KEY && (await recaptcha(RECAPTCHA_SECRET, v('g-recaptcha-response'), 'quote', 'Quote form')) === 'rejected') {
     return json(403, { error: 'captcha' });
   }
 

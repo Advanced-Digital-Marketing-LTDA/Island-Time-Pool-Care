@@ -1,4 +1,5 @@
 ---
+import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import Icon from './Icon.astro';
 import { settings, interests } from '../lib/content';
 
@@ -9,10 +10,9 @@ const { phone, phoneHref, quote } = settings;
 // {phone} in the error text becomes a call link. A sent request takes the visitor to the thank-you page.
 const errorParts = quote.errorText.split('{phone}');
 const thankYouHref = '/thank-you/';
-// reCAPTCHA v3 runs only when Site settings has a site key; the server checks the token when RECAPTCHA_SECRET is set.
-const recaptchaKey = /^6L[\w-]{20,60}$/.test(settings.recaptchaSiteKey ?? '') ? settings.recaptchaSiteKey : '';
+// reCAPTCHA v3 runs only when RECAPTCHA_SITE_KEY is set; the server checks the token when RECAPTCHA_SECRET is set.
 ---
-<form class="estimate-form" novalidate method="post" action="/api/quote" data-thanks={thankYouHref} data-label={quote.submitLabel} data-pending-label={quote.submitPendingLabel} data-recaptcha={recaptchaKey || undefined}>
+<form class="estimate-form" novalidate method="post" action="/api/quote" data-thanks={thankYouHref} data-label={quote.submitLabel} data-pending-label={quote.submitPendingLabel} data-recaptcha={RECAPTCHA_SITE_KEY}>
   <p class="estimate-form__required">* Required</p>
   <div class="form-row form-row--pair">
     <label>

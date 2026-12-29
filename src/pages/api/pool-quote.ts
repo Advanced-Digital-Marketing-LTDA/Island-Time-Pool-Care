@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import { settings } from '../../lib/content';
 import { recaptcha } from '../../lib/recaptcha';
 import { sendToCrm } from '../../lib/crm';
@@ -57,7 +58,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const { RECAPTCHA_SECRET } = process.env;
-  const check = RECAPTCHA_SECRET && settings.recaptchaSiteKey
+  const check = RECAPTCHA_SECRET && RECAPTCHA_SITE_KEY
     ? await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'pool_quote', 'Pool quote')
     : 'unchecked';
 
