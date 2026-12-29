@@ -385,7 +385,7 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
         error.hidden = false;
         return;
       }
-      if (result.texted === false) {
+      if (result.text === 'not_sent') {
         // The lead is saved, but no text is coming, so the page must not promise one.
         root.querySelectorAll<HTMLElement>('[data-texted]').forEach((el) => (el.hidden = true));
         $('[data-untexted]').hidden = false;
@@ -393,7 +393,7 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
         show('done');
         return;
       }
-      if (!response.ok || !result.from) throw new Error(`Pool quote failed (${response.status})`);
+      if (!response.ok || result.text !== 'sent') throw new Error(`Pool quote failed (${response.status})`);
       out('phone', mobile);
       out('from', result.from);
       show('done');

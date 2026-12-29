@@ -143,8 +143,8 @@ try {
   // A pool quote becomes a lead whose note holds the answers, then one text from the Twilio number that asks for a YES.
   const pool = { firstName: 'Ana', phone: '(832) 304-1234', zip: '77375', water: 'Cloudy', page: 'https://example.com/pool-quote/?utm_source=facebook&fbclid=abc' };
   const sendPool = (fields, port = 4395, ip = '198.51.100.1') => post('/api/pool-quote', { 'g-recaptcha-response': 'person', ...fields }, port, { 'X-Forwarded-For': ip });
-  const accepted = { status: 200, body: { ok: true, texted: true, from: '(832) 304-4099' } };
-  const saved = { status: 200, body: { ok: true, texted: false } };
+  const accepted = { status: 200, body: { lead: 'saved', text: 'sent', from: '(832) 304-4099' } };
+  const saved = { status: 200, body: { lead: 'saved', text: 'not_sent' } };
   const notes = () => received.filter(({ doctype }) => doctype === 'FCRM Note').map(({ body }) => body.content);
   const leads = () => received.filter(({ doctype }) => doctype === 'CRM Lead').length;
   received.length = 0;
@@ -186,7 +186,9 @@ try {
   captchaDown = false;
   assert.equal(leads(), 1);
   assert.equal(texts.length, 0);
-  // Requests that failed reCAPTCHA stop being saved after ten an hour from one address; a passed one from there still is.
+  // Requests without a passed reCAPTCHA stop being saved after ten an hour from one address, also when the check is not set up;
+  // a passed one from there still is.
+  for (let i = 0; i < 11; i++) assert.equal((await sendPool({ ...pool, phone: `83230470${10 + i}` }, 4394)).status, i < 10 ? 200 : 429);
   for (let i = 0; i < 11; i++) assert.equal((await sendPool({ ...pool, phone: `83230460${10 + i}`, 'g-recaptcha-response': 'robot' }, 4395, '198.51.100.4')).status, i < 10 ? 200 : 429);
   assert.deepEqual(await sendPool({ ...pool, phone: '8323046030' }, 4395, '198.51.100.4'), accepted);
   assert.deepEqual(await sendPool({ ...pool, firstName: 'J.R.', phone: '8323041241' }), accepted);
@@ -229,7 +231,7 @@ try {
   for (let i = 0; i < 11; i++) assert.deepEqual(await sendPool({ ...pool, phone: `83230450${10 + i}` }, 4395, `203.0.113.${i}, 198.51.100.3`), i < 10 ? accepted : saved);
   // Without the Twilio or reCAPTCHA settings the lead is still saved, and no text goes out. Without the CRM settings nothing can be.
   received.length = texts.length = 0;
-  for (const port of [4394, 4396]) assert.deepEqual(await sendPool(retry, port), saved);
+  for (const port of [4394, 4396]) assert.deepEqual(await sendPool(retry, port, '198.51.100.5'), saved);
   assert.equal(leads(), 2);
   assert.equal(texts.length, 0);
   // Once the lead has its "no text sent" note, sending again adds nothing. While that note is missing, sending again adds it.
