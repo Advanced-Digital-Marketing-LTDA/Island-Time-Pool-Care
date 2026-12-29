@@ -1,6 +1,6 @@
 import { settings } from './content';
 
-// The SMS consent wording. The sign-up form and the quote form show it, and consentNote copies it into each consent record,
+// The SMS consent wording. The sign-up form, the quote form and the pool quote page show it, and consentNote copies it into each consent record,
 // so the record always holds the exact text the person agreed to.
 const { name, phone } = settings;
 export const smsConsent = {

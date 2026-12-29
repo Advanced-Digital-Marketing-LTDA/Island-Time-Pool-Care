@@ -184,7 +184,7 @@ try {
   assert.deepEqual(await post('/api/quote', quote, 4398), { status: 503, body: { error: 'not_configured' } });
 
   // A pool quote becomes a lead whose note holds the answers, then one text from the Twilio number that asks for a YES.
-  const pool = { firstName: 'Ana', phone: '(832) 304-1234', zip: '77375', water: 'Cloudy', page: 'https://example.com/pool-quote/?utm_source=facebook&fbclid=abc' };
+  const pool = { firstName: 'Ana', phone: '(832) 304-1234', zip: '77375', water: 'Cloudy', page: 'https://example.com/pool-quote/?utm_source=facebook&fbclid=abc', transactional: 'yes', terms: 'yes' };
   const sendPool = (fields, port = 4395, ip = '198.51.100.1') => post('/api/pool-quote', { 'g-recaptcha-response': 'person', ...fields }, port, { 'X-Forwarded-For': ip });
   const accepted = { status: 200, body: { lead: 'saved', text: 'sent', from: '(832) 304-4099' } };
   const saved = { status: 200, body: { lead: 'saved', text: 'not_sent' } };
@@ -193,7 +193,9 @@ try {
   received.length = 0;
   assert.deepEqual(await sendPool(pool), accepted);
   assert.deepEqual(received[0].body, { first_name: 'Ana', mobile_no: '+18323041234', status: 'New', source: 'Website' });
-  for (const part of [/Water today: Cloudy/, /ZIP code: 77375 \(Tomball\)/, /utm_source=facebook&amp;fbclid=abc/, /Reply STOP to opt out/]) assert.match(received[1].body.content, part);
+  for (const part of [/Water today: Cloudy/, /ZIP code: 77375 \(Tomball\)/, /utm_source=facebook&amp;fbclid=abc/]) assert.match(received[1].body.content, part);
+  assert.equal(received[2].body.title, 'SMS opt-in consent');
+  for (const part of [/\(\+18323041234\)/, /Marketing messages: no/, /Transactional messages: YES/]) assert.match(received[2].body.content, part);
   assert.equal(texts.length, 1);
   assert.equal(texts[0].url, '/2010-04-01/Accounts/AC123/Messages.json');
   assert.equal(texts[0].auth, `Basic ${btoa('AC123:token789')}`);
@@ -204,10 +206,45 @@ try {
   assert.deepEqual(await sendPool({ ...pool, phone: '+1 832 304 1234' }), accepted);
   assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...pool, phone: '8323041235' }))), [accepted, accepted]);
   assert.equal(texts.length, 2);
-  assert.equal(received.length, 4);
-  // Refused before anything is sent: a ZIP code off the route, an unknown water level, a bad name or a number that cannot be texted.
+  assert.equal(received.length, 6);
+  // Without the transactional box the lead is saved and no text goes out. A marketing opt-in is still recorded.
+  const sendChoice = (fields) => sendPool(fields, 4395, '198.51.100.6');
+  for (const [i, [choice, titles]] of [
+    [{ terms: '' }, ['Pool quote by text', 'No text sent: call this lead']],
+    [{ marketing: 'yes' }, ['Pool quote by text', 'SMS opt-in consent', 'No text sent: call this lead']],
+  ].entries()) {
+    received.length = texts.length = 0;
+    const visitor = { ...pool, phone: `832304128${i}`, transactional: '', ...choice };
+    assert.deepEqual(await sendChoice(visitor), saved);
+    assert.equal(leads(), 1);
+    assert.deepEqual(received.slice(1).map(({ body }) => body.title), titles);
+    assert.equal(texts.length, 0);
+    // Ticking the box afterwards, even twice at once, adds one consent record to the same lead and sends one text.
+    const leadName = received[1].body.reference_docname;
+    received.length = 0;
+    const agreed = { ...visitor, transactional: 'yes', terms: 'yes' };
+    assert.deepEqual(await Promise.all([1, 2].map(() => sendChoice(agreed))), [accepted, accepted]);
+    assert.deepEqual(received.map(({ body }) => [body.title, body.reference_docname]), [['SMS opt-in consent', leadName], ['Text sent on a later try', leadName]]);
+    assert.equal(texts.length, 1);
+    // Adding or dropping marketing after the text records the new choice and sends no second text.
+    received.length = 0;
+    assert.deepEqual(await sendChoice({ ...agreed, marketing: i ? '' : 'yes' }), accepted);
+    assert.deepEqual(received.map(({ body }) => body.title), ['SMS opt-in consent']);
+    assert.equal(texts.length, 1);
+  }
+  // No text goes out until the consent record is saved; trying again adds only that record.
+  received.length = texts.length = 0;
+  failOnTitle = 'SMS opt-in consent';
+  assert.deepEqual(await sendChoice({ ...pool, phone: '8323041282' }), { status: 502, body: { error: 'send_failed' } });
+  assert.equal(texts.length, 0);
+  failOnTitle = '';
+  received.length = 0;
+  assert.deepEqual(await sendChoice({ ...pool, phone: '8323041282' }), accepted);
+  assert.deepEqual(received.map(({ body }) => body.title), ['SMS opt-in consent']);
+  // Refused before anything is sent: text boxes without the terms agreement, a ZIP code off the route, an unknown water level, a bad name or a number that cannot be texted.
   received.length = texts.length = 0;
   const refusedPool = [
+    { terms: '' }, { terms: '', transactional: '', marketing: 'yes' },
     { zip: '10001' }, { zip: '' }, { zip: 'toString' }, { water: '' }, { water: 'Purple' },
     { firstName: 'A' }, { firstName: 'Ana 2' }, { firstName: 'www.spam.com' }, { firstName: 'spam.com' }, { firstName: 'Ana/x' }, { firstName: 'A'.repeat(41) },
     { phone: '' }, { phone: '304-1236' }, { phone: '(800) 304-1236' }, { phone: '(832) 555-1236' }, { phone: '(132) 304-1236' }, { phone: '(911) 304-1236' }, { phone: '(832) 104-1236' }, { phone: '2222222222' },
@@ -220,7 +257,7 @@ try {
     received.length = 0;
     assert.deepEqual(await sendPool({ ...pool, phone: `832304126${i}`, 'g-recaptcha-response': token }), saved);
     assert.equal(leads(), 1);
-    assert.equal(notes().length, 2);
+    assert.equal(notes().length, 3);
     assert.match(notes()[0], /may be spam/);
   }
   received.length = 0;
@@ -255,8 +292,8 @@ try {
   assert.deepEqual(await sendPool(retry), textFailed);
   textError = null;
   assert.deepEqual(await sendPool(retry), accepted);
-  // The details, "no text sent", then "text sent": all on the one lead.
-  assert.deepEqual(received.map(({ doctype, body }) => [doctype, body.reference_docname]), new Array(3).fill(['FCRM Note', `CRM-LEAD-2026-${String(counter).padStart(5, '0')}`]));
+  // The details, the consent record, "no text sent", then "text sent": all on the one lead.
+  assert.deepEqual(received.map(({ doctype, body }) => [doctype, body.reference_docname]), new Array(4).fill(['FCRM Note', `CRM-LEAD-2026-${String(counter).padStart(5, '0')}`]));
   // Sent twice at once, both hear that the text failed, here because our own number is set up wrong. A number Twilio will not text is told apart.
   textError = { status: 400, code: 21606 };
   assert.deepEqual(await Promise.all([1, 2].map(() => sendPool({ ...retry, phone: '8323041238' }))), [textFailed, textFailed]);

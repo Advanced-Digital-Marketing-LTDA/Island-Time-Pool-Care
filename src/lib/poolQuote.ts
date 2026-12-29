@@ -4,9 +4,6 @@ import content from '../../content/pool-quote.json';
 export const poolQuote = content;
 export const serviceZips: Record<string, string> = content.serviceZips;
 
-export const consentText = (business: string) =>
-  `By tapping “Text me my price” you agree to receive texts about this quote from ${business}. Msg & data rates may apply. Reply STOP to opt out or HELP for help.`;
-
 const tollFree = new Set(['800', '833', '844', '855', '866', '877', '880', '881', '882', '888']);
 
 // What is wrong with a first name or mobile number, in words for the visitor; an empty string means it is fine.
