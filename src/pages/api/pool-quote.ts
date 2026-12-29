@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import { settings } from '../../lib/content';
 import { recaptcha } from '../../lib/recaptcha';
-import { sendToCrm } from '../../lib/crm';
+import { sendToCrm, type CrmLead } from '../../lib/crm';
 import { sendSms, smsSettings } from '../../lib/sms';
 import { consentNote } from '../../lib/smsConsent';
 import { formatMobile, mobileProblem, nameProblem, poolQuote, serviceZips, tenDigits } from '../../lib/poolQuote';
@@ -126,24 +126,29 @@ function noTextReason(sms: ReturnType<typeof smsSettings>, check: 'ok' | 'reject
   return over ? 'the texting limit was reached' : '';
 }
 
-async function leadThenText(entry: Entry, check: 'ok' | 'rejected' | 'unchecked', ip: string, { name, phone, zip, water }: Quote, consent: Consent, visit: string[]): Promise<Outcome> {
-  const lead = { first_name: name, mobile_no: `+1${phone}` };
+// Saves the lead with its answers, then the consent record as its own note on the same lead. Returns what to tell the visitor
+// if the CRM fails, or null once both are saved. Trying again saves only what is missing.
+async function saveLead(entry: Entry, lead: CrmLead, lines: string[], consent: Consent): Promise<Outcome | null> {
   const failed = (error: string): Outcome => (error === 'not_configured' ? { status: 503, body: { error } } : { status: 502, body: { error: 'send_failed' } });
   if (!entry.noted) {
-    const saved = await sendToCrm('Pool quote', lead, {
-      title: 'Pool quote by text',
-      lines: ['Pool type: Inground', `Water today: ${water}`, `ZIP code: ${zip} (${serviceZips[zip]})`, '', ...visit],
-    }, entry.lead);
+    const saved = await sendToCrm('Pool quote', lead, { title: 'Pool quote by text', lines }, entry.lead);
     entry.lead = saved.lead;
     if (!saved.ok) return failed(saved.error);
     entry.noted = true;
   }
-  // The consent record is its own note on the same lead, saved before any text goes out.
   if (consent.record && entry.recorded !== consent.choices) {
     const saved = await sendToCrm('Pool quote', lead, consent.record, entry.lead);
     if (!saved.ok) return failed(saved.error);
     entry.recorded = consent.choices;
   }
+  return null;
+}
+
+async function leadThenText(entry: Entry, check: 'ok' | 'rejected' | 'unchecked', ip: string, { name, phone, zip, water }: Quote, consent: Consent, visit: string[]): Promise<Outcome> {
+  const lead = { first_name: name, mobile_no: `+1${phone}` };
+  // Both are saved before any text goes out.
+  const failure = await saveLead(entry, lead, ['Pool type: Inground', `Water today: ${water}`, `ZIP code: ${zip} (${serviceZips[zip]})`, '', ...visit], consent);
+  if (failure) return failure;
   if (consent.transactional && entry.texted) return entry.texted;
   const addNote = async (title: string, line: string) => (await sendToCrm('Pool quote', lead, { title, lines: [line] }, entry.lead)).ok;
   // Tells whoever opens the lead that the visitor is not waiting on a text. One note per lead is enough.
