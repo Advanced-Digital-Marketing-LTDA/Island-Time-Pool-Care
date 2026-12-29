@@ -270,12 +270,13 @@ try {
   for (const change of refusedPool) assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236', ...change }), { status: 400, body: { error: 'invalid' } }, `Should be refused: ${JSON.stringify(change)}`);
   assert.equal((await sendPool({ ...pool, phone: '(832) 304-1236', website: 'spam' })).status, 200);
   assert.equal(received.length + texts.length, 0, 'Refused and spam pool quotes must not reach the CRM or Twilio');
-  // A visitor who failed reCAPTCHA, has it blocked, or whom Google could not check is saved with a second note, and gets no text.
+  // A visitor who failed reCAPTCHA, has it blocked, or whom Google could not check is saved with a second note, and gets no text
+  // and no consent record.
   for (const [i, token] of ['robot', ''].entries()) {
     received.length = 0;
     assert.deepEqual(await sendPool({ ...pool, phone: `832304126${i}`, 'g-recaptcha-response': token }), saved);
     assert.equal(leads(), 1);
-    assert.equal(notes().length, 3);
+    assert.deepEqual(received.slice(1).map(({ body }) => body.title), ['Pool quote by text', 'No text sent: call this lead']);
     assert.match(notes()[0], /may be spam/);
   }
   received.length = 0;
@@ -283,6 +284,7 @@ try {
   assert.deepEqual(await sendPool({ ...pool, phone: '8323041262' }), saved);
   captchaDown = false;
   assert.equal(leads(), 1);
+  assert.deepEqual(received.slice(1).map(({ body }) => body.title), ['Pool quote by text', 'No text sent: call this lead']);
   assert.equal(texts.length, 0);
   // Requests without a passed reCAPTCHA stop being saved after ten an hour from one address, also when the check is not set up;
   // a passed one from there still is.

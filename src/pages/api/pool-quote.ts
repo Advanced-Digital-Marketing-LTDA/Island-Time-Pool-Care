@@ -34,7 +34,8 @@ let unproven: { time: number; ip: string }[] = [];
 // consent record to the same lead, and sends the text if it is now allowed and has not gone out yet.
 type Outcome = { status: number; body: object };
 type Quote = { name: string; phone: string; zip: string; water: string };
-// `choices` names the text boxes ticked, and `record` is the consent note for them, or null when none is ticked.
+// `choices` names the text boxes ticked, and `record` is the consent note for them, or null when none is ticked or
+// the visitor did not pass reCAPTCHA.
 type Consent = { choices: string; transactional: boolean; record: ReturnType<typeof consentNote> | null };
 type Entry = { time: number; lead: string; noted: boolean; flagged: boolean; choices: string; recorded: string; texted?: Outcome; outcome?: Promise<Outcome> };
 const requests = new Map<string, Entry>();
@@ -65,16 +66,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const marketing = text('marketing') === 'yes';
   const transactional = text('transactional') === 'yes';
   if ((marketing || transactional) && text('terms') !== 'yes') return json(400, { error: 'invalid' });
-  const consent: Consent = {
-    choices: [marketing && 'marketing', transactional && 'transactional'].filter(Boolean).join(),
-    transactional,
-    record: marketing || transactional ? consentNote({ phone, marketing, transactional, request, clientAddress }) : null,
-  };
 
   const { RECAPTCHA_SECRET } = process.env;
   const check = RECAPTCHA_SECRET && RECAPTCHA_SITE_KEY
     ? await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'pool_quote', 'Pool quote')
     : 'unchecked';
+  // Only a visitor who passed reCAPTCHA gets a consent record: the number of any other may have been typed by a bot.
+  const consent: Consent = {
+    choices: [marketing && 'marketing', transactional && 'transactional'].filter(Boolean).join(),
+    transactional,
+    record: check === 'ok' && (marketing || transactional) ? consentNote({ phone, marketing, transactional, request, clientAddress }) : null,
+  };
 
   const now = Date.now();
   for (const [key, { time }] of requests) if (now - time > DAY) requests.delete(key);
