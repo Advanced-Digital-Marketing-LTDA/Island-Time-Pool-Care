@@ -86,8 +86,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     ]);
   }
   const { status, body } = await entry.outcome;
-  // A lead or a text that failed can be tried again.
-  if (status !== 200) entry.outcome = undefined;
+  // A lead, a text or a "No text sent" note that failed can be tried again.
+  if (status !== 200 || ('texted' in body && !body.texted && !entry.flagged)) entry.outcome = undefined;
   return json(status, body);
 };
 
@@ -114,11 +114,12 @@ async function leadThenText(entry: Entry, check: 'ok' | 'rejected' | 'unchecked'
     if (!saved.ok) return saved.error === 'not_configured' ? { status: 503, body: { error: 'not_configured' } } : { status: 502, body: { error: 'send_failed' } };
     entry.noted = true;
   }
+  const addNote = async (title: string, line: string) => (await sendToCrm('Pool quote', lead, { title, lines: [line] }, entry.lead)).ok;
   // Tells whoever opens the lead that the visitor is not waiting on a text. One note per lead is enough.
   const flag = async (reason: string) => {
     console.error(`Pool quote: lead ${entry.lead} was saved but not texted: ${reason}`);
     if (entry.flagged) return;
-    entry.flagged = (await sendToCrm('Pool quote', lead, { title: 'No text sent: call this lead', lines: [`The confirmation text was not sent: ${reason}.`] }, entry.lead)).ok;
+    entry.flagged = await addNote('No text sent: call this lead', `The confirmation text was not sent: ${reason}.`);
   };
   const sms = smsSettings();
   const reason = noTextReason(sms, check, phone, ip);
@@ -133,5 +134,6 @@ async function leadThenText(entry: Entry, check: 'ok' | 'rejected' | 'unchecked'
     await flag(sent === 'refused' ? 'Twilio cannot text this number' : 'Twilio did not send it');
     return { status: 502, body: { error: sent === 'refused' ? 'text_refused' : 'text_failed' } };
   }
+  if (entry.flagged) entry.flagged = !(await addNote('Text sent on a later try', 'The confirmation text has now been sent, so the "No text sent" note no longer applies.'));
   return { status: 200, body: { ok: true, texted: true, from: formatMobile(sms.from) } };
 }
