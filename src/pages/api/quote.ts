@@ -3,6 +3,8 @@ import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import { interests } from '../../lib/content';
 import { recaptcha } from '../../lib/recaptcha';
 import { sendToCrm } from '../../lib/crm';
+import { consentNote } from '../../lib/smsConsent';
+import { usMobile } from '../../lib/usMobile';
 
 export const prerender = false;
 
@@ -12,7 +14,7 @@ const json = (status: number, body: object) =>
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, clientAddress }) => {
   let form: FormData;
   try {
     form = await request.formData();
@@ -40,7 +42,12 @@ export const POST: APIRoute = async ({ request }) => {
     /^\d{5}(-\d{4})?$/.test(q.zip) &&
     interests.includes(q.interest) &&
     q.message.length <= 2000;
-  if (!valid) return json(400, { error: 'invalid' });
+  // Texts are optional. Choosing either kind needs a US mobile number and the separate terms agreement.
+  const marketing = v('marketing') === 'yes';
+  const transactional = v('transactional') === 'yes';
+  const texts = marketing || transactional;
+  const mobile = usMobile(q.phone);
+  if (!valid || (texts && (!mobile || v('terms') !== 'yes'))) return json(400, { error: 'invalid' });
 
   // Checked after the cheap field checks and before anything is sent. Off until both the secret and RECAPTCHA_SITE_KEY are set.
   const { RECAPTCHA_SECRET } = process.env;
@@ -50,10 +57,13 @@ export const POST: APIRoute = async ({ request }) => {
 
   // The CRM lead's name (for example CRM-LEAD-2026-00042) is the reference.
   const [first, ...rest] = q.name.split(/\s+/);
-  const sent = await sendToCrm('Quote form', { first_name: first, last_name: rest.join(' '), email: q.email, mobile_no: q.phone }, {
+  const lead = { first_name: first, last_name: rest.join(' '), email: q.email, mobile_no: q.phone };
+  let sent = await sendToCrm('Quote form', lead, {
     title: `Quote request: ${q.interest}`,
     lines: [`Interested in: ${q.interest}`, `ZIP code: ${q.zip}`, '', q.message || '(no message)'],
   });
+  // The consent record is its own note on the same lead, as on the SMS sign-up page.
+  if (sent.ok && texts && mobile) sent = await sendToCrm('Quote form', lead, consentNote({ phone: mobile, marketing, transactional, request, clientAddress }), sent.lead);
   if (!sent.ok) return json(sent.error === 'not_configured' ? 503 : 502, { error: sent.error === 'not_configured' ? 'not_configured' : 'send_failed' });
   return json(200, { ok: true, reference: sent.lead });
 };
