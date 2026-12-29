@@ -270,12 +270,13 @@ try {
   for (const change of refusedPool) assert.deepEqual(await sendPool({ ...pool, phone: '(832) 304-1236', ...change }), { status: 400, body: { error: 'invalid' } }, `Should be refused: ${JSON.stringify(change)}`);
   assert.equal((await sendPool({ ...pool, phone: '(832) 304-1236', website: 'spam' })).status, 200);
   assert.equal(received.length + texts.length, 0, 'Refused and spam pool quotes must not reach the CRM or Twilio');
-  // A visitor who failed reCAPTCHA, has it blocked, or whom Google could not check is saved with a second note, and gets no text.
+  // A visitor who failed reCAPTCHA, has it blocked, or whom Google could not check is saved with a second note, and gets no text
+  // and no consent record.
   for (const [i, token] of ['robot', ''].entries()) {
     received.length = 0;
     assert.deepEqual(await sendPool({ ...pool, phone: `832304126${i}`, 'g-recaptcha-response': token }), saved);
     assert.equal(leads(), 1);
-    assert.equal(notes().length, 3);
+    assert.deepEqual(received.slice(1).map(({ body }) => body.title), ['Pool quote by text', 'No text sent: call this lead']);
     assert.match(notes()[0], /may be spam/);
   }
   received.length = 0;
@@ -283,7 +284,19 @@ try {
   assert.deepEqual(await sendPool({ ...pool, phone: '8323041262' }), saved);
   captchaDown = false;
   assert.equal(leads(), 1);
+  assert.deepEqual(received.slice(1).map(({ body }) => body.title), ['Pool quote by text', 'No text sent: call this lead']);
   assert.equal(texts.length, 0);
+  // Passing it on a later try records the consent on the same lead and sends the text. Failing it after that changes nothing.
+  received.length = 0;
+  const sendAgain = (token) => sendPool({ ...pool, phone: '8323041263', 'g-recaptcha-response': token }, 4395, '198.51.100.7');
+  assert.deepEqual(await sendAgain('robot'), saved);
+  const leadName = received[1].body.reference_docname;
+  received.length = 0;
+  assert.deepEqual(await sendAgain('person'), accepted);
+  assert.deepEqual(received.map(({ body }) => [body.title, body.reference_docname]), [['SMS opt-in consent', leadName], ['Text sent on a later try', leadName]]);
+  received.length = 0;
+  for (const token of ['robot', 'person']) assert.deepEqual(await sendAgain(token), accepted);
+  assert.deepEqual([received.length, texts.length], [0, 1]);
   // Requests without a passed reCAPTCHA stop being saved after ten an hour from one address, also when the check is not set up;
   // a passed one from there still is.
   for (let i = 0; i < 11; i++) assert.equal((await sendPool({ ...pool, phone: `83230470${10 + i}` }, 4394)).status, i < 10 ? 200 : 429);

@@ -30,11 +30,13 @@ let sends: { time: number; phone: string; ip: string }[] = [];
 let unproven: { time: number; ip: string }[] = [];
 
 // Requests with the same number and answers share one lead and one outcome for a day: a double click gets the first one's
-// result, and trying again after a failed text only sends the text again. Trying again with other text boxes ticked adds the new
-// consent record to the same lead, and sends the text if it is now allowed and has not gone out yet.
+// result, and trying again after a failed text only sends the text again. Trying again with other text boxes ticked, or passing
+// reCAPTCHA this time, adds the new consent record to the same lead, and sends the text if it is now allowed and has not gone
+// out yet.
 type Outcome = { status: number; body: object };
 type Quote = { name: string; phone: string; zip: string; water: string };
-// `choices` names the text boxes ticked, and `record` is the consent note for them, or null when none is ticked.
+// `choices` names the text boxes ticked and says whether reCAPTCHA passed, so passing on a later try counts as a change.
+// `record` is the consent note, or null when no text box is ticked or the visitor did not pass reCAPTCHA.
 type Consent = { choices: string; transactional: boolean; record: ReturnType<typeof consentNote> | null };
 type Entry = { time: number; lead: string; noted: boolean; flagged: boolean; choices: string; recorded: string; texted?: Outcome; outcome?: Promise<Outcome> };
 const requests = new Map<string, Entry>();
@@ -65,22 +67,23 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const marketing = text('marketing') === 'yes';
   const transactional = text('transactional') === 'yes';
   if ((marketing || transactional) && text('terms') !== 'yes') return json(400, { error: 'invalid' });
-  const consent: Consent = {
-    choices: [marketing && 'marketing', transactional && 'transactional'].filter(Boolean).join(),
-    transactional,
-    record: marketing || transactional ? consentNote({ phone, marketing, transactional, request, clientAddress }) : null,
-  };
 
   const { RECAPTCHA_SECRET } = process.env;
   const check = RECAPTCHA_SECRET && RECAPTCHA_SITE_KEY
     ? await recaptcha(RECAPTCHA_SECRET, text('g-recaptcha-response'), 'pool_quote', 'Pool quote')
     : 'unchecked';
+  // Only a visitor who passed reCAPTCHA gets a consent record: the number of any other may have been typed by a bot.
+  const consent: Consent = {
+    choices: [check === 'ok' && 'passed', marketing && 'marketing', transactional && 'transactional'].filter(Boolean).join(),
+    transactional,
+    record: check === 'ok' && (marketing || transactional) ? consentNote({ phone, marketing, transactional, request, clientAddress }) : null,
+  };
 
   const now = Date.now();
   for (const [key, { time }] of requests) if (now - time > DAY) requests.delete(key);
   const key = JSON.stringify([phone, name, zip, water]);
   const entry: Entry = requests.get(key) ?? { time: now, lead: '', noted: false, flagged: false, choices: consent.choices, recorded: '' };
-  // Requests with other boxes ticked take turns: each waits for the one under way, and again if another started in the meantime.
+  // Requests with other choices take turns: each waits for the one under way, and again if another started in the meantime.
   while (entry.outcome && entry.choices !== consent.choices) {
     const current = entry.outcome;
     await current;
