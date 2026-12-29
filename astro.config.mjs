@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
 import { redirects } from './src/lib/redirects.mjs';
 
@@ -18,6 +18,9 @@ export default defineConfig({
     allowedDomains: [{ protocol: site.protocol.slice(0, -1), hostname: site.hostname, port: site.port || undefined }],
   },
   output: 'static',
+  // The public key of a reCAPTCHA v3 site. It is built into the pages, so a changed key needs a new build. Without it the forms have
+  // no spam check; a value that is not a site key stops the build.
+  env: { schema: { RECAPTCHA_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true, startsWith: '6L', length: 40 }) } },
   // The old blog addresses now live under /blog/.
   redirects,
   adapter: node({ mode: 'standalone' }),
