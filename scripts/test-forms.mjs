@@ -130,6 +130,27 @@ try {
   assert.match(received[1].body.content, /Green &lt;b&gt;pool&lt;\/b&gt;/);
   assert.equal((await post('/api/quote', { ...quote, zipCode: '7737' })).status, 400);
 
+  // Texts are optional on the quote form. Choosing them adds the consent record as a second note on the same lead.
+  assert.equal(received.length, 2, 'A quote without texts should record no consent');
+  received.length = 0;
+  const quoteTexts = { ...quote, transactional: 'yes', terms: 'yes' };
+  const withTexts = await post('/api/quote', quoteTexts);
+  assert.equal(withTexts.status, 200);
+  assert.deepEqual(received.map(({ doctype }) => doctype), ['CRM Lead', 'FCRM Note', 'FCRM Note']);
+  assert.equal(received[2].body.title, 'SMS opt-in consent');
+  assert.equal(received[2].body.reference_docname, withTexts.body.reference);
+  assert.match(received[2].body.content, /Marketing messages: no/);
+  assert.match(received[2].body.content, /Transactional messages: YES/);
+  assert.match(received[2].body.content, /\+18325550199/);
+  received.length = 0;
+  for (const fields of [{ ...quoteTexts, terms: '' }, { ...quoteTexts, phone: '555-0199' }]) assert.equal((await post('/api/quote', fields)).status, 400, `Should be refused: ${JSON.stringify(fields)}`);
+  assert.equal(received.length, 0, 'Refused quotes must not reach the CRM');
+  assert.equal((await post('/api/quote', { ...quote, phone: '555-0199', terms: 'yes' })).status, 200, 'A quote without texts keeps accepting any number');
+  const quoteForm = readFileSync(new URL('dist/client/contact/index.html', site), 'utf8').match(/<form class="estimate-form"[\s\S]*?<\/form>/)[0];
+  const boxes = quoteForm.match(/<input[^>]*type="checkbox"[^>]*>/g);
+  assert.equal(boxes.length, 3);
+  for (const box of boxes) assert.doesNotMatch(box, /\b(checked|required)\b/, `A quote consent box is ticked or required: ${box}`);
+
   // The CRM refusing the lead or the note is an error for the visitor; so is a server without the CRM settings.
   for (const doctype of ['CRM Lead', 'FCRM Note']) {
     failOn = doctype;

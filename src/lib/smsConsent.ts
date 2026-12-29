@@ -1,7 +1,7 @@
 import { settings } from './content';
 
-// The wording of the SMS sign-up form. The form shows it and /api/sms-opt-in copies it into each consent record, so the
-// record always holds the exact text the person agreed to.
+// The SMS consent wording. The sign-up form and the quote form show it, and consentNote copies it into each consent record,
+// so the record always holds the exact text the person agreed to.
 const { name, phone } = settings;
 export const smsConsent = {
   marketing: {
@@ -19,9 +19,28 @@ export const smsConsent = {
   confirmation: `Thanks. We received your sign-up for text messages from ${name}, for the message types you chose. Reply STOP to opt out or HELP for help at any time.`,
 };
 
-// A US mobile number as ten digits, with or without the leading 1. Anything else is not a number we can text.
-export const usMobile = (value: string) => {
-  const digits = value.replace(/\D/g, '');
-  const ten = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
-  return /^[2-9]\d{2}[2-9]\d{6}$/.test(ten) ? ten : null;
-};
+interface Consent { phone: string; marketing: boolean; transactional: boolean; request: Request; clientAddress: string }
+
+// The CRM note that proves the opt-in: the time, the number (ten digits), each choice and the exact wording shown.
+export const consentNote = ({ phone: digits, marketing, transactional, request, clientAddress }: Consent) => ({
+  title: 'SMS opt-in consent',
+  lines: [
+    `Received: ${new Date().toISOString()}`,
+    `Mobile number: ${formatMobile(digits)} (+1${digits})`,
+    `Marketing messages: ${marketing ? 'YES' : 'no'}`,
+    `Transactional messages: ${transactional ? 'YES' : 'no'}`,
+    `Agreed to Terms of Service and Privacy Policy: YES`,
+    `Page: ${request.headers.get('referer') ?? '(not sent)'}`,
+    `IP address: ${request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress}`,
+    `Browser: ${request.headers.get('user-agent') ?? '(not sent)'}`,
+    '',
+    'Wording shown on the form:',
+    `[${marketing ? 'x' : ' '}] ${smsConsent.marketing.title}: ${smsConsent.marketing.text}`,
+    `[${transactional ? 'x' : ' '}] ${smsConsent.transactional.title}: ${smsConsent.transactional.text}`,
+    `[x] ${smsConsent.terms}`,
+    smsConsent.rates,
+    smsConsent.stopHelp,
+  ],
+});
+
+export const formatMobile = (digits: string) => `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;

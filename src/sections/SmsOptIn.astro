@@ -1,6 +1,8 @@
 ---
 import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import Icon from '../components/Icon.astro';
+import SmsConsentChoices from '../components/SmsConsentChoices.astro';
+import SmsConsentFinePrint from '../components/SmsConsentFinePrint.astro';
 import { settings } from '../lib/content';
 import { smsConsent } from '../lib/smsConsent';
 
@@ -10,9 +12,6 @@ import { smsConsent } from '../lib/smsConsent';
 interface Props { anchor?: string; headingId: string }
 const { anchor = 'sms', headingId } = Astro.props;
 const { name, phone, phoneHref } = settings;
-const terms = '/terms-of-service/';
-const privacy = '/privacy-policy/';
-const linked = (text: string) => text.split(/(Terms of Service|Privacy Policy)/);
 ---
 <section class="estimate section sms-optin" id={anchor} aria-labelledby={headingId}>
   <div class="page-shell estimate__grid">
@@ -32,21 +31,7 @@ const linked = (text: string) => text.split(/(Terms of Service|Privacy Policy)/)
           <span>Mobile Phone Number *</span>
           <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(555) 000-0000" />
         </label>
-        <fieldset class="sms-form__group">
-          <legend>Message Types</legend>
-          <label class="sms-form__check">
-            <input name="marketing" type="checkbox" value="yes" />
-            <span><strong>{smsConsent.marketing.title}</strong>{smsConsent.marketing.text}</span>
-          </label>
-          <label class="sms-form__check">
-            <input name="transactional" type="checkbox" value="yes" />
-            <span><strong>{smsConsent.transactional.title}</strong>{smsConsent.transactional.text}</span>
-          </label>
-        </fieldset>
-        <div class="sms-form__check sms-form__terms">
-          <input id={`${anchor}-terms`} name="terms" type="checkbox" value="yes" required />
-          <label for={`${anchor}-terms`}>{linked(smsConsent.terms).map((part) => part === 'Terms of Service' ? <a href={terms}>{part}</a> : part === 'Privacy Policy' ? <a href={privacy}>{part}</a> : part)}</label>
-        </div>
+        <SmsConsentChoices id={`${anchor}-terms`} legend="Message Types" termsRequired />
         <label class="hp-field" aria-hidden="true">
           <span>Leave this empty</span>
           <input name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -60,11 +45,7 @@ const linked = (text: string) => text.split(/(Terms of Service|Privacy Policy)/)
             <Icon name="loader-circle" size={18} class="spin" />
           </button>
         </div>
-        <div class="sms-form__fine">
-          <p>{smsConsent.rates}</p>
-          <p>{smsConsent.stopHelp}</p>
-          <p>For more information, see our <a href={terms}>Terms of Service</a> and <a href={privacy}>Privacy Policy</a>.</p>
-        </div>
+        <SmsConsentFinePrint />
       </form>
       <div class="sms-form__done" role="status" tabindex="-1" hidden>
         <p class="section-label section-label--light">Request received</p>

@@ -1,0 +1,10 @@
+---
+import { smsConsent } from '../lib/smsConsent';
+
+// The rates, STOP and HELP disclosures under a form with SMS consent boxes.
+---
+<div class="sms-form__fine">
+  <p>{smsConsent.rates}</p>
+  <p>{smsConsent.stopHelp}</p>
+  <p>For more information, see our <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</div>

@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 import { RECAPTCHA_SITE_KEY } from 'astro:env/client';
 import { recaptcha } from '../../lib/recaptcha';
 import { sendToCrm } from '../../lib/crm';
-import { smsConsent, usMobile } from '../../lib/smsConsent';
+import { consentNote, formatMobile } from '../../lib/smsConsent';
+import { usMobile } from '../../lib/usMobile';
 
 export const prerender = false;
 
@@ -39,29 +40,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json(403, { error: 'captcha' });
   }
 
-  const formatted = `(${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}`;
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress;
   // The form asks only for a number, and a CRM lead needs a first name, so the number stands in for it.
-  const sent = await sendToCrm('SMS opt-in form', { first_name: formatted, mobile_no: `+1${phone}` }, {
-    title: 'SMS opt-in consent',
-    lines: [
-      `Received: ${new Date().toISOString()}`,
-      `Mobile number: ${formatted} (+1${phone})`,
-      `Marketing messages: ${marketing ? 'YES' : 'no'}`,
-      `Transactional messages: ${transactional ? 'YES' : 'no'}`,
-      `Agreed to Terms of Service and Privacy Policy: YES`,
-      `Page: ${request.headers.get('referer') ?? '(not sent)'}`,
-      `IP address: ${ip}`,
-      `Browser: ${request.headers.get('user-agent') ?? '(not sent)'}`,
-      '',
-      'Wording shown on the form:',
-      `[${marketing ? 'x' : ' '}] ${smsConsent.marketing.title}: ${smsConsent.marketing.text}`,
-      `[${transactional ? 'x' : ' '}] ${smsConsent.transactional.title}: ${smsConsent.transactional.text}`,
-      `[x] ${smsConsent.terms}`,
-      smsConsent.rates,
-      smsConsent.stopHelp,
-    ],
-  });
+  const sent = await sendToCrm('SMS opt-in form', { first_name: formatMobile(phone), mobile_no: `+1${phone}` }, consentNote({ phone, marketing, transactional, request, clientAddress }));
   if (!sent.ok) return json(sent.error === 'not_configured' ? 503 : 502, { error: sent.error === 'not_configured' ? 'not_configured' : 'send_failed' });
   return json(200, { ok: true, reference: sent.lead });
 };

@@ -1315,6 +1315,7 @@
 .estimate-form .sms-form__check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; cursor: pointer; }
 .estimate-form .sms-form__check input { width: 22px; height: 22px; min-height: 0; margin-top: 2px; padding: 0; accent-color: var(--p-navy); cursor: pointer; }
 .estimate-form .sms-form__check > span, .estimate-form .sms-form__terms label { display: block; color: var(--p-ink); font-family: var(--body-font); font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+.sms-form__check .field-error { grid-column: 2; }
 .sms-form__check strong { display: block; margin-bottom: 2px; color: var(--p-navy); font-family: var(--head-font); font-size: 0.9rem; font-weight: 650; }
 .sms-form__terms a, .sms-form__fine a { text-decoration: underline; text-underline-offset: 3px; }
 .sms-form__fine { display: grid; gap: 10px; border-top: 1px solid var(--primitive-line); padding-top: 18px; }
