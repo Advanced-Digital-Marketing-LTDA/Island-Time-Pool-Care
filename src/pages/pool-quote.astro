@@ -4,11 +4,13 @@ import 'leaflet/dist/leaflet.css';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { settings } from '../lib/content';
-import { consentText, poolQuote, serviceZips } from '../lib/poolQuote';
+import SmsConsentChoices from '../components/SmsConsentChoices.astro';
+import SmsConsentFinePrint from '../components/SmsConsentFinePrint.astro';
+import { poolQuote, serviceZips } from '../lib/poolQuote';
 import shapes from '../data/service-zip-shapes.json';
 
 // The step-by-step quote page for ads: pool type, water, ZIP code, then a first name and mobile number. /api/pool-quote creates
-// the lead and sends the text. Every step is a section below, and the script shows one at a time. Facts and ZIP codes are in
+// the lead, and sends the text when the visitor ticked the transactional box. Every step is a section below, and the script shows one at a time. Facts and ZIP codes are in
 // content/pool-quote.json. It has its own look (from the page it replaces), so it carries no site header or footer.
 const { headline, ownerName, ownerPhoto, city, rating, guarantees, callHours, turnaround, reviews } = poolQuote;
 const { name, phone, phoneHref } = settings;
@@ -55,7 +57,7 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
               <span class="pq-radio"><Icon name="check" size={13} strokeWidth={3.5} /></span>
             </button>
           </div>
-          <p class="pq-ask__note"><span aria-hidden="true">🔒</span> No spam. We only use your info to send your quote.</p>
+          <p class="pq-ask__note"><span aria-hidden="true">🔒</span> No spam. We only send the texts you agree to.</p>
         </div>
       </section>
 
@@ -144,10 +146,11 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
             </div>
           </div>
           <label class="hp-field" aria-hidden="true"><span>Leave this empty</span><input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
-          <button type="submit" class="pq-button pq-button--big" disabled>Text me my price</button>
+          <SmsConsentChoices id="pq-sms-terms" legend="Get text messages (optional)" linkTarget="_blank" />
+          <button type="submit" class="pq-button pq-button--big" disabled>Send my request</button>
           <p class="pq-error" role="alert" hidden></p>
-          <p class="pq-consent">{consentText(name)} <a href="/terms-of-service/" target="_blank">Terms</a> and <a href="/privacy-policy/" target="_blank">Privacy Policy</a>.</p>
-          <p class="pq-safe"><Icon name="lock" size={14} />No spam. We only use your info to send your quote.</p>
+          <SmsConsentFinePrint linkTarget="_blank" />
+          <p class="pq-safe"><Icon name="lock" size={14} />No spam. We only send the texts you agree to.</p>
         </form>
       </section>
 
@@ -325,6 +328,9 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
   const form = $<HTMLFormElement>('form');
   const nameInput = $<HTMLInputElement>('#pq-name');
   const phoneInput = $<HTMLInputElement>('#pq-phone');
+  const marketing = $<HTMLInputElement>('[name="marketing"]');
+  const transactional = $<HTMLInputElement>('[name="transactional"]');
+  const terms = $<HTMLInputElement>('[name="terms"]');
   const submit = $<HTMLButtonElement>('button[type="submit"]');
   const error = $('.pq-error');
   const recaptchaKey = form.dataset.recaptcha || '';
@@ -335,7 +341,17 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
     field.parentElement!.querySelector('small')!.textContent = message;
     field.setAttribute('aria-invalid', String(!!message));
   };
-  // A number Twilio will not text has to be changed before the form can be sent again; its lead is already in the CRM.
+  // Texts are optional, but choosing them needs the terms agreement. The message shows on sending, and goes once it no longer applies.
+  const termsError = document.createElement('small');
+  termsError.id = 'pq-terms-error';
+  terms.parentElement!.append(termsError);
+  terms.setAttribute('aria-describedby', termsError.id);
+  const termsMissing = () => (marketing.checked || transactional.checked) && !terms.checked;
+  const paintTerms = (problem: string) => {
+    termsError.textContent = problem;
+    terms.setAttribute('aria-invalid', String(!!problem));
+  };
+  // A number Twilio will not text has to be changed before a text can be asked for again; its lead is already in the CRM.
   let unreachable = '';
   let pending = false;
   const paintForm = () => {
@@ -343,10 +359,13 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
     const phoneIssue = mobileProblem(phoneInput.value);
     paintField(nameInput, nameIssue, nameInput.value.trim().length > 1);
     paintField(phoneInput, phoneIssue, phoneInput.value.replace(/\D/g, '').length >= 10);
-    submit.disabled = pending || !!nameIssue || !!phoneIssue || phoneInput.value === unreachable;
-    submit.textContent = pending ? 'Sending…' : 'Text me my price';
+    submit.disabled = pending || !!nameIssue || !!phoneIssue || (transactional.checked && phoneInput.value === unreachable);
+    const label = transactional.checked ? 'Text me my price' : 'Send my request';
+    submit.textContent = pending ? 'Sending…' : label;
+    if (!termsMissing()) paintTerms('');
   };
   nameInput.addEventListener('input', paintForm);
+  for (const box of [marketing, transactional, terms]) box.addEventListener('change', paintForm);
   phoneInput.addEventListener('input', () => {
     // Reformat only when typing at the end, so fixing a digit in the middle keeps the cursor in place.
     if (phoneInput.selectionStart === phoneInput.value.length) phoneInput.value = formatMobile(phoneInput.value);
@@ -361,6 +380,11 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
+    if (termsMissing()) {
+      paintTerms('Agree to the Terms of Service and Privacy Policy to get texts.');
+      terms.focus();
+      return;
+    }
     pending = true;
     error.hidden = true;
     paintForm();
@@ -568,8 +592,16 @@ const description = `Reliable weekly pool service in ${city}. Get a free, no-obl
   .pq-sheet small { flex-basis: 100%; color: #b91c1c; font-size: 13px; font-weight: 600; text-align: right; }
   .pq-sheet small:empty { display: none; }
   .pq-error { margin-top: 12px; color: #b91c1c; font-size: 14px; font-weight: 600; }
-  .pq-consent { margin-top: 14px; color: var(--quiet); font-size: 12px; line-height: 1.5; }
-  .pq-consent a { text-decoration: underline; }
+  .pq .sms-form__group { gap: 14px; margin-top: 22px; }
+  .pq .sms-form__group legend { margin-bottom: 12px; color: var(--ink); font: inherit; font-weight: 700; }
+  .pq .sms-form__check { display: grid; grid-template-columns: 22px 1fr; gap: 0 12px; align-items: start; color: var(--soft); font-size: 14px; line-height: 1.45; cursor: pointer; }
+  .pq .sms-form__check input { width: 22px; height: 22px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+  .pq .sms-form__check strong { margin-bottom: 2px; color: var(--ink); font: inherit; font-weight: 700; }
+  .pq .sms-form__terms { margin-top: 14px; }
+  .pq .sms-form__check small { grid-column: 2; margin-top: 4px; color: #b91c1c; font-size: 13px; font-weight: 600; }
+  .pq .sms-form__check small:empty { display: none; }
+  .pq .sms-form__fine { gap: 8px; margin-top: 16px; border-color: var(--line); padding-top: 16px; color: var(--quiet); }
+  .pq .sms-form__fine p { font-size: 12px; line-height: 1.5; }
 
   /* After sending */
   .pq-done { background: #f8fafc; }

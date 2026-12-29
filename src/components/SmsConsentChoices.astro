@@ -1,10 +1,10 @@
 ---
 import { smsConsent } from '../lib/smsConsent';
 
-// The SMS consent boxes, shared by the sign-up page and the quote form. Marketing and transactional consent are separate, the
+// The SMS consent boxes, shared by the sign-up page, the quote form and the pool quote page. Marketing and transactional consent are separate, the
 // terms agreement is a third, and none starts checked.
-interface Props { id: string; legend: string; termsRequired?: boolean }
-const { id, legend, termsRequired = false } = Astro.props;
+interface Props { id: string; legend: string; termsRequired?: boolean; linkTarget?: string }
+const { id, legend, termsRequired = false, linkTarget } = Astro.props;
 const links: Record<string, string> = { 'Terms of Service': '/terms-of-service/', 'Privacy Policy': '/privacy-policy/' };
 const terms = smsConsent.terms.split(/(Terms of Service|Privacy Policy)/);
 ---
@@ -21,5 +21,5 @@ const terms = smsConsent.terms.split(/(Terms of Service|Privacy Policy)/);
 </fieldset>
 <div class="sms-form__check sms-form__terms">
   <input id={id} name="terms" type="checkbox" value="yes" required={termsRequired} />
-  <label for={id}>{terms.map((part) => links[part] ? <a href={links[part]}>{part}</a> : part)}</label>
+  <label for={id}>{terms.map((part) => links[part] ? <a href={links[part]} target={linkTarget}>{part}{linkTarget === '_blank' && <span class="sr-only"> (opens in a new tab)</span>}</a> : part)}</label>
 </div>
