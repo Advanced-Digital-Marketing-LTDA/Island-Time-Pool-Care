@@ -2,8 +2,8 @@
 const MIN_SCORE = 0.5;
 
 // 'rejected' only for a token Google says is bad, a low score or a token made for another form. If Google cannot be reached,
-// or our own secret is wrong, the answer is 'unchecked' (and the log says so). The quote and SMS sign-up forms let that through, since
-// losing a real lead costs more than one spam message; the pool quote route does not, because it sends a text. `form` names the form in the log and is the action its script asked Google for.
+// or our own secret is wrong, the answer is 'unchecked' (and the log says so). The forms let that through, since
+// losing a real lead costs more than one spam message; the pool quote route then saves the lead without texting it. `form` names the form in the log and is the action its script asked Google for.
 export async function recaptcha(secret: string, token: string, form: string, logLabel: string): Promise<'ok' | 'rejected' | 'unchecked'> {
   if (!token) {
     console.error(`${logLabel}: reCAPTCHA token missing`);
