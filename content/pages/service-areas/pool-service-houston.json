@@ -23,11 +23,12 @@
       "title": "City tap water sets your starting point.",
       "lede": "About 90% of the City of Houston’s main supply is surface water from the San Jacinto and Trinity rivers, and the city disinfects it with chloramine. Each time you top off, that water goes into your pool. We test and balance your water on every visit.",
       "checklist": [
-        "Hardness: 135.5 ppm on average, with a range of 43.5 to 229 ppm",
+        "Hardness, main system: 135.5 ppm on average, from 43.5 to 229 ppm",
         "pH: 7.8 on average",
-        "Disinfectant: chloramine, 2.8 ppm on average",
-        "From the City of Houston 2025 Water Quality Report, main system"
-      ]
+        "Disinfectant: chloramine, 2.8 ppm on average"
+      ],
+      "linkLabel": "Read Houston’s 2025 water quality report",
+      "linkHref": "https://www.houstonpublicworks.org/sites/g/files/nwywnm456/files/doc/003_2025_houston_water_quality_report.pdf"
     },
     {
       "_template": "prose",
@@ -38,25 +39,31 @@
           "lines": [
             "Your pool loses water to evaporation, and the calcium in it stays behind. Refill with Houston water at up to 229 ppm of hardness and you add more. The ring shows up on the tile first.",
             "We clean the tile line on weekly visits. Our calcium removal service starts at $599 for buildup that has already hardened."
-          ]
+          ],
+          "linkLabel": "See calcium and scale removal",
+          "linkHref": "/pool-calcium-removal/"
         },
         {
           "title": "City water or MUD water",
           "lines": [
-            "A municipal utility district supplies many northwest Houston homes, so the city’s figures won’t match their taps. Your water bill names your supplier. Include it with your quote request and we’ll know what is going into the pool."
+            "A municipal utility district supplies many northwest Houston homes, and each district publishes its own water report. Your water bill names your supplier. Include it with your quote request and we’ll know what is going into the pool."
           ]
         },
         {
           "title": "Pine needles in Oak Forest, leaves in Memorial",
           "lines": [
             "The city describes thick pine trees in Oak Forest and Garden Oaks, and it calls Memorial heavily wooded. All of that lands in skimmer baskets, and a packed basket starves the pump. We skim, vacuum, and empty the baskets each week."
-          ]
+          ],
+          "linkLabel": "Read the city’s Oak Forest profile",
+          "linkHref": "https://www.houstontx.gov/superneighborhoods/12.html"
         },
         {
-          "title": "After a freeze",
+          "title": "What to do after a freeze",
           "lines": [
-            "Bush Airport recorded lows of 24, 24, and 23 degrees on January 25, 26, and 27, 2026. Water trapped in a pump or an exposed pipe expands as it freezes and can crack it. If your system drips, gets loud, or loses pressure after a cold night, we’ll inspect it and tell you what needs repair."
-          ]
+            "Water trapped in a pump or an exposed pipe expands as it freezes and can crack it. Once everything thaws, look for drips and listen to the pump. If the system leaks, gets loud, or loses pressure, we’ll inspect it and tell you what needs repair."
+          ],
+          "linkLabel": "See pool equipment repair",
+          "linkHref": "/pool-equipment-repair/"
         }
       ]
     },
@@ -111,13 +118,13 @@
     {
       "_template": "process",
       "anchor": "how-it-works",
-      "label": "Start with your address",
+      "label": "Start with your ZIP code",
       "title": "Three steps to a",
       "titleEm": "cleaner pool.",
       "steps": [
         {
-          "title": "Send your Houston address",
-          "description": "Add your water supplier and a photo of the pool if you have one."
+          "title": "Send your Houston ZIP code",
+          "description": "Name your water supplier and describe the pool in the message box."
         },
         {
           "title": "Talk through the pool",
@@ -138,17 +145,15 @@
       "questions": [
         {
           "question": "Which Houston ZIP codes do you serve?",
-          "answer": "We work across northwest and west Houston, including 77018, 77040, 77041, 77043, 77055, 77064, 77065, 77070, 77079, 77080, 77084, 77092, and 77095. Send us your address and we’ll confirm availability."
+          "answer": "We work across northwest and west Houston, including 77018, 77040, 77041, 77043, 77055, 77064, 77065, 77070, 77079, 77080, 77084, 77092, and 77095. Send us your ZIP code and we’ll confirm availability."
         },
         {
           "question": "Does chloramine in Houston tap water affect my pool?",
-          "answer": "Yes. A pool test kit reads chloramine as combined chlorine, so a large refill can raise that reading before anyone swims. Test the water after you add it, then adjust the chlorine.",
-          "linkLabel": "Read Houston’s water quality report",
-          "linkHref": "https://www.houstonpublicworks.org/sites/g/files/nwywnm456/files/doc/003_2025_houston_water_quality_report.pdf"
+          "answer": "Yes. A pool test kit reads chloramine as combined chlorine, so a large refill can raise that reading before anyone swims. Test the water after you add it, then adjust the chlorine."
         },
         {
           "question": "Where should filter backwash go in Houston?",
-          "answer": "The Houston Health Department’s plan requirements for residential pools send backwash from DE and high-rate sand filters to the sanitary sewer through a p-trap.",
+          "answer": "To the sanitary sewer, through a p-trap, for DE and high-rate sand filters. The Houston Health Department sets that out in its plan requirements for residential pools.",
           "linkLabel": "See the city’s residential pool requirements",
           "linkHref": "https://www.houstonhealth.org/media/191/download"
         },
@@ -158,7 +163,7 @@
         },
         {
           "question": "Who inspects apartment and HOA pools in Houston?",
-          "answer": "The city does, inside city limits. Each pool needs its own permit and gets an unannounced inspection every year. A reinspection costs $196.18 plus an administrative fee. Harris County Public Health handles pools in unincorporated areas.",
+          "answer": "The city does, inside city limits. Each pool needs its own permit and gets an unannounced inspection every year, and a failed inspection means a paid reinspection. Harris County Public Health handles pools in unincorporated areas.",
           "linkLabel": "See the city’s pool permit page",
           "linkHref": "https://www.houstonpermittingcenter.org/hhd1012"
         }

@@ -1,12 +1,13 @@
 {
   "date": "2026-12-17",
+  "updated": "2026-12-30",
   "category": "Renovations",
   "title": "When Is It Time to Renovate Your Pool?",
   "excerpt": "Separate routine maintenance needs from the signs that your pool’s surfaces or features are ready for a change.",
   "image": "/images/pebble-finish-pool.webp",
   "imageAlt": "Pool interior showing a natural pebble surface",
   "seoTitle": "When to Renovate Your Pool | Island Time Pool Care",
-  "seoDescription": "Separate routine maintenance needs from the signs that your pool’s surfaces or features are ready for a change.",
+  "seoDescription": "Worn surfaces, an aged finish, or features you no longer use can mean it’s time to renovate your pool. See what to look for before you ask for a quote.",
   "intro": "Pools change gradually, so it is not always obvious when routine care stops being enough. Looking at the surface, features, and overall experience together can clarify whether a renovation conversation makes sense.",
   "answer": "A renovation may be worth discussing when surfaces or features are worn, outdated, or no longer suit how you use the pool. A condition review helps distinguish cosmetic updates from issues that need more immediate attention.",
   "sections": [
@@ -54,6 +55,22 @@
     "Consider worn surfaces and outdated features together.",
     "Start with your priorities and how you use the pool.",
     "Ask for a condition-based scope and clear quote."
+  ],
+  "faq": [
+    {
+      "question": "Can cleaning fix a pool that looks old?",
+      "answer": "Cleaning removes dirt and buildup. If the pool still looks tired afterward, the surface itself may be worn."
+    },
+    {
+      "question": "Should I clean the tile before I plan a renovation?",
+      "answer": "If white buildup is the main problem, start there. Tile cleaning may be all you need.",
+      "linkLabel": "Compare calcium removal",
+      "linkHref": "/pool-calcium-removal/"
+    },
+    {
+      "question": "What should I have ready for a renovation quote?",
+      "answer": "List what looks worn, where it is, and what you want to change."
+    }
   ],
   "serviceLabel": "Explore this service",
   "serviceHref": "/pool-renovations/"

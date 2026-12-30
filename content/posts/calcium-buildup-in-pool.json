@@ -1,12 +1,13 @@
 {
   "date": "2026-12-17",
+  "updated": "2026-12-30",
   "category": "Tile Cleaning",
   "title": "How Calcium Buildup Changes Your Pool Tile",
   "excerpt": "Learn what those white waterline deposits do to the pool’s appearance and when professional cleaning makes sense.",
   "image": "/images/clean-pool-tile.webp",
   "imageAlt": "Detailed tile installed at a swimming pool waterline",
   "seoTitle": "Calcium Buildup on Pool Tile | Island Time Pool Care",
-  "seoDescription": "Learn what those white waterline deposits do to the pool’s appearance and when professional cleaning makes sense.",
+  "seoDescription": "White rings on pool tile are usually calcium. See how to spot buildup, why scraping can hurt the finish, and what professional removal costs.",
   "intro": "A white ring at the waterline can make the whole pool look older than it is. Because this buildup bonds to the tile, ordinary brushing may not be enough. Understanding the difference between routine debris and calcium deposits helps you choose the right cleaning approach.",
   "answer": "Calcium buildup creates a white, rough-looking deposit along the pool tile and waterline. Specialized calcium removal and tile cleaning can remove the stubborn residue and restore a cleaner, more polished appearance.",
   "sections": [
@@ -54,6 +55,22 @@
     "Routine brushing may not remove bonded buildup.",
     "Use a cleaning method suited to the tile and deposits.",
     "Professional calcium removal starts at $599."
+  ],
+  "faq": [
+    {
+      "question": "Why does calcium build up at the waterline?",
+      "answer": "Pool water evaporates and leaves its calcium behind. The deposit hardens on the tile where the water meets the air."
+    },
+    {
+      "question": "Can I brush calcium off the tile?",
+      "answer": "You can brush away loose dirt. Hardened calcium bonds to the tile, so ordinary brushing often leaves it in place."
+    },
+    {
+      "question": "How much does professional calcium removal cost?",
+      "answer": "Island Time’s calcium removal and tile cleaning starts at $599.",
+      "linkLabel": "Get the details on tile cleaning",
+      "linkHref": "/pool-calcium-removal/"
+    }
   ],
   "serviceLabel": "Explore this service",
   "serviceHref": "/pool-calcium-removal/"

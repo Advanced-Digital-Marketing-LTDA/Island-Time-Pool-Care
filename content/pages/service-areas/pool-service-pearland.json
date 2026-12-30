@@ -1,6 +1,6 @@
 {
   "seoTitle": "Pearland Pool Service & Weekly Cleaning | Island Time Pool Care",
-  "seoDescription": "Weekly pool cleaning and maintenance in Pearland, plus leak detection and freeze repairs. See how clay soil and cold snaps affect your pool. Free quotes.",
+  "seoDescription": "Weekly pool cleaning and maintenance in Pearland, plus leak detection and freeze repairs. See how clay soil and cold nights affect your pool. Free quotes.",
   "blocks": [
     {
       "_template": "pageHero",
@@ -8,7 +8,7 @@
       "eyebrow": "Pool service in Pearland",
       "title": "Weekly pool service in",
       "italicTitle": "Pearland, TX",
-      "introduction": "Pool cleaning, maintenance, and leak detection for Pearland homes built on clay.",
+      "introduction": "Pool cleaning, maintenance, leak detection, and equipment repair for homes in Pearland.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
       "image": "/images/backyard-pool-at-sunset.webp",
@@ -21,36 +21,42 @@
       "anchor": "overview",
       "label": "Under and around the pool",
       "title": "Pearland clay moves. Pools and pipes feel it.",
-      "lede": "USDA maps show Bernard clay loam on Pearland’s west side, with close to half clay starting about six inches down. This type of clay swells when it’s wet and shrinks when it dries. That movement strains buried plumbing, so a falling water level deserves a look right away.",
+      "lede": "USDA maps show Bernard clay loam on Pearland’s west side. This type of clay swells when it’s wet and shrinks when it dries. That movement strains buried plumbing, so a falling water level deserves a look right away.",
       "checklist": [
-        "Soil: 49% clay from 6 to 31 inches deep at the west Pearland sample point",
-        "Coldest morning of 2026: 23 degrees on January 27 at the Pearland airport",
-        "Mornings at or below freezing in 2026: eight",
+        "West Pearland soil: Bernard clay loam",
+        "Clay below the surface: 34% to 49%",
         "Main ZIP codes: 77581 and 77584"
-      ]
+      ],
+      "linkLabel": "Read the USDA’s Bernard soil description",
+      "linkHref": "https://soilseries.sc.egov.usda.gov/OSD_Docs/B/BERNARD.html"
     },
     {
       "_template": "prose",
       "anchor": "local-conditions",
       "sections": [
         {
-          "title": "A dropping water level",
+          "title": "When to check for a leak",
           "lines": [
-            "Dry clay pulls away from pipes, then wet clay pushes back. A fitting that held for years can start to seep. If you add water more often than you used to, ask us to look at the tile line, the fittings, and the equipment pad before you pay for another refill."
-          ]
+            "If you add water more often than you used to, ask us to look at the tile line, the fittings, and the equipment pad before you pay for another refill."
+          ],
+          "linkLabel": "See pool leak detection",
+          "linkHref": "/pool-leak-detection/"
         },
         {
-          "title": "Pearland can freeze harder than north Houston",
+          "title": "Pearland pools freeze too",
           "lines": [
-            "On January 22, 2025, Pearland’s airport fell to 15 degrees. Bush Airport reached 20 that morning. Being closer to the coast didn’t help.",
-            "Look over the pump, filter, and exposed pipe once everything thaws. We repair equipment and can tell you which parts need attention."
-          ]
+            "A hard freeze can crack a pump, a filter, or an exposed pipe. Look them over once everything thaws. We repair equipment and can tell you which parts need attention."
+          ],
+          "linkLabel": "See pool equipment repair",
+          "linkHref": "/pool-equipment-repair/"
         },
         {
-          "title": "Canal water and well water",
+          "title": "Pearland’s own water plant",
           "lines": [
-            "Pearland opened its own surface water plant in October 2024. It treats water from a Gulf Coast Water Authority canal, and city wells add groundwater. Because the supply has more than one source, we work from your pool’s own test results."
-          ]
+            "Pearland’s first surface water treatment plant started serving customers on October 11, 2024. The city built it to rely less on water it buys from Houston. Your supply can come from more than one place, so we work from your pool’s own test results."
+          ],
+          "linkLabel": "Read about Pearland’s water plant",
+          "linkHref": "https://communityimpact.com/pearland-friendswood/government/pearlands-new-surface-water-treatment-plant-begins-pumping-water/"
         }
       ]
     },
@@ -58,7 +64,7 @@
       "_template": "services",
       "anchor": "services",
       "label": "Our services",
-      "title": "Help for the pool, the pump, and the plaster.",
+      "title": "Cleaning, repair, and renovation in Pearland.",
       "intro": "See what each Pearland service includes.",
       "items": [
         {
@@ -114,12 +120,12 @@
           "description": "Tell us if you’ve been topping off more than usual."
         },
         {
-          "title": "Send photos of the equipment",
-          "description": "A picture of the pump and filter gives us a head start."
+          "title": "Describe the equipment",
+          "description": "Tell us what the pump and filter are doing."
         },
         {
           "title": "Choose weekly care or a repair",
-          "description": "We confirm availability at your address and explain the next step."
+          "description": "We confirm availability in your ZIP code and explain the next step."
         }
       ]
     },
@@ -132,27 +138,25 @@
       "questions": [
         {
           "question": "Do you service 77581 and 77584?",
-          "answer": "We serve Pearland, and those two ZIP codes cover almost all of the city. Send your address and we’ll confirm availability."
+          "answer": "Yes. We serve Pearland, including 77581 and 77584. Send your ZIP code and we’ll confirm availability."
         },
         {
           "question": "Can clay soil cause a pool leak?",
-          "answer": "Yes. Soil that swells and shrinks shifts the pipes buried in it, and joints can open. Falling water, damp soil near the equipment, and air in the pump basket are all good reasons to book leak detection.",
-          "linkLabel": "See how leak detection works",
-          "linkHref": "/pool-leak-detection/"
+          "answer": "Yes. Soil that swells and shrinks shifts the pipes buried in it, and joints can open. Falling water, damp soil near the equipment, and air in the pump basket are all good reasons to book leak detection."
         },
         {
           "question": "What should I check after a freeze?",
-          "answer": "Look for drips at the pump, filter, and valves. Listen for grinding when the pump starts, and compare the filter pressure with its usual reading. Shut the pump off if you see water spraying.",
-          "linkLabel": "See equipment repair",
-          "linkHref": "/pool-equipment-repair/"
+          "answer": "Look for drips at the pump, filter, and valves. Listen for grinding when the pump starts, and compare the filter pressure with its usual reading. Shut the pump off if you see water spraying."
         },
         {
-          "question": "What does heavy rain do to pool water?",
-          "answer": "It dilutes the chlorine and stabilizer and washes in dirt and leaves. Test the water once the storm passes, clear the baskets, and bring the level back to the middle of the skimmer opening."
+          "question": "What does weekly pool service in Pearland include?",
+          "answer": "We skim, brush, vacuum, clean the tile line, and empty the baskets. We test and balance the water, note the level, and check the pump and filter for leaks.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
         },
         {
-          "question": "What water levels must a Pearland HOA pool keep?",
-          "answer": "Texas rules set free chlorine at 1 to 8 ppm and pH at 7.0 to 7.8, with cyanuric acid no higher than 100 ppm. The pool also needs a certified operator, who can work off site.",
+          "question": "Do you clean HOA pools in Pearland?",
+          "answer": "Yes. Commercial visits cover cleaning, water testing and balancing, and equipment checks, with updates for your board. Texas rules set free chlorine at 1 to 8 ppm and pH at 7.0 to 7.8.",
           "linkLabel": "Read the state pool rules",
           "linkHref": "https://www.dshs.texas.gov/sites/default/files/poolspa/pdf/25%20TAC%20Chapter%20265%20Subchapter%20L.pdf"
         }

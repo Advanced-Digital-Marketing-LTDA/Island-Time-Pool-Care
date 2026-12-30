@@ -139,6 +139,43 @@
       ]
     },
     {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Before you call",
+      "title": "Which service",
+      "titleEm": "do you need?",
+      "questions": [
+        {
+          "question": "My pool keeps losing water. Where do I start?",
+          "answer": "Start with leak detection. We check the tile line, fittings, visible surfaces, and equipment pad, then recommend the repair.",
+          "linkLabel": "See pool leak detection",
+          "linkHref": "/pool-leak-detection/"
+        },
+        {
+          "question": "The water is green. Can you fix it?",
+          "answer": "Yes. We clear the debris, treat and balance the water, brush and vacuum, and check the pump and filter.",
+          "linkLabel": "See green pool cleanup",
+          "linkHref": "/green-pool-cleanup/"
+        },
+        {
+          "question": "How much does pool service cost?",
+          "answer": "Weekly service depends on your pool, and quotes are free. Calcium removal and tile cleaning starts at $599.",
+          "linkLabel": "See calcium removal pricing",
+          "linkHref": "/pool-calcium-removal/"
+        },
+        {
+          "question": "Will I deal with the owner?",
+          "answer": "You work directly with an owner-operated team. Justin owns the company.",
+          "linkLabel": "Meet Island Time",
+          "linkHref": "/about/"
+        }
+      ],
+      "cta": "See all questions",
+      "ctaHref": "/faq/",
+      "twoColumns": false,
+      "collapsible": true
+    },
+    {
       "_template": "areas",
       "anchor": "areas",
       "label": "Service areas",

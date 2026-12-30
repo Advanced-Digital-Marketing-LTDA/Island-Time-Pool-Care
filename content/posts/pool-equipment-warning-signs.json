@@ -1,12 +1,13 @@
 {
   "date": "2026-12-17",
+  "updated": "2026-12-30",
   "category": "Equipment",
   "title": "Pool Equipment Warning Signs You Shouldn’t Ignore",
   "excerpt": "New noises, weak flow, and pressure changes can tell you when the system needs a closer look.",
   "image": "/images/backyard-lap-pool.webp",
   "imageAlt": "Backyard lap pool beside a wooden cabana",
   "seoTitle": "Pool Equipment Warning Signs | Island Time Pool Care",
-  "seoDescription": "New noises, weak flow, and pressure changes can tell you when the system needs a closer look.",
+  "seoDescription": "A new noise, weak flow, a leak, or a change in filter pressure means your pool equipment needs a look. Learn what to check and when to call.",
   "intro": "Pool equipment rarely communicates with a dashboard warning light. Instead, it changes how it sounds, moves water, or holds pressure. Knowing which changes matter helps you decide when to stop guessing and schedule an inspection.",
   "answer": "Unusual noises, weaker circulation, changing filter pressure, leaks, and recurring water problems are useful warning signs. An early equipment check can help clarify the issue before it causes a larger interruption.",
   "sections": [
@@ -56,6 +57,22 @@
     "Check for weak flow, leaks, and pressure changes.",
     "Do not open pressurized equipment yourself.",
     "Inspect recurring water issues from both chemistry and equipment angles."
+  ],
+  "faq": [
+    {
+      "question": "What does it mean when my pool pump gets loud?",
+      "answer": "Something changed in the system. Check for full baskets or a blockage, and book an inspection if the noise continues."
+    },
+    {
+      "question": "What should my filter pressure be?",
+      "answer": "Compare it with the reading your system usually shows when it runs well. A reading that stays outside that range needs a check."
+    },
+    {
+      "question": "Can I open the filter myself?",
+      "answer": "Leave pressurized parts closed and have the system evaluated safely.",
+      "linkLabel": "Book an equipment inspection",
+      "linkHref": "/contact/"
+    }
   ],
   "serviceLabel": "Explore this service",
   "serviceHref": "/pool-equipment-repair/"

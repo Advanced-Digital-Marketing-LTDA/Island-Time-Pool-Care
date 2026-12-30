@@ -20,37 +20,44 @@
       "_template": "overview",
       "anchor": "overview",
       "label": "Soft water, tall trees",
-      "title": "The Woodlands has soft tap water. Plaster notices.",
+      "title": "Soft tap water can wear pool plaster.",
       "lede": "Woodlands Water measures an average hardness of 51.9 ppm, with a range of 29.2 to 68.0. Pool plaster is made with calcium, and water that is short on it takes calcium from the walls. Leaving that alone can etch the surface. Balanced water protects the finish you paid for.",
       "checklist": [
-        "Hardness: 51.9 ppm on average",
+        "Hardness: 29.2 to 68.0 ppm across Woodlands Water’s system",
         "Source: Lake Conroe surface water blended with groundwater from 38 wells",
-        "Surface water share: 55% since October 1, 2026",
         "Creekside Park: separate supply from six wells"
-      ]
+      ],
+      "linkLabel": "See where Woodlands Water comes from",
+      "linkHref": "https://woodlandswater.org/woodlands-water-increases-surface-water-use-to-55/"
     },
     {
       "_template": "prose",
       "anchor": "local-conditions",
       "sections": [
         {
-          "title": "Leaves you can’t cut your way out of",
+          "title": "Tree rules and falling needles",
           "lines": [
-            "The Township requires written approval before you remove a living tree more than six inches in diameter, measured two feet above the ground. Removing one without approval carries a $150 charge per tree. Most pools here keep their shade, and the needles that come with it.",
+            "The Township requires written approval before you remove a living tree more than six inches in diameter, measured two feet above the ground. Most pools here keep their shade, and the needles that come with it.",
             "We skim, vacuum, and empty the baskets every week so the debris doesn’t stain the floor or choke the pump."
-          ]
+          ],
+          "linkLabel": "Read the Township’s tree rule",
+          "linkHref": "https://www.thewoodlandstownship-tx.gov/Parks-Recreation/Forest-Management/Reserve-Management"
         },
         {
           "title": "Winter refills and your sewer bill",
           "lines": [
             "Woodlands Water averages your use in December, January, and February to set your maximum monthly sewer charge for the next 12 months. A big winter refill counts toward that average. If the pool is dropping now, find the leak before you keep adding water."
-          ]
+          ],
+          "linkLabel": "See how winter averaging works",
+          "linkHref": "https://woodlandswater.org/winter-sewer-averaging-begins-december-1-save-water-now-save-money-all-year-long/"
         },
         {
-          "title": "Freeze nights",
+          "title": "Run the pump when it freezes",
           "lines": [
             "Woodlands Water tells pool owners to run the pump during a freeze or switch it to antifreeze mode. That only works if the pump and controls are healthy. If yours trips, leaks, or won’t prime, book a repair before the next cold front."
-          ]
+          ],
+          "linkLabel": "Read Woodlands Water’s freeze tips",
+          "linkHref": "https://woodlandswater.org/freeze-protection-for-home-and-landscape/"
         }
       ]
     },
@@ -137,18 +144,16 @@
           "linkHref": "https://woodlandswater.org/whats-hard-water-and-does-the-woodlands-have-it/"
         },
         {
-          "question": "Where does pool backwash go in The Woodlands?",
-          "answer": "Into the sanitary sewer. The Township’s residential standards require backwash drains to connect there at a point approved by the MUD or the San Jacinto River Authority."
+          "question": "Do I need a permit to replace my pool fence?",
+          "answer": "Yes. The Township requires permits for most exterior home projects, and it names pools and fence replacements. You apply through its online portal.",
+          "linkLabel": "See the Township’s permit process",
+          "linkHref": "https://www.thewoodlandstownship-tx.gov/Departments/Covenant-Administration/Permitting-Process"
         },
         {
-          "question": "Do I need approval to repair my pool fence?",
-          "answer": "You do if you replace more than eight feet of barrier fencing, or install, repair, or replace a gate. The Township wants an application and a third-party inspection, even when a neighbor did the work on a shared fence."
-        },
-        {
-          "question": "What does it cost to get a new pool approved?",
-          "answer": "The Township charges $450 for a pool or spa application. Woodlands Water charges $100 for plan review and permit, plus $200 for inspection. The pool’s surface can cover up to six percent of the lot.",
-          "linkLabel": "See Woodlands Water’s fees",
-          "linkHref": "https://woodlandswater.org/fee-schedule-a-taps-inspections-plan-review-fees/"
+          "question": "What does weekly pool service in The Woodlands include?",
+          "answer": "We clear needles and leaves, brush and vacuum, clean the tile line, and empty the baskets. We test and balance the water, then check the pump and filter.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
         },
         {
           "question": "Does Creekside Park get the same water?",

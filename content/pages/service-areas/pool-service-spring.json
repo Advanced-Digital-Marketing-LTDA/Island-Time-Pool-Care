@@ -1,6 +1,6 @@
 {
   "seoTitle": "Pool Cleaning Service in Spring, TX | Island Time Pool Care",
-  "seoDescription": "Pool cleaning service in Spring, TX for Klein, Champion Forest, and Northampton. Weekly care, repairs, and HOA pools in 77373, 77379, 77388, and 77389.",
+  "seoDescription": "Pool cleaning in Spring, TX for Klein, Champion Forest, and Northampton. Weekly care, repairs, and HOA pools in 77373, 77379, 77386, 77388, and 77389.",
   "blocks": [
     {
       "_template": "pageHero",
@@ -19,7 +19,7 @@
     {
       "_template": "overview",
       "anchor": "overview",
-      "label": "Same ZIP code, different tap",
+      "label": "Your water district",
       "title": "Your utility district shapes your pool.",
       "lede": "Spring has no city water department. Your utility district runs your water. Klein PUD and Cypress Forest PUD take most of theirs from Lake Houston through the North Harris County Regional Water Authority. Northampton MUD uses four wells of its own. We balance your pool from its own test, whichever district sends the bill.",
       "checklist": [
@@ -27,7 +27,9 @@
         "Cypress Forest PUD: 2.3 ppm on average in 2025",
         "Kleinwood MUD: 0.93 ppm on average in 2025",
         "Northampton MUD: four district wells"
-      ]
+      ],
+      "linkLabel": "See Northampton’s water supply",
+      "linkHref": "https://www.northamptonmud.com/water-supply/"
     },
     {
       "_template": "prose",
@@ -36,22 +38,28 @@
         {
           "title": "Water costs more in 2027",
           "lines": [
-            "The regional water authority’s rate table shows its surface water fee going from $3.05 to $5.40 per 1,000 gallons in February 2027. Its groundwater fee goes from $2.60 to $4.95. Districts pass those fees on to customers.",
+            "From February 2027, the regional water authority’s surface water fee is $5.40 per 1,000 gallons, up from $3.05. Its groundwater fee goes from $2.60 to $4.95. Districts pass those fees on to customers.",
             "Draining and refilling a neglected pool will cost you more after that. Steady weekly care and an early leak check both save water."
-          ]
+          ],
+          "linkLabel": "See the authority’s rate table",
+          "linkHref": "https://www.nhcrwa.com/docs/water-rates-and-pumpage-fees/"
         },
         {
           "title": "Running an HOA or apartment pool",
           "lines": [
             "Harris County Public Health issues a separate one-year permit for each public pool in the unincorporated county, which covers most of Spring. A pool must close if pH falls below 7.0 or climbs above 7.8, if chlorine leaves the 1 to 8 ppm range, or if you can’t see the main drain.",
             "Our commercial visits cover cleaning, water testing and balancing, and equipment checks, with updates for your manager or board."
-          ]
+          ],
+          "linkLabel": "See commercial pool service",
+          "linkHref": "/commercial-pool-service/"
         },
         {
-          "title": "Moving water takes a working pump",
+          "title": "What we do on a weekly visit in Spring",
           "lines": [
-            "Dirt and leaves that settle in still water use up chlorine. Clean baskets, a clear filter, and steady pressure keep the pool circulating. We check all three on weekly visits and tell you when a reading changes."
-          ]
+            "We skim, brush, and vacuum the pool, then empty the baskets. We test and balance the water, check the pump, filter, and pressure, and tell you when a reading changes."
+          ],
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
         }
       ]
     },
@@ -112,7 +120,7 @@
       "steps": [
         {
           "title": "Ask for a quote",
-          "description": "Include your address and whether it’s a home, HOA, or business pool."
+          "description": "Include your ZIP code and whether it’s a home, HOA, or business pool."
         },
         {
           "title": "Tell us about its current care",
@@ -133,19 +141,13 @@
       "questions": [
         {
           "question": "Which parts of Spring do you serve?",
-          "answer": "We serve 77373, 77379, 77386, 77388, and 77389. That takes in Klein, Champion Forest, and Northampton. Send your address to confirm availability."
+          "answer": "We serve 77373, 77379, 77386, 77388, and 77389. That takes in Klein, Champion Forest, and Northampton. Send your ZIP code to confirm availability."
         },
         {
           "question": "Is Spring on well water or lake water?",
           "answer": "Both. Klein PUD, Cypress Forest PUD, and Cypresswood UD get surface water from Lake Houston and keep wells too. Northampton MUD describes four wells of its own.",
           "linkLabel": "Read Klein PUD’s water report",
           "linkHref": "https://www.inframark.com/wp-content/uploads/klein-pud.pdf"
-        },
-        {
-          "question": "How much will water fees go up in Spring?",
-          "answer": "The North Harris County Regional Water Authority lists $5.40 per 1,000 gallons of surface water starting February 2027, up from $3.05. Your district sets the amount on your bill.",
-          "linkLabel": "See the authority’s rate table",
-          "linkHref": "https://www.nhcrwa.com/docs/water-rates-and-pumpage-fees/"
         },
         {
           "question": "Do the county’s public pool rules apply to my backyard?",
@@ -155,7 +157,7 @@
         },
         {
           "question": "Can you clean a pool that has already turned green?",
-          "answer": "Yes. Green pool cleanup is a separate service from weekly care. Send a photo of the water and tell us if the pump still runs.",
+          "answer": "Yes. Green pool cleanup is a separate service from weekly care. Tell us how dark the water is and whether the pump still runs.",
           "linkLabel": "See green pool cleanup",
           "linkHref": "/green-pool-cleanup/"
         }
@@ -178,8 +180,8 @@
     {
       "_template": "callToAction",
       "label": "Tired of cleaning it yourself?",
-      "title": "Get your weekends",
-      "titleEm": "back in Spring.",
+      "title": "Hand off your",
+      "titleEm": "Spring pool.",
       "text": "Tell us where the pool is and how it looks. We’ll follow up with availability and a clear plan.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",

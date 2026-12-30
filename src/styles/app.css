@@ -485,7 +485,9 @@
 .article-answer { margin: 0 0 48px; border-left: 3px solid var(--brand-blue); padding: 20px 24px; background: var(--primitive-paper-light); }
 .article-answer p:not(.section-label) { margin-top: 8px; font-size: 17px; line-height: 1.75; }
 .article-section .text-link { margin-top: 24px; }
-.article-takeaways { margin-top: 64px; border-top: 1px solid var(--primitive-line); padding-top: 56px; }
+.article-section h3 { margin-top: 32px; font-size: 20px; letter-spacing: 0; line-height: 1.35; }
+.article-section h3 + p { margin-top: 10px; }
+.article-takeaways { margin-bottom: 64px; border-bottom: 1px solid var(--primitive-line); padding-bottom: 56px; }
 .article-takeaways h2 { margin-top: 8px; font-size: var(--fs-h2); letter-spacing: 0; line-height: 1.15; }
 .article-takeaways ul { display: grid; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
 .article-takeaways li { display: flex; gap: 12px; line-height: 1.65; }
@@ -975,6 +977,7 @@
 .prose-page p { margin-top: 18px; font-size: 17px; line-height: 1.8; }
 .prose-page ul { display: grid; gap: 10px; margin: 20px 0 0; padding-left: 22px; list-style: disc; }
 .prose-page li { padding-left: 4px; line-height: 1.7; }
+.prose-page .text-link { margin-top: 18px; }
 .prose-page__updated { margin-top: 56px; color: var(--primitive-taupe); font-size: 16px; }
 .gallery-item__link { margin-top: 14px; }
 
@@ -1240,6 +1243,7 @@
 }
 
 /* Landing pages: below 1024px the photo comes first, sized so it and the heading both show when the page opens */
+.inner-overview__content > .text-link { margin-top: 24px; }
 .inner-overview__content > .button { margin-top: 32px; }
 @media (max-width: 1023px) {
   .inner-hero--photo-first { padding-block: 92px 40px; }

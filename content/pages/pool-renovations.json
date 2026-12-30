@@ -7,7 +7,7 @@
       "homeLabel": "Home",
       "eyebrow": "Pool Renovations",
       "title": "Pool Renovations",
-      "italicTitle": "",
+      "italicTitle": "in Greater Houston",
       "introduction": "Give a worn or outdated pool a fresh direction.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
@@ -20,8 +20,8 @@
       "_template": "overview",
       "anchor": "included",
       "label": "Service details",
-      "title": "What this service covers.",
-      "lede": "Routine care cannot fix every sign of age. When surfaces, finishes, or features are ready for a change, we help you understand the options and plan a renovation around your pool. You will work directly with an owner-operated team that takes pride in clear communication, honest recommendations, and doing the job right.",
+      "title": "What we can update.",
+      "lede": "We renovate worn or outdated pool surfaces, finishes, and features. You tell us what bothers you, we review the pool’s condition, and you work directly with an owner-operated team on the plan and the quote.",
       "checklist": [
         "Pool appearance and condition review",
         "Assessment of worn or outdated features",
@@ -33,8 +33,8 @@
       "_template": "process",
       "anchor": "how-it-works",
       "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "title": "How a renovation",
+      "titleEm": "starts.",
       "intro": "Start with a conversation about what is worn, outdated, or no longer working for you.",
       "steps": [
         {
@@ -47,6 +47,43 @@
           "title": "You receive a clear recommendation and free quote."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions",
+      "title": "Pool renovation",
+      "titleEm": "questions.",
+      "questions": [
+        {
+          "question": "How do I know my pool needs a renovation?",
+          "answer": "If the pool still looks tired after steady cleaning, the surface may be worn. Texture changes, an aged finish, and features you no longer use are other signs.",
+          "linkLabel": "Read when to renovate",
+          "linkHref": "/blog/pool-renovation-timing/"
+        },
+        {
+          "question": "How much does a pool renovation cost?",
+          "answer": "It depends on the pool’s condition and what you want to change. We review both, then give you a clear recommendation and a free quote.",
+          "linkLabel": "Tell us what you’d change",
+          "linkHref": "/contact/"
+        },
+        {
+          "question": "Do I need a renovation or a tile cleaning?",
+          "answer": "If the tile is sound under the white buildup, calcium removal may be all it needs. It starts at $599.",
+          "linkLabel": "See calcium removal",
+          "linkHref": "/pool-calcium-removal/"
+        },
+        {
+          "question": "Where do you renovate pools?",
+          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Send your ZIP code and we’ll confirm availability.",
+          "linkLabel": "Find your town",
+          "linkHref": "/service-areas/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "feature",

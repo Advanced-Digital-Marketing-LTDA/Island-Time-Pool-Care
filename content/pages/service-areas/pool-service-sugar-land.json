@@ -21,13 +21,15 @@
       "anchor": "overview",
       "label": "Four systems, four readings",
       "title": "Your neighborhood decides your water.",
-      "lede": "Sugar Land runs four separate water systems. The Main System blends treated water from Oyster Creek and the Brazos River with groundwater, and the city adds chloramine. River Park, Greatwood, and New Territory run on groundwater treated with chlorine. These are the city’s latest averages.",
+      "lede": "Sugar Land runs four separate water systems. The Main System blends treated water from Oyster Creek and the Brazos River with groundwater, and the city adds chloramine. River Park, Greatwood, and New Territory run on groundwater treated with chlorine. Alkalinity in Greatwood runs about twice the Main System’s.",
       "checklist": [
-        "Main System: hardness 104 ppm, alkalinity 105 ppm",
-        "Greatwood: hardness 103 ppm, alkalinity 226 ppm",
-        "New Territory: hardness 54 ppm, alkalinity 192 ppm",
-        "River Park: hardness 104 ppm, alkalinity 197 ppm"
-      ]
+        "Main System: 105 ppm alkalinity",
+        "Greatwood: 226 ppm alkalinity",
+        "New Territory: 192 ppm alkalinity",
+        "River Park: 197 ppm alkalinity"
+      ],
+      "linkLabel": "Read Sugar Land’s 2025 water quality report",
+      "linkHref": "https://www.sugarlandtx.gov/DocumentCenter/View/42988"
     },
     {
       "_template": "prose",
@@ -36,26 +38,30 @@
         {
           "title": "Greatwood: high alkalinity, rising pH",
           "lines": [
-            "Greatwood tap water averages 226 ppm of alkalinity, about twice the Main System. High alkalinity pushes pool pH up, and high pH lets calcium settle on tile and heaters. Test pH often after a refill, before the white line starts."
-          ]
+            "High alkalinity pushes pool pH up, and high pH lets calcium settle on tile and heaters. In Greatwood, test pH often after a refill, before the white line starts."
+          ],
+          "linkLabel": "See calcium and tile cleaning",
+          "linkHref": "/pool-calcium-removal/"
         },
         {
           "title": "New Territory: softer fill water",
           "lines": [
-            "New Territory’s 2025 sample came in at 54 ppm of hardness, about half the level in the other three systems. Water that is low in calcium draws it out of plaster. Check calcium after a big refill so the pool doesn’t take it from the walls."
+            "New Territory’s 2025 sample came in at 54 ppm of hardness, near the bottom of the city’s 50 to 186 ppm range for that system. Water that is low in calcium draws it out of plaster. Check calcium after a big refill so the pool doesn’t take it from the walls."
           ]
         },
         {
           "title": "Main System: the spring chlorine switch",
           "lines": [
-            "The city ran the Main System on free chlorine from April 8 to May 6, 2026, then returned to chloramine. Pool tests on fresh fill water read differently during those weeks. We test the pool itself on each visit and balance from that result."
+            "The city ran the Main System on free chlorine for about a month in spring 2026, then returned to chloramine. Pool tests on fresh fill water read differently during those weeks. We test the pool itself on each visit and balance from that result."
           ]
         },
         {
           "title": "Stage 3 drought rules cover top-offs",
           "lines": [
             "Sugar Land’s drought plan names swimming pools. At Stage 3 the city prohibits filling, refilling, or adding water to them. A slow leak becomes a bigger problem when you can’t replace the water, so have a dropping level checked early."
-          ]
+          ],
+          "linkLabel": "Read Sugar Land’s drought plan",
+          "linkHref": "https://www.sugarlandtx.gov/DocumentCenter/View/29860"
         }
       ]
     },
@@ -63,7 +69,7 @@
       "_template": "services",
       "anchor": "services",
       "label": "Our services",
-      "title": "From weekly visits to new plaster.",
+      "title": "From weekly visits to renovations.",
       "intro": "Open a service to see what’s included.",
       "items": [
         {
@@ -158,8 +164,10 @@
           "linkHref": "https://www.sugarlandtx.gov/waterquality"
         },
         {
-          "question": "Does an HOA pool need a certified operator?",
-          "answer": "Yes. Texas requires a trained and certified operator to supervise pools run by property owner associations. The operator doesn’t have to be on site."
+          "question": "What does weekly pool service in Sugar Land include?",
+          "answer": "We test the pool and balance it for your water system. We also skim, brush, vacuum, clean the tile line, empty the baskets, and check the pump and filter.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
         }
       ],
       "cta": "Get a free quote",

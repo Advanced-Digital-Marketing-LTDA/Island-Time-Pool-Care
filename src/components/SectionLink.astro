@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+
+// The optional underlined link that closes a passage. A link to another site opens in a new tab.
+interface Props { label?: string | null; href?: string | null; class?: string }
+const { label, href, class: className } = Astro.props;
+const external = /^https?:/.test(href ?? '');
+const newTab = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+{label && href && <a class:list={['text-link', className]} href={href} {...newTab}>{label} <Icon name="arrow-up-right" size={17} strokeWidth={1.6} />{external && <span class="sr-only"> (opens in a new tab)</span>}</a>}

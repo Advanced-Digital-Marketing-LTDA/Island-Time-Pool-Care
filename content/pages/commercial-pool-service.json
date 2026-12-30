@@ -7,7 +7,7 @@
       "homeLabel": "Home",
       "eyebrow": "Commercial Pool Service",
       "title": "Commercial Pool Service",
-      "italicTitle": "",
+      "italicTitle": "in Greater Houston",
       "introduction": "Dependable pool care for the people who use your property.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
@@ -20,8 +20,8 @@
       "_template": "overview",
       "anchor": "included",
       "label": "Service details",
-      "title": "What this service covers.",
-      "lede": "A commercial pool reflects on the entire property. Island Time provides consistent cleaning, water care, and equipment checks with straightforward communication for your team. Clear communication and dependable visits help you stay informed about your pool and address issues before they become bigger disruptions.",
+      "title": "What we do at your property.",
+      "lede": "We clean commercial pools, test and balance the water, and check the pump, filter, and system. Your team hears about conditions and next steps after our visits, so you can deal with a problem before guests notice it.",
       "checklist": [
         "Routine pool cleaning and debris removal",
         "Water testing and chemical balancing",
@@ -33,8 +33,8 @@
       "_template": "process",
       "anchor": "how-it-works",
       "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "title": "How commercial service",
+      "titleEm": "starts.",
       "intro": "Your property gets a hands-on service partner focused on a clean, welcoming pool.",
       "steps": [
         {
@@ -47,6 +47,43 @@
           "title": "We provide consistent care and keep your team informed."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions",
+      "title": "Commercial pool",
+      "titleEm": "questions.",
+      "questions": [
+        {
+          "question": "What chlorine and pH levels does Texas require in a public pool?",
+          "answer": "Texas rules set free chlorine at 1 to 8 ppm and pH at 7.0 to 7.8. We test and balance the water as part of commercial service.",
+          "linkLabel": "Read the Texas pool rules",
+          "linkHref": "https://www.dshs.texas.gov/sites/default/files/poolspa/pdf/25%20TAC%20Chapter%20265%20Subchapter%20L.pdf"
+        },
+        {
+          "question": "How much does commercial pool service cost?",
+          "answer": "The price depends on the property, the pool, and its equipment. Tell us about all three and we’ll prepare a free quote.",
+          "linkLabel": "Ask about your property",
+          "linkHref": "/contact/"
+        },
+        {
+          "question": "Can you repair the pump or filter too?",
+          "answer": "Yes. We inspect the equipment, find the issue, and recommend the repair.",
+          "linkLabel": "See equipment repair",
+          "linkHref": "/pool-equipment-repair/"
+        },
+        {
+          "question": "Which areas do you cover for commercial pools?",
+          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Send your ZIP code and we’ll confirm availability.",
+          "linkLabel": "Find your property’s area",
+          "linkHref": "/service-areas/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "feature",

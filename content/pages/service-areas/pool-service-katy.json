@@ -1,5 +1,5 @@
 {
-  "seoTitle": "Katy Pool Service for City & MUD Homes | Island Time Pool Care",
+  "seoTitle": "Pool Service & Leak Detection Katy, TX | Island Time Pool Care",
   "seoDescription": "Pool service in Katy for homes on city or MUD water. Weekly cleaning, water balancing, leak detection, and equipment repair in 77449, 77450, 77493, and 77494.",
   "blocks": [
     {
@@ -21,7 +21,7 @@
       "anchor": "overview",
       "label": "Know your district",
       "title": "Two Katy streets can have different water.",
-      "lede": "The City of Katy supplies some homes and utility districts supply others. Some districts pump groundwater from the Evangeline Aquifer. Others receive treated surface water, and Cinco MUD 5 joined them in December 2026. Tell us your district and we’ll balance the pool around the water you have.",
+      "lede": "The City of Katy supplies some homes and utility districts supply others. Some districts pump groundwater from the Evangeline Aquifer. Others receive treated surface water from a regional authority. Tell us your district and we’ll balance the pool around the water you have.",
       "checklist": [
         "Fry Road MUD: groundwater from the Evangeline Aquifer",
         "Fort Bend MUD 151: groundwater from the Evangeline Aquifer",
@@ -36,22 +36,28 @@
         {
           "title": "What changed for Cinco MUD 5",
           "lines": [
-            "Cinco MUD 5 moved from groundwater to surface water on December 10, 2026. Its disinfectant changed from chlorine to chloramine at the same time.",
-            "Chloramine shows up as combined chlorine on a pool test. Your pool still needs its own chlorine to hold off algae, so test after a refill and dose from the new reading."
-          ]
+            "Cinco MUD 5 moved from groundwater to surface water on December 10, 2026. It switched its disinfectant from chlorine to chloramine ahead of that change.",
+            "Chloramine shows up as combined chlorine on a pool test, so test after a refill and dose from the new reading."
+          ],
+          "linkLabel": "Read the Cinco MUD 5 notice",
+          "linkHref": "https://www.cincomud5.org/"
         },
         {
           "title": "Dry summers and pool levels",
           "lines": [
-            "In August 2026 the City of Katy entered Stage 1 of its drought plan. The city asked residents to cut back on draining and refilling pools, and it still allowed them to replace water lost to normal use.",
+            "At Stage 1 of its drought plan, the City of Katy asks residents to cut back on draining and refilling pools. You can still replace water lost to normal use.",
             "A leak wastes that water all day. Our leak detection covers the tile line, fittings, visible surfaces, and equipment pad."
-          ]
+          ],
+          "linkLabel": "Read about Katy’s Stage 1 limits",
+          "linkHref": "https://communityimpact.com/katy-fulshear/government/city-of-katy-enters-stage-1-of-drought-contingency-plan/"
         },
         {
           "title": "Check the ground before you drain",
           "lines": [
             "The USDA describes Katy soil as holding a seasonal water layer 5 to 30 inches below the surface. Water in the ground pushes up on an empty pool, and that pressure can lift or crack the shell. Call us before you empty one, especially after rain."
-          ]
+          ],
+          "linkLabel": "Read the USDA’s Katy soil description",
+          "linkHref": "https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KATY.html"
         }
       ]
     },
@@ -115,7 +121,7 @@
           "description": "It will say City of Katy or list a utility district."
         },
         {
-          "title": "Send it with your address",
+          "title": "Send it with your ZIP code",
           "description": "We confirm availability and ask about the pool and its equipment."
         },
         {
@@ -133,31 +139,29 @@
       "questions": [
         {
           "question": "Which Katy ZIP codes do you cover?",
-          "answer": "We serve 77449, 77450, 77493, and 77494. Share your address with your quote request and we’ll confirm availability."
+          "answer": "We serve 77449, 77450, 77493, and 77494. Send your ZIP code with your quote request and we’ll confirm availability."
         },
         {
           "question": "My MUD switched to chloramine. Do I still add chlorine to the pool?",
-          "answer": "Yes. The North Fort Bend Water Authority tells pool owners to keep adding chlorine to control algae and bacteria. The chloramine in tap water won’t do that job.",
-          "linkLabel": "Read the Cinco MUD 5 notice",
-          "linkHref": "https://www.cincomud5.org/"
+          "answer": "Yes. The chloramine in tap water won’t hold off algae in a pool. Test after you add water, then dose chlorine from the reading."
         },
         {
-          "question": "How can I tell a leak from evaporation?",
-          "answer": "Try a bucket test. Set a bucket of pool water on a step, mark the water level inside and outside, and compare the marks a day later. If the pool dropped more than the bucket, book a leak inspection.",
+          "question": "Can you check a Katy pool for a leak?",
+          "answer": "Yes. We check the tile line, fittings, visible surfaces, and equipment pad, then recommend the repair. Tell us how fast the level drops when you ask for a quote.",
           "linkLabel": "See our leak detection service",
           "linkHref": "/pool-leak-detection/"
         },
         {
           "question": "Does a Katy HOA pool need a permit?",
-          "answer": "In unincorporated areas, yes, and the county line decides where you apply. Harris County charges $131.25 a year for each filter. Fort Bend County charges $175 for each filter system.",
+          "answer": "In unincorporated areas, yes, and the county line decides whether you apply to Harris County or Fort Bend County. Fort Bend County charges $175 for each filter system.",
           "linkLabel": "See Fort Bend County’s fees",
           "linkHref": "https://www.fortbendcountytx.gov/government/departments/health-and-human-services/environmental-health/permitting/permit-fees"
         },
         {
-          "question": "Do I need approval to build an in-ground pool near Katy?",
-          "answer": "Unincorporated Harris County requires plan approval for in-ground home pools. If the pool sits in a floodplain, the county also asks for an as-built certificate when the work is finished.",
-          "linkLabel": "Open the county’s pool permit page",
-          "linkHref": "https://oce.harriscountytx.gov/Services/Permits/Permits-A-to-Z/Swimming-Pool"
+          "question": "What does weekly pool service in Katy include?",
+          "answer": "We test and balance the water first, because Katy supplies vary by district. Then we skim, brush, vacuum, clean the tile line, empty the baskets, and check the pump and filter.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
         }
       ],
       "cta": "Get a free quote",
@@ -180,7 +184,7 @@
       "label": "Water looking different this year?",
       "title": "Get your Katy pool",
       "titleEm": "back in balance.",
-      "text": "Send your address and water district. We’ll follow up about availability and what the pool needs.",
+      "text": "Send your ZIP code and water district. We’ll follow up about availability and what the pool needs.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"

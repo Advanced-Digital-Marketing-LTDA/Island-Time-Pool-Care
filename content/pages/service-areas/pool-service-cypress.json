@@ -21,35 +21,43 @@
       "anchor": "overview",
       "label": "Pool water by neighborhood",
       "title": "Bridgeland, Towne Lake, and Fairfield start with different water.",
-      "lede": "Cypress has no city water department. Utility districts supply the homes, and they don’t all draw from the same place. Bridgeland and Towne Lake lean on treated water from Lake Houston. Fairfield pumps from the Gulf Coast Aquifer. A pool in one community needs a different starting dose than a pool in the next.",
+      "lede": "Cypress has no city water department. Utility districts supply the homes, and they don’t all draw from the same place. Bridgeland and Towne Lake lean on treated water from Lake Houston. Fairfield pumps from the Gulf Coast Aquifer. We test your pool and balance it from that result.",
       "checklist": [
         "Towne Lake, MUD 500: surface water plus one well, disinfectant averaging 2.12 ppm",
         "Bridgeland, MUD 489: surface water plus district wells, averaging 1.69 ppm",
         "Fairfield, MUD 358: groundwater, averaging 1.4 ppm",
         "From each district’s 2025 water quality report"
-      ]
+      ],
+      "linkLabel": "Read Bridgeland MUD 489’s water report",
+      "linkHref": "https://www.inframark.com/wp-content/uploads/hc-mud-489.pdf"
     },
     {
       "_template": "prose",
       "anchor": "local-conditions",
       "sections": [
         {
-          "title": "Bridgeland’s pool rules are stricter than the county’s",
+          "title": "Where Bridgeland pool water can drain",
           "lines": [
-            "Harris County lets owners in unincorporated areas send pool water to a storm drain at 5 ppm of total chlorine or less. Bridgeland’s MUD 489 bans it. The district’s rate order says pool drains must connect to its sanitary sewer, with civil penalties from $200 to $10,000."
-          ]
+            "Harris County lets owners in unincorporated areas send pool water to a storm drain at 5 ppm of total chlorine or less. MUD 489, which serves part of Bridgeland, bans it. The district’s rate order says pool drains must connect to its sanitary sewer, with civil penalties from $200 to $10,000."
+          ],
+          "linkLabel": "Read MUD 489’s rate order",
+          "linkHref": "https://hcmud489.netlify.app/static/bd943ad68107f36fc5434135a187dcc1/Rate_Order_November_18_2024_Security_Deposits_and_Language_Changes_EXECUTED_be4a66583c.pdf"
         },
         {
-          "title": "Fill at night when water is short",
+          "title": "When MUD 489 limits pool filling",
           "lines": [
             "MUD 489’s drought plan also names pools. At Stage 2, owners can add water only on their assigned days, between 8 p.m. and 6 a.m. At Stage 3 they can’t add any. Weekly care keeps the water usable so you have fewer reasons to drain and start over."
-          ]
+          ],
+          "linkLabel": "Read MUD 489’s drought plan",
+          "linkHref": "https://hcmud489.netlify.app/static/0ea2c95d4d58d8719d57f8105409cdbe/hcmud489_dcp_20230829_e2ddb637e1.pdf"
         },
         {
           "title": "Plan big repairs around the wet season",
           "lines": [
-            "USDA soil scientists named the Cyfair soil after Cypress-Fairbanks. Its water table sits 12 to 36 inches down from January through April in a normal year. An empty shell can float in ground that wet. If you’re thinking about new plaster or tile, start the conversation in spring and aim for a drier month."
-          ]
+            "USDA soil scientists named the Cyfair soil after Cypress-Fairbanks. Its water table sits 12 to 36 inches down from January through April in a normal year. An empty shell can float in ground that wet. If you’re planning a renovation, start the conversation in spring and aim for a drier month."
+          ],
+          "linkLabel": "Read the USDA’s Cyfair soil description",
+          "linkHref": "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/CYFAIR.html"
         }
       ]
     },
@@ -137,7 +145,7 @@
         },
         {
           "question": "Does Bridgeland use chlorine or chloramine?",
-          "answer": "MUD 419, which serves part of Bridgeland, reported chloramine at 2.8 ppm on average in 2025. Bridgeland sections have been switched between the two before, so check your own district’s latest notice.",
+          "answer": "It depends on your utility district. MUD 419, which serves part of Bridgeland, reported chloramine at 2.8 ppm on average in 2025. Your district’s latest water report names the disinfectant.",
           "linkLabel": "Visit the MUD 419 website",
           "linkHref": "https://hcmud419.com/"
         },
@@ -149,13 +157,13 @@
         },
         {
           "question": "What does a Cypress HOA need to run its pool?",
-          "answer": "A Harris County permit for each pool, renewed yearly, and a certified operator under a written contract. The association also has to check its self-closing gates at least every 31 days. If the county writes a citation, the HOA president accepts it.",
+          "answer": "A Harris County permit for each pool, renewed yearly, and a certified operator under a written contract. The association also has to check its self-closing gates at least every 31 days.",
           "linkLabel": "See our commercial pool service",
           "linkHref": "/commercial-pool-service/"
         },
         {
           "question": "Why did my district send a letter about chloramine?",
-          "answer": "It means surface water is coming. The West Harris County Regional Water Authority says districts notify residents before they change disinfectants. Its new pump station started sending surface water in June 2026.",
+          "answer": "Your district is getting ready for surface water. The West Harris County Regional Water Authority says districts send residents a letter before they move to chloramine, and that the change signals surface water is coming.",
           "linkLabel": "Read the authority’s FAQ",
           "linkHref": "https://www.whcrwa.com/faq/"
         }
@@ -180,7 +188,7 @@
       "label": "Rather swim than scrub?",
       "title": "Put your Cypress pool",
       "titleEm": "on a schedule.",
-      "text": "Send your address and a photo. We’ll follow up about availability and a free quote.",
+      "text": "Send your ZIP code and tell us about the pool. We’ll follow up about availability and a free quote.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"

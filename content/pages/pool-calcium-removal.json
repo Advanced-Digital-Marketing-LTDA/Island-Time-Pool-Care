@@ -7,7 +7,7 @@
       "homeLabel": "Home",
       "eyebrow": "Calcium & Scale Removal",
       "title": "Calcium & Scale Removal",
-      "italicTitle": "",
+      "italicTitle": "in Greater Houston",
       "introduction": "Restore the clean, polished look of your pool tile.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
@@ -20,8 +20,8 @@
       "_template": "overview",
       "anchor": "included",
       "label": "Starting at $599",
-      "title": "What this service covers.",
-      "lede": "Calcium rings and hard-water deposits can make an otherwise healthy pool look neglected. Our tile-cleaning service targets that stubborn white buildup and refreshes the waterline. Starting at $599. Ideal for visible calcium rings, hard-water buildup, dull-looking tile, or preparing your pool for guests, photos, or summer use.",
+      "title": "What calcium removal covers.",
+      "lede": "We remove the white calcium buildup around your pool tile and clean the waterline, starting at $599. Book it for visible rings, hard-water deposits, or dull tile, or to get the pool ready for guests, photos, or summer.",
       "checklist": [
         "Removal of white calcium buildup around pool tile",
         "Pool tile cleaning for a refreshed appearance",
@@ -33,9 +33,9 @@
       "_template": "process",
       "anchor": "how-it-works",
       "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
-      "intro": "Calcium buildup removal and pool tile cleaning starts at $599.",
+      "title": "How calcium removal",
+      "titleEm": "works.",
+      "intro": "Tell us how long the buildup has been there and where you see it.",
       "steps": [
         {
           "title": "Share a few details about the buildup and your pool."
@@ -47,6 +47,47 @@
           "title": "We clean the deposits and restore a refreshed waterline."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions",
+      "title": "Calcium removal",
+      "titleEm": "questions.",
+      "questions": [
+        {
+          "question": "How much does calcium removal cost?",
+          "answer": "Calcium buildup removal and pool tile cleaning starts at $599. We assess the tile and confirm the scope before we begin.",
+          "linkLabel": "Ask about your tile",
+          "linkHref": "/contact/"
+        },
+        {
+          "question": "What is the white line on my pool tile?",
+          "answer": "It is usually calcium. Pool water evaporates, the calcium in it stays behind, and the deposit hardens at the waterline.",
+          "linkLabel": "See how calcium changes tile",
+          "linkHref": "/blog/calcium-buildup-in-pool/"
+        },
+        {
+          "question": "Can I scrape the calcium off myself?",
+          "answer": "Scraping hard or using the wrong product can damage the tile finish. We match the cleaning method to the tile and the deposit."
+        },
+        {
+          "question": "How do I keep calcium from building up again?",
+          "answer": "Keep the water balanced and clean the tile line often. Both are part of our weekly visits.",
+          "linkLabel": "See weekly maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
+        },
+        {
+          "question": "Where do you clean pool tile?",
+          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Send your ZIP code and we’ll confirm availability.",
+          "linkLabel": "Find your town",
+          "linkHref": "/service-areas/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "feature",

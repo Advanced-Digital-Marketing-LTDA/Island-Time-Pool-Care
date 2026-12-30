@@ -145,6 +145,11 @@ for (const f of readdirSync(new URL('content/posts/', site)).filter((name) => na
   const html = pageHtml(`blog/${slug}`);
   assert.ok(html.includes(`<title>${escapeHtml(post.seoTitle)}</title>`), `Wrong title on /blog/${slug}`);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `/blog/${slug} needs exactly one h1`);
+  // The date a reader sees, the one in the page data and the one in the sitemap must be the same date.
+  const shown = html.match(/<time datetime="([^"]+)"/)?.[1];
+  const modified = html.match(/"dateModified":"([^"]+)"/)?.[1].slice(0, 10);
+  const listed = postSitemap.split('</url>').find((entry) => entry.includes(`/blog/${slug}/</loc>`))?.match(/<lastmod>([^<]+)/)?.[1].slice(0, 10);
+  assert.ok(shown && shown === modified && shown === listed, `/blog/${slug} gives different last updated dates: ${shown}, ${modified}, ${listed}`);
 }
 assert.match(read('dist/client/404.html'), /Page not found/);
 

@@ -21,37 +21,42 @@
       "anchor": "overview",
       "label": "Well water, big trees",
       "title": "Tomball pumps its own water.",
-      "lede": "The City of Tomball supplies groundwater from the Evangeline and Chicot aquifers and disinfects it with chlorine. The city’s report shows chlorine at the tap averaging 1.43 ppm, with readings from 0.20 to 3.40. That small dose fades fast in the sun, so a freshly filled pool needs its own chlorine the same day.",
+      "lede": "The City of Tomball supplies groundwater from the Evangeline and Chicot aquifers and disinfects it with chlorine. The city’s report shows chlorine at the tap averaging 1.43 ppm, with readings from 0.20 to 3.40. After a big fill, test the pool and add chlorine from that reading.",
       "checklist": [
         "Supply: city wells in the Evangeline and Chicot aquifers",
         "Disinfectant: chlorine, 1.43 ppm on average in the 2024 city report",
-        "Drought limits: lifted November 9, 2026",
         "ZIP codes we serve: 77375 and 77377"
-      ]
+      ],
+      "linkLabel": "Read Tomball’s water quality report",
+      "linkHref": "https://www.tomballtx.gov/DocumentCenter/View/8259/Annual-Drinking-Water-Quality-Report-2024?bidId="
     },
     {
       "_template": "prose",
       "anchor": "local-conditions",
       "sections": [
         {
-          "title": "The August 2026 drought limits",
+          "title": "Tomball’s drought rules for pools",
           "lines": [
-            "Tomball went to mandatory Stage 2 in August 2026 and lifted the last of its limits on November 9. The city’s plan covers topping off as well as filling. At Stage 2 you can add water only from 7 p.m. to 5 a.m. on your two assigned days, and Stage 4 bans it.",
+            "The city’s drought plan covers topping off as well as filling. At Stage 2 you can add water only from 7 p.m. to 5 a.m. on your two assigned days, and Stage 4 bans it.",
             "If your pool loses water faster than you can legally replace it, have it checked for a leak before the next dry summer."
-          ]
+          ],
+          "linkLabel": "See pool leak detection",
+          "linkHref": "/pool-leak-detection/"
         },
         {
           "title": "Big oaks beside the pool",
           "lines": [
-            "Inside the city, you need a permit to remove a listed tree 18 inches or more across. The list includes live oak, water oak, pecan, and sweet gum. New work also has to stay outside the dripline of a protected tree.",
-            "That means many pools live under their trees for good. We clear leaves from the surface, floor, and baskets each week."
+            "Inside the city, you need a permit to remove a listed tree 18 inches or more across. The list includes live oak, water oak, pecan, and sweet gum.",
+            "So many pools keep their shade and their leaves. We clear the surface, floor, and baskets each week."
           ]
         },
         {
           "title": "Ponding from January to April",
           "lines": [
             "The USDA named a soil series after Tomball. It drains poorly, and in low spots water stands on it from January to April in a normal year. Runoff carries mud into the pool and can sit around the equipment pad. If yours stays wet, tell us and we’ll inspect the pump and filter."
-          ]
+          ],
+          "linkLabel": "Read the USDA’s Tomball soil description",
+          "linkHref": "https://soilseries.sc.egov.usda.gov/OSD_Docs/T/TOMBALL.html"
         }
       ]
     },
@@ -120,7 +125,7 @@
         },
         {
           "title": "We confirm and quote",
-          "description": "You’ll know if we have room for your address and what the work includes."
+          "description": "You’ll know if we have room in your ZIP code and what the work includes."
         }
       ]
     },
@@ -132,8 +137,8 @@
       "titleEm": "watering days.",
       "questions": [
         {
-          "question": "Can I fill my pool in Tomball right now?",
-          "answer": "Yes. The city lifted its Stage 1 limits on November 9, 2026. Check the city’s drought page before a large fill.",
+          "question": "When does Tomball limit pool filling?",
+          "answer": "At drought Stage 2, you can add water only from 7 p.m. to 5 a.m. on your two assigned days. At Stage 4 you can’t add any. The city posts the current stage online.",
           "linkLabel": "Check Tomball’s drought status",
           "linkHref": "https://tomballtx.gov/709/Drought-Status"
         },
@@ -149,13 +154,13 @@
         },
         {
           "question": "Is my Tomball address inside the city?",
-          "answer": "It might not be. The city says some Tomball mailing addresses belong to unincorporated Harris County. For an HOA pool, that decides whether you need a county health permit."
+          "answer": "Not always. The city says some Tomball mailing addresses belong to unincorporated Harris County. For an HOA pool, that decides whether you need a county health permit."
         },
         {
-          "question": "How cold did it get for Tomball pools in 2026?",
-          "answer": "Hooks Airport, southeast of town, dropped to 19 degrees on January 27, 2026, two days after a high of only 34. If your pump has been leaking or noisy since a freeze, we can inspect it.",
-          "linkLabel": "Get equipment repair help",
-          "linkHref": "/pool-equipment-repair/"
+          "question": "What does weekly pool service in Tomball include?",
+          "answer": "We skim leaves, brush, vacuum, empty the baskets, and clean the tile line. Then we test and balance the water and check the pump and filter. You get a photo as proof after every clean.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
         }
       ],
       "cta": "Get a free quote",

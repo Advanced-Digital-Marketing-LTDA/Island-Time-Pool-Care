@@ -118,7 +118,7 @@ const templates = [
     image('image', 'Photo'), str('imageAlt', 'Photo description'), str('scrollLabel', 'Scroll link label'), href('scrollHref', 'Scroll link'),
     { type: 'boolean', name: 'photoFirst', label: 'Show the photo above the heading on phones and tablets (optional)', description: 'Use on landing pages, so the photo is on screen when the page opens.' },
   ], { homeLabel: 'Home', ctaHref: '#quote', scrollHref: '#overview' }),
-  block('overview', 'Overview with checklist', [str('label', 'Small heading'), str('title', 'Heading'), text('lede', 'Text'), strings('checklist', 'Checklist'), str('ctaLabel', 'Button label (optional)'), href('ctaHref', 'Button link')], { anchor: 'overview', ctaHref: '#quote' }),
+  block('overview', 'Overview with checklist', [str('label', 'Small heading'), str('title', 'Heading'), text('lede', 'Text'), strings('checklist', 'Checklist'), str('linkLabel', 'Link label (optional)', 'Shown under the checklist, for example the source of its figures.'), href('linkHref', 'Link'), str('ctaLabel', 'Button label (optional)'), href('ctaHref', 'Button link')], { anchor: 'overview', ctaHref: '#quote' }),
   block('feature', 'Photo and text band', [
     image('image', 'Photo'), str('imageAlt', 'Photo description'), str('eyebrow', 'Small heading'), str('title', 'Heading'), text('text', 'Text'),
     str('linkLabel', 'Link label'), href('linkHref', 'Link'),
@@ -166,7 +166,7 @@ const templates = [
     { type: 'boolean', name: 'twoColumns', label: 'Two columns on wide screens', description: 'For a long list of questions: the heading runs across the top and the questions sit in two columns.' },
   ], { ctaHref: '#quote' }),
   block('prose', 'Long text (policy page)', [
-    items('sections', 'Sections', 'title', [str('title', 'Heading'), strings('lines', 'Text', 'One paragraph per line. Start a line with "- " to make it a bullet.')]),
+    items('sections', 'Sections', 'title', [str('title', 'Heading'), strings('lines', 'Text', 'One paragraph per line. Start a line with "- " to make it a bullet.'), str('linkLabel', 'Link label (optional)', 'Shown at the end of the section, for example its source.'), href('linkHref', 'Link')]),
     str('updated', 'Closing line', 'For example "Last updated: November 14, 2026".'),
   ]),
   block('areas', 'Service areas band', [
@@ -292,6 +292,7 @@ export default defineConfig({
         str('takeawaysTitle', 'Key takeaways heading'),
         str('relatedLabel', 'Related articles small heading'),
         str('relatedTitle', 'Related articles heading'),
+        str('updatedLabel', 'Label before the last updated date'), str('faqTitle', 'Heading above the questions'),
         group('author', 'Author box', [
           str('label', 'Small heading'),
           str('name', 'Name'),
@@ -309,6 +310,7 @@ export default defineConfig({
         ui: { filename: { slugify: slugifyFrom('title') } },
         fields: [
           { type: 'datetime', name: 'date', label: 'Date', required: true, description: 'Only used to put the newest article first.' },
+          { type: 'datetime', name: 'updated', label: 'Last updated', required: true, description: 'Shown on the article. Change it when you change the text.' },
           str('category', 'Category'),
           { ...str('title', 'Title'), isTitle: true, required: true },
           text('excerpt', 'Summary'),
@@ -326,6 +328,7 @@ export default defineConfig({
           text('intro', 'Introduction', 'The opening paragraph. Leave empty to open with the summary.'),
           text('answer', 'Quick answer (optional)', 'A short direct answer shown in a box under the introduction.'),
           strings('takeaways', 'Key takeaways (optional)'),
+          items('faq', 'Questions', 'question', [text('question', 'Question'), text('answer', 'Answer'), str('linkLabel', 'Link label (optional)'), href('linkHref', 'Link')]),
           str('serviceLabel', 'Service link label (optional)', 'For example "Explore this service".'),
           str('serviceHref', 'Service page', 'For example "/weekly-pool-maintenance/".'),
         ],

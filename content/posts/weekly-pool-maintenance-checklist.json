@@ -1,12 +1,13 @@
 {
   "date": "2026-12-16",
+  "updated": "2026-12-30",
   "category": "Pool Care",
   "title": "What Weekly Pool Maintenance Actually Includes",
   "excerpt": "See how water care, cleaning, equipment checks, and clear communication work together during a weekly visit.",
   "image": "/images/clean-pool-waterline.webp",
   "imageAlt": "Clean pool tile and clear water at the waterline",
   "seoTitle": "What Weekly Pool Maintenance Includes | Island Time Pool Care",
-  "seoDescription": "See how water care, cleaning, equipment checks, and clear communication work together during a weekly visit.",
+  "seoDescription": "A weekly pool visit covers water testing and balancing, skimming, brushing, vacuuming, baskets, and an equipment check. See why each part matters.",
   "intro": "A reliable weekly visit is more than a quick skim. It is a repeatable check of the pool’s water, surfaces, circulation, and equipment. Here is what each part does and why consistency matters for your pool.",
   "answer": "Weekly pool maintenance combines water testing and balancing, physical cleaning, equipment checks, and service updates. The goal is to keep the water clean and safe while catching developing issues early.",
   "sections": [
@@ -61,6 +62,22 @@
     "Skim, brush, and vacuum on every visit.",
     "Keep baskets clear and circulation strong.",
     "Inspect equipment and share honest updates."
+  ],
+  "faq": [
+    {
+      "question": "Is skimming the pool once a week enough?",
+      "answer": "No. Weekly care also covers water testing, brushing, vacuuming, baskets, the tile line, and the equipment."
+    },
+    {
+      "question": "What does Island Time send after a visit?",
+      "answer": "You get a photo as proof after every clean, and we tell you if something needs attention."
+    },
+    {
+      "question": "How much does weekly service cost?",
+      "answer": "The price depends on your pool. Quotes are free.",
+      "linkLabel": "Ask for a weekly service quote",
+      "linkHref": "/contact/"
+    }
   ],
   "serviceLabel": "Explore this service",
   "serviceHref": "/weekly-pool-maintenance/"
