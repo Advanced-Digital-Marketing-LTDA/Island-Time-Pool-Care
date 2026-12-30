@@ -21,7 +21,7 @@ const extraLd = [
   {
     '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${postUrl}#post`, mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
     headline: post.title, description: post.seoDescription, articleSection: post.category, image: new URL(post.image, Astro.site).href,
-    datePublished: post.date, dateModified: post.updated, author: business, publisher: business,
+    datePublished: post.date, dateModified: post.updated, author: { '@type': 'Person', name: blog.author.name, worksFor: business }, publisher: business,
   },
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
