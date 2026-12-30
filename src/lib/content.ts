@@ -54,6 +54,7 @@ export interface BlogSection { id: string; title: string; paragraphs: { text: st
 export interface Post {
   slug: string;
   date: string;
+  updated: string;
   category: string;
   title: string;
   excerpt: string;
@@ -65,6 +66,7 @@ export interface Post {
   intro: string;
   answer: string;
   takeaways: string[];
+  faq: { question: string; answer: string; linkLabel?: string | null; linkHref?: string | null }[];
   serviceLabel: string;
   serviceHref: string;
 }
@@ -78,6 +80,7 @@ export const posts: Post[] = Object.entries(files)
     intro: post.intro ?? '',
     answer: post.answer ?? '',
     takeaways: post.takeaways ?? [],
+    faq: post.faq ?? [],
     serviceLabel: post.serviceLabel ?? '',
     serviceHref: post.serviceHref ?? '',
     slug: path.split('/').pop()!.replace(/\.json$/, ''),

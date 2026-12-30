@@ -7,7 +7,7 @@
       "homeLabel": "Home",
       "eyebrow": "Green Pool Cleanup",
       "title": "Green Pool Cleanup",
-      "italicTitle": "",
+      "italicTitle": "in Greater Houston",
       "introduction": "Get your green pool clear and swim-ready again.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
@@ -20,7 +20,7 @@
       "_template": "overview",
       "anchor": "included",
       "label": "Service details",
-      "title": "What this service covers.",
+      "title": "What a cleanup covers.",
       "lede": "Green water means algae has taken hold, usually after the chemistry slips, the filter falls behind, or a storm fills the pool with debris. We clear the debris, treat and balance the water, brush and vacuum the surfaces, and check the pump and filter so the water can clear. Then we tell you what caused it and how to keep it from coming back.",
       "checklist": [
         "Debris removal, skimming, and emptying baskets",
@@ -35,8 +35,8 @@
       "_template": "process",
       "anchor": "how-it-works",
       "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "title": "How a cleanup",
+      "titleEm": "works.",
       "intro": "Tell us how green the water is and how long it has been that way.",
       "steps": [
         {
@@ -79,7 +79,7 @@
         },
         {
           "question": "Do you clean green pools in my area?",
-          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Contact us to confirm your address.",
+          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Send your ZIP code and we’ll confirm availability.",
           "linkLabel": "See service areas",
           "linkHref": "/service-areas/"
         }

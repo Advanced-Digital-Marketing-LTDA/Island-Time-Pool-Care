@@ -1,12 +1,13 @@
 {
   "date": "2026-12-17",
+  "updated": "2026-12-30",
   "category": "Local Pool Care",
   "title": "A Simple Pool Care Checklist for Greater Houston",
   "excerpt": "A practical weekly checklist covering water, cleaning, circulation, equipment, and notes for your next service visit.",
   "image": "/images/backyard-pool-at-sunset.webp",
   "imageAlt": "Greater Houston backyard pool ready for an evening swim",
   "seoTitle": "Greater Houston Pool Care Checklist | Island Time Pool Care",
-  "seoDescription": "A practical weekly checklist covering water, cleaning, circulation, equipment, and notes for your next service visit.",
+  "seoDescription": "Use this weekly pool checklist for Greater Houston homes: test the water, clear debris, empty baskets, check the equipment, and note what changed.",
   "intro": "Pool care becomes easier when every visit follows the same order. This checklist gives Greater Houston homeowners a simple way to review the whole pool, notice changes, and decide when to bring in professional help.",
   "answer": "A useful pool checklist covers five areas: water levels and chemistry, debris and surface cleaning, baskets and circulation, equipment condition, and notes about anything changing. Consistency matters more than a complicated routine.",
   "sections": [
@@ -62,6 +63,22 @@
     "Clean water, surfaces, baskets, and the tile line.",
     "Note pressure, sound, flow, and leak changes.",
     "Bring in help when an issue repeats or persists."
+  ],
+  "faq": [
+    {
+      "question": "How often should I go through this checklist?",
+      "answer": "Go through it once a week, in the same order each time, so you notice what changed."
+    },
+    {
+      "question": "What should I write down after each check?",
+      "answer": "Write down the filter pressure, any new sound, a change in clarity, and the date you noticed it."
+    },
+    {
+      "question": "Does my town change what I should check?",
+      "answer": "Yes. Tap water, trees, soil, and local rules differ across Greater Houston.",
+      "linkLabel": "Find your town’s pool guide",
+      "linkHref": "/service-areas/"
+    }
   ],
   "serviceLabel": "Explore this service",
   "serviceHref": "/weekly-pool-maintenance/"

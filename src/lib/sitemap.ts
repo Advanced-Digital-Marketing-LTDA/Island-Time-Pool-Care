@@ -11,4 +11,4 @@ const urlset = (urls: { loc: string; lastmod?: string }[]) => xml(`<urlset xmlns
 
 // Pages marked "noindex" (the thank-you page) stay out of the sitemap.
 export const pageSitemap = (site: URL | undefined) => urlset(pages.filter((page) => !page.noindex).map((page) => ({ loc: page.slug ? `${origin(site)}/${page.slug}/` : `${origin(site)}/` })));
-export const postSitemap = (site: URL | undefined) => urlset(posts.map((post) => ({ loc: `${origin(site)}/blog/${post.slug}/`, lastmod: post.date })));
+export const postSitemap = (site: URL | undefined) => urlset(posts.map((post) => ({ loc: `${origin(site)}/blog/${post.slug}/`, lastmod: post.updated })));

@@ -7,7 +7,7 @@
       "homeLabel": "Home",
       "eyebrow": "Weekly Pool Maintenance",
       "title": "Weekly Pool Maintenance",
-      "italicTitle": "",
+      "italicTitle": "in Greater Houston",
       "introduction": "Reliable weekly care for clean, balanced, swim-ready water.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
@@ -20,8 +20,8 @@
       "_template": "overview",
       "anchor": "included",
       "label": "Service details",
-      "title": "What this service covers.",
-      "lede": "Consistent care helps prevent small pool issues from becoming weekend-stealing problems. We handle the routine work and keep you informed about what we find. We skim, brush, and vacuum every visit, test and balance the water, empty baskets, and inspect your pumps, filters, and system performance.",
+      "title": "What a weekly visit covers.",
+      "lede": "On every visit we skim, brush, and vacuum the pool, test and balance the water, empty the baskets, and inspect your pumps, filters, and system performance. Regular care keeps small problems from taking over your weekend, and we tell you what we find.",
       "checklist": [
         "Water testing and chemical balancing",
         "Skimming, brushing, and vacuuming every visit",
@@ -35,8 +35,8 @@
       "_template": "process",
       "anchor": "how-it-works",
       "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "title": "How weekly service",
+      "titleEm": "starts.",
       "intro": "You get a clean, clear pool without managing the weekly checklist yourself.",
       "steps": [
         {
@@ -49,6 +49,47 @@
           "title": "Your pool receives consistent care with clear updates."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions",
+      "title": "Weekly service",
+      "titleEm": "questions.",
+      "questions": [
+        {
+          "question": "How much does weekly pool service cost in Greater Houston?",
+          "answer": "The price depends on your pool and what it needs. Send your ZIP code and a few details for a free quote.",
+          "linkLabel": "Ask about weekly service",
+          "linkHref": "/contact/"
+        },
+        {
+          "question": "How will I know you cleaned the pool?",
+          "answer": "You get a photo as proof after every clean. If something needs attention, we tell you."
+        },
+        {
+          "question": "Can you take over a pool that is already green?",
+          "answer": "Yes. We start with a green pool cleanup, then weekly service keeps the water clear.",
+          "linkLabel": "See what a cleanup involves",
+          "linkHref": "/green-pool-cleanup/"
+        },
+        {
+          "question": "What happens if you find a pump or filter problem?",
+          "answer": "We explain what we found and give you an honest recommendation for the repair.",
+          "linkLabel": "See equipment repair",
+          "linkHref": "/pool-equipment-repair/"
+        },
+        {
+          "question": "Where do you offer weekly service?",
+          "answer": "We work across Greater Houston, including Houston, Cypress, Tomball, Spring, Katy, The Woodlands, Sugar Land, and Pearland. Send your ZIP code and we’ll confirm availability.",
+          "linkLabel": "Find your town",
+          "linkHref": "/service-areas/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "feature",

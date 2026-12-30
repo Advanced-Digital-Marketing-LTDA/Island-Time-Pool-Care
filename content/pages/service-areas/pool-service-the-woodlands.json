@@ -1,14 +1,14 @@
 {
-  "seoTitle": "Pool Service in The Woodlands, TX | Island Time Pool Care",
-  "seoDescription": "Thoughtful pool care for homes and businesses in The Woodlands. Explore Island Time Pool Care services and request a free quote.",
+  "seoTitle": "Weekly Pool Service The Woodlands, TX | Island Time Pool Care",
+  "seoDescription": "Weekly pool service in The Woodlands, TX, built around soft water, heavy tree cover, and Township pool rules. Cleaning, repairs, and tile care. Free quotes.",
   "blocks": [
     {
       "_template": "pageHero",
       "homeLabel": "Home",
       "eyebrow": "Pool service in The Woodlands",
-      "title": "Pool service in",
+      "title": "Weekly pool service in",
       "italicTitle": "The Woodlands, TX",
-      "introduction": "Thoughtful pool care for homes and businesses in The Woodlands.",
+      "introduction": "Weekly cleaning, water balancing, and repairs for pools under the trees in The Woodlands.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
       "image": "/images/backyard-lap-pool.webp",
@@ -19,16 +19,54 @@
     {
       "_template": "overview",
       "anchor": "overview",
-      "label": "Local pool care",
-      "title": "Pool care for The Woodlands properties.",
-      "lede": "Island Time Pool Care helps The Woodlands pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in The Woodlands."
+      "label": "Soft water, tall trees",
+      "title": "Soft tap water can wear pool plaster.",
+      "lede": "Woodlands Water measures an average hardness of 51.9 ppm, with a range of 29.2 to 68.0. Pool plaster is made with calcium, and water that is short on it takes calcium from the walls. Leaving that alone can etch the surface. Balanced water protects the finish you paid for.",
+      "checklist": [
+        "Hardness: 29.2 to 68.0 ppm across Woodlands Water’s system",
+        "Source: Lake Conroe surface water blended with groundwater from 38 wells",
+        "Creekside Park: separate supply from six wells"
+      ],
+      "linkLabel": "See where Woodlands Water comes from",
+      "linkHref": "https://woodlandswater.org/woodlands-water-increases-surface-water-use-to-55/"
+    },
+    {
+      "_template": "prose",
+      "anchor": "local-conditions",
+      "sections": [
+        {
+          "title": "Tree rules and falling needles",
+          "lines": [
+            "The Township requires written approval before you remove a living tree more than six inches in diameter, measured two feet above the ground. Most pools here keep their shade, and the needles that come with it.",
+            "We skim, vacuum, and empty the baskets every week so the debris doesn’t stain the floor or choke the pump."
+          ],
+          "linkLabel": "Read the Township’s tree rule",
+          "linkHref": "https://www.thewoodlandstownship-tx.gov/Parks-Recreation/Forest-Management/Reserve-Management"
+        },
+        {
+          "title": "Winter refills and your sewer bill",
+          "lines": [
+            "Woodlands Water averages your use in December, January, and February to set your maximum monthly sewer charge for the next 12 months. A big winter refill counts toward that average. If the pool is dropping now, find the leak before you keep adding water."
+          ],
+          "linkLabel": "See how winter averaging works",
+          "linkHref": "https://woodlandswater.org/winter-sewer-averaging-begins-december-1-save-water-now-save-money-all-year-long/"
+        },
+        {
+          "title": "Run the pump when it freezes",
+          "lines": [
+            "Woodlands Water tells pool owners to run the pump during a freeze or switch it to antifreeze mode. That only works if the pump and controls are healthy. If yours trips, leaks, or won’t prime, book a repair before the next cold front."
+          ],
+          "linkLabel": "Read Woodlands Water’s freeze tips",
+          "linkHref": "https://woodlandswater.org/freeze-protection-for-home-and-landscape/"
+        }
+      ]
     },
     {
       "_template": "services",
       "anchor": "services",
       "label": "Our services",
-      "title": "Pool care, handled.",
-      "intro": "Select a service to learn more.",
+      "title": "Care for the water, the tile, and the finish.",
+      "intro": "Find the right service for your pool in The Woodlands.",
       "items": [
         {
           "title": "Weekly pool maintenance",
@@ -74,23 +112,60 @@
     {
       "_template": "process",
       "anchor": "how-it-works",
-      "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "label": "Getting started",
+      "title": "A cleaner pool in",
+      "titleEm": "your village.",
       "steps": [
         {
-          "title": "Share your location",
-          "description": "Tell us where your pool is and what kind of help it needs."
+          "title": "Tell us which village you’re in",
+          "description": "Creekside Park has its own water supply, so it helps to know."
         },
         {
-          "title": "Confirm the details",
-          "description": "We confirm availability, discuss the work, and provide a clear next step."
+          "title": "Point out the trees and the finish",
+          "description": "Shade, needles, and plaster age change the weekly routine."
         },
         {
-          "title": "Enjoy your pool",
-          "description": "Our team handles the pool care so you can spend more time enjoying it."
+          "title": "Start your visits",
+          "description": "We confirm availability, agree on the work, and keep you updated."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Questions from The Woodlands",
+      "title": "Township rules and",
+      "titleEm": "soft water.",
+      "questions": [
+        {
+          "question": "Does The Woodlands have hard water?",
+          "answer": "No. Woodlands Water reports an average of 51.9 ppm and a high of 68.0 ppm. A pool filled with it often needs calcium added to protect plaster.",
+          "linkLabel": "Read Woodlands Water’s hardness page",
+          "linkHref": "https://woodlandswater.org/whats-hard-water-and-does-the-woodlands-have-it/"
+        },
+        {
+          "question": "Do I need a permit to replace my pool fence?",
+          "answer": "Yes. The Township requires permits for most exterior home projects, and it names pools and fence replacements. You apply through its online portal.",
+          "linkLabel": "See the Township’s permit process",
+          "linkHref": "https://www.thewoodlandstownship-tx.gov/Departments/Covenant-Administration/Permitting-Process"
+        },
+        {
+          "question": "What does weekly pool service in The Woodlands include?",
+          "answer": "We clear needles and leaves, brush and vacuum, clean the tile line, and empty the baskets. We test and balance the water, then check the pump and filter.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
+        },
+        {
+          "question": "Does Creekside Park get the same water?",
+          "answer": "No. Creekside Park is on the Harris County side, and its own utility districts supply it from six wells. The Woodlands Water hardness figures don’t apply there, so we go by the pool’s own test.",
+          "linkLabel": "See Creekside Park’s water system",
+          "linkHref": "https://www.hmcmud386.org/water/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "areas",
@@ -104,10 +179,10 @@
     },
     {
       "_template": "callToAction",
-      "label": "Done dealing with your pool?",
-      "title": "Let’s make your",
-      "titleEm": "pool perfect.",
-      "text": "Tell us what your The Woodlands pool needs. A member of our team will follow up to confirm availability and answer your questions.",
+      "label": "Needles in the skimmer again?",
+      "title": "Leave the pool to us",
+      "titleEm": "in The Woodlands.",
+      "text": "Tell us your village and what the water, tile, and plaster look like. We’ll confirm availability and quote the work.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"

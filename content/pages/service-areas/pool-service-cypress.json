@@ -1,6 +1,6 @@
 {
-  "seoTitle": "Pool Service in Cypress, TX | Island Time Pool Care",
-  "seoDescription": "Hands-on pool care for Cypress homeowners and commercial pools. Explore Island Time Pool Care services and request a free quote.",
+  "seoTitle": "Pool Service Cypress, TX: Weekly Care | Island Time Pool Care",
+  "seoDescription": "Pool service and maintenance in Cypress, TX 77429 and 77433. Weekly care for pools in Bridgeland, Towne Lake, and Fairfield, plus repairs. Free quotes.",
   "blocks": [
     {
       "_template": "pageHero",
@@ -8,7 +8,7 @@
       "eyebrow": "Pool service in Cypress",
       "title": "Pool service in",
       "italicTitle": "Cypress, TX",
-      "introduction": "Hands-on pool care for Cypress homeowners and commercial pools.",
+      "introduction": "Weekly pool maintenance and repairs in Cypress, from Coles Crossing to Bridgeland, Towne Lake, and Fairfield.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
       "image": "/images/pool-and-spa-at-sunset.webp",
@@ -19,16 +19,54 @@
     {
       "_template": "overview",
       "anchor": "overview",
-      "label": "Local pool care",
-      "title": "Pool care for Cypress properties.",
-      "lede": "Island Time Pool Care helps Cypress pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in Cypress."
+      "label": "Pool water by neighborhood",
+      "title": "Bridgeland, Towne Lake, and Fairfield start with different water.",
+      "lede": "Cypress has no city water department. Utility districts supply the homes, and they don’t all draw from the same place. Bridgeland and Towne Lake lean on treated water from Lake Houston. Fairfield pumps from the Gulf Coast Aquifer. We test your pool and balance it from that result.",
+      "checklist": [
+        "Towne Lake, MUD 500: surface water plus one well, disinfectant averaging 2.12 ppm",
+        "Bridgeland, MUD 489: surface water plus district wells, averaging 1.69 ppm",
+        "Fairfield, MUD 358: groundwater, averaging 1.4 ppm",
+        "From each district’s 2025 water quality report"
+      ],
+      "linkLabel": "Read Bridgeland MUD 489’s water report",
+      "linkHref": "https://www.inframark.com/wp-content/uploads/hc-mud-489.pdf"
+    },
+    {
+      "_template": "prose",
+      "anchor": "local-conditions",
+      "sections": [
+        {
+          "title": "Where Bridgeland pool water can drain",
+          "lines": [
+            "Harris County lets owners in unincorporated areas send pool water to a storm drain at 5 ppm of total chlorine or less. MUD 489, which serves part of Bridgeland, bans it. The district’s rate order says pool drains must connect to its sanitary sewer, with civil penalties from $200 to $10,000."
+          ],
+          "linkLabel": "Read MUD 489’s rate order",
+          "linkHref": "https://hcmud489.netlify.app/static/bd943ad68107f36fc5434135a187dcc1/Rate_Order_November_18_2024_Security_Deposits_and_Language_Changes_EXECUTED_be4a66583c.pdf"
+        },
+        {
+          "title": "When MUD 489 limits pool filling",
+          "lines": [
+            "MUD 489’s drought plan also names pools. At Stage 2, owners can add water only on their assigned days, between 8 p.m. and 6 a.m. At Stage 3 they can’t add any. Weekly care keeps the water usable so you have fewer reasons to drain and start over."
+          ],
+          "linkLabel": "Read MUD 489’s drought plan",
+          "linkHref": "https://hcmud489.netlify.app/static/0ea2c95d4d58d8719d57f8105409cdbe/hcmud489_dcp_20230829_e2ddb637e1.pdf"
+        },
+        {
+          "title": "Plan big repairs around the wet season",
+          "lines": [
+            "USDA soil scientists named the Cyfair soil after Cypress-Fairbanks. Its water table sits 12 to 36 inches down from January through April in a normal year. An empty shell can float in ground that wet. If you’re planning a renovation, start the conversation in spring and aim for a drier month."
+          ],
+          "linkLabel": "Read the USDA’s Cyfair soil description",
+          "linkHref": "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/CYFAIR.html"
+        }
+      ]
     },
     {
       "_template": "services",
       "anchor": "services",
       "label": "Our services",
-      "title": "Pool care, handled.",
-      "intro": "Select a service to learn more.",
+      "title": "Weekly care, repairs, and upgrades in Cypress.",
+      "intro": "Tap a service for the full list of what we do.",
       "items": [
         {
           "title": "Weekly pool maintenance",
@@ -74,23 +112,66 @@
     {
       "_template": "process",
       "anchor": "how-it-works",
-      "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "label": "How it works",
+      "title": "Your Cypress pool,",
+      "titleEm": "off your list.",
       "steps": [
         {
-          "title": "Share your location",
-          "description": "Tell us where your pool is and what kind of help it needs."
+          "title": "Tell us the neighborhood",
+          "description": "Bridgeland, Towne Lake, Fairfield, Coles Crossing, or anywhere in 77429 and 77433."
         },
         {
-          "title": "Confirm the details",
-          "description": "We confirm availability, discuss the work, and provide a clear next step."
+          "title": "Walk us through the pool",
+          "description": "Size, surface, equipment, and what bothers you about it."
         },
         {
-          "title": "Enjoy your pool",
-          "description": "Our team handles the pool care so you can spend more time enjoying it."
+          "title": "Get a photo after each clean",
+          "description": "You’ll see the finished pool even if you’re at work."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Cypress questions",
+      "title": "What to know in",
+      "titleEm": "77429 and 77433.",
+      "questions": [
+        {
+          "question": "What does weekly pool maintenance in Cypress include?",
+          "answer": "We skim, brush, vacuum, clean the tile line, and empty the baskets. We test and balance the water, then check the pump, filter, and pressure. You get a photo as proof after every clean.",
+          "linkLabel": "See weekly pool maintenance",
+          "linkHref": "/weekly-pool-maintenance/"
+        },
+        {
+          "question": "Does Bridgeland use chlorine or chloramine?",
+          "answer": "It depends on your utility district. MUD 419, which serves part of Bridgeland, reported chloramine at 2.8 ppm on average in 2025. Your district’s latest water report names the disinfectant.",
+          "linkLabel": "Visit the MUD 419 website",
+          "linkHref": "https://hcmud419.com/"
+        },
+        {
+          "question": "What fence does a home pool in Cypress need?",
+          "answer": "State nuisance law calls for a fence at least four feet high with a latched gate a child can’t open, or a full cover a child can’t remove. It applies in unincorporated neighborhoods, and Cypress is unincorporated.",
+          "linkLabel": "Read Health and Safety Code 343",
+          "linkHref": "https://tcss.legis.texas.gov/resources/HS/htm/HS.343.htm"
+        },
+        {
+          "question": "What does a Cypress HOA need to run its pool?",
+          "answer": "A Harris County permit for each pool, renewed yearly, and a certified operator under a written contract. The association also has to check its self-closing gates at least every 31 days.",
+          "linkLabel": "See our commercial pool service",
+          "linkHref": "/commercial-pool-service/"
+        },
+        {
+          "question": "Why did my district send a letter about chloramine?",
+          "answer": "Your district is getting ready for surface water. The West Harris County Regional Water Authority says districts send residents a letter before they move to chloramine, and that the change signals surface water is coming.",
+          "linkLabel": "Read the authority’s FAQ",
+          "linkHref": "https://www.whcrwa.com/faq/"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "areas",
@@ -104,10 +185,10 @@
     },
     {
       "_template": "callToAction",
-      "label": "Done dealing with your pool?",
-      "title": "Let’s make your",
-      "titleEm": "pool perfect.",
-      "text": "Tell us what your Cypress pool needs. A member of our team will follow up to confirm availability and answer your questions.",
+      "label": "Rather swim than scrub?",
+      "title": "Put your Cypress pool",
+      "titleEm": "on a schedule.",
+      "text": "Send your ZIP code and tell us about the pool. We’ll follow up about availability and a free quote.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"

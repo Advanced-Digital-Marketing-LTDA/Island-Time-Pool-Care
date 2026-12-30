@@ -1,12 +1,13 @@
 {
   "date": "2026-12-17",
+  "updated": "2026-12-30",
   "category": "Water Care",
   "title": "Why Your Pool Water Gets Cloudy",
   "excerpt": "Cloudiness can involve water balance, filtration, debris, or circulation. Start with the most useful checks.",
   "image": "/images/pool-and-spa-at-sunset.webp",
   "imageAlt": "Residential pool with clear water at sunset",
   "seoTitle": "Why Pool Water Gets Cloudy | Island Time Pool Care",
-  "seoDescription": "Cloudiness can involve water balance, filtration, debris, or circulation. Start with the most useful checks.",
+  "seoDescription": "Cloudy pool water usually comes from chemistry, filtration, circulation, or debris. Check them in this order before you add more chemicals.",
   "intro": "Cloudy water is a symptom, not a diagnosis. The right response depends on what the water test shows and how well the circulation system is working. A simple inspection order can keep you from chasing the wrong cause.",
   "answer": "Cloudy pool water usually points to a combination of water balance, filtration, circulation, or accumulated debris. Testing the water and checking the equipment are the best first steps before adding more chemicals.",
   "sections": [
@@ -60,6 +61,22 @@
     "Check baskets, filtration, pressure, and circulation.",
     "Brush and vacuum to remove physical debris.",
     "Get an inspection if cloudy water keeps returning."
+  ],
+  "faq": [
+    {
+      "question": "What should I check first when my pool is cloudy?",
+      "answer": "Test the water first. Then empty the baskets and check the flow and filter pressure."
+    },
+    {
+      "question": "Can a bad filter make pool water cloudy?",
+      "answer": "Yes. A filter that needs attention leaves fine material in the water, even when the chemistry looks right."
+    },
+    {
+      "question": "Is cloudy water the same as a green pool?",
+      "answer": "No. Green water means algae has taken hold, and it needs a full cleanup.",
+      "linkLabel": "See green pool cleanup",
+      "linkHref": "/green-pool-cleanup/"
+    }
   ],
   "serviceLabel": "Explore this service",
   "serviceHref": "/weekly-pool-maintenance/"
