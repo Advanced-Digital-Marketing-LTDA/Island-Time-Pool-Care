@@ -21,7 +21,7 @@ const { label = '', title = '', titleEm = '', questions = [], cta = '', ctaHref 
     </div>
     <div class="faq__list">
       {questions.map((item) => {
-        const link = item.linkLabel && item.linkHref && <a class="text-link faq__link" href={item.linkHref}>{item.linkLabel} <Icon name="arrow-up-right" size={17} strokeWidth={1.6} /></a>;
+        const link = item.linkLabel && item.linkHref && <a class="text-link faq__link" href={item.linkHref} {...(/^https?:/.test(item.linkHref) ? { target: '_blank', rel: 'noopener' } : {})}>{item.linkLabel} <Icon name="arrow-up-right" size={17} strokeWidth={1.6} /></a>;
         // A collapsible list keeps every answer in the page; only the opening and closing is hidden.
         return collapsible ? (
           <details class="faq__item faq__item--toggle">

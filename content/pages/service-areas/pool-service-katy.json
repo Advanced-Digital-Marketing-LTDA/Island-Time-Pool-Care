@@ -1,6 +1,6 @@
 {
-  "seoTitle": "Pool Service in Katy, TX | Island Time Pool Care",
-  "seoDescription": "Reliable cleaning, equipment care, and pool renovations in Katy. Explore Island Time Pool Care services and request a free quote.",
+  "seoTitle": "Katy Pool Service for City & MUD Homes | Island Time Pool Care",
+  "seoDescription": "Pool service in Katy for homes on city or MUD water. Weekly cleaning, water balancing, leak detection, and equipment repair in 77449, 77450, 77493, and 77494.",
   "blocks": [
     {
       "_template": "pageHero",
@@ -8,7 +8,7 @@
       "eyebrow": "Pool service in Katy",
       "title": "Pool service in",
       "italicTitle": "Katy, TX",
-      "introduction": "Reliable cleaning, equipment care, and pool renovations in Katy.",
+      "introduction": "Weekly visits, leak detection, and equipment repair for Katy pools, with water care that fits what comes out of your tap.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
       "image": "/images/pebble-finish-pool.webp",
@@ -19,16 +19,48 @@
     {
       "_template": "overview",
       "anchor": "overview",
-      "label": "Local pool care",
-      "title": "Pool care for Katy properties.",
-      "lede": "Island Time Pool Care helps Katy pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in Katy."
+      "label": "Know your district",
+      "title": "Two Katy streets can have different water.",
+      "lede": "The City of Katy supplies some homes and utility districts supply others. Some districts pump groundwater from the Evangeline Aquifer. Others receive treated surface water, and Cinco MUD 5 joined them in December 2026. Tell us your district and we’ll balance the pool around the water you have.",
+      "checklist": [
+        "Fry Road MUD: groundwater from the Evangeline Aquifer",
+        "Fort Bend MUD 151: groundwater from the Evangeline Aquifer",
+        "Fort Bend MUD 57: groundwater blended with regional authority water",
+        "Cinco MUD 5: surface water since December 10, 2026"
+      ]
+    },
+    {
+      "_template": "prose",
+      "anchor": "local-conditions",
+      "sections": [
+        {
+          "title": "What changed for Cinco MUD 5",
+          "lines": [
+            "Cinco MUD 5 moved from groundwater to surface water on December 10, 2026. Its disinfectant changed from chlorine to chloramine at the same time.",
+            "Chloramine shows up as combined chlorine on a pool test. Your pool still needs its own chlorine to hold off algae, so test after a refill and dose from the new reading."
+          ]
+        },
+        {
+          "title": "Dry summers and pool levels",
+          "lines": [
+            "In August 2026 the City of Katy entered Stage 1 of its drought plan. The city asked residents to cut back on draining and refilling pools, and it still allowed them to replace water lost to normal use.",
+            "A leak wastes that water all day. Our leak detection covers the tile line, fittings, visible surfaces, and equipment pad."
+          ]
+        },
+        {
+          "title": "Check the ground before you drain",
+          "lines": [
+            "The USDA describes Katy soil as holding a seasonal water layer 5 to 30 inches below the surface. Water in the ground pushes up on an empty pool, and that pressure can lift or crack the shell. Call us before you empty one, especially after rain."
+          ]
+        }
+      ]
     },
     {
       "_template": "services",
       "anchor": "services",
       "label": "Our services",
-      "title": "Pool care, handled.",
-      "intro": "Select a service to learn more.",
+      "title": "Pick a service for your Katy pool.",
+      "intro": "Each page explains what the work covers.",
       "items": [
         {
           "title": "Weekly pool maintenance",
@@ -74,23 +106,64 @@
     {
       "_template": "process",
       "anchor": "how-it-works",
-      "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "label": "Getting a Katy quote",
+      "title": "Tell us your",
+      "titleEm": "water district.",
       "steps": [
         {
-          "title": "Share your location",
-          "description": "Tell us where your pool is and what kind of help it needs."
+          "title": "Find the name on your water bill",
+          "description": "It will say City of Katy or list a utility district."
         },
         {
-          "title": "Confirm the details",
-          "description": "We confirm availability, discuss the work, and provide a clear next step."
+          "title": "Send it with your address",
+          "description": "We confirm availability and ask about the pool and its equipment."
         },
         {
-          "title": "Enjoy your pool",
-          "description": "Our team handles the pool care so you can spend more time enjoying it."
+          "title": "Agree on the work",
+          "description": "You get a clear recommendation and a free quote."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Katy questions",
+      "title": "What Katy owners",
+      "titleEm": "ask about.",
+      "questions": [
+        {
+          "question": "Which Katy ZIP codes do you cover?",
+          "answer": "We serve 77449, 77450, 77493, and 77494. Share your address with your quote request and we’ll confirm availability."
+        },
+        {
+          "question": "My MUD switched to chloramine. Do I still add chlorine to the pool?",
+          "answer": "Yes. The North Fort Bend Water Authority tells pool owners to keep adding chlorine to control algae and bacteria. The chloramine in tap water won’t do that job.",
+          "linkLabel": "Read the Cinco MUD 5 notice",
+          "linkHref": "https://www.cincomud5.org/"
+        },
+        {
+          "question": "How can I tell a leak from evaporation?",
+          "answer": "Try a bucket test. Set a bucket of pool water on a step, mark the water level inside and outside, and compare the marks a day later. If the pool dropped more than the bucket, book a leak inspection.",
+          "linkLabel": "See our leak detection service",
+          "linkHref": "/pool-leak-detection/"
+        },
+        {
+          "question": "Does a Katy HOA pool need a permit?",
+          "answer": "In unincorporated areas, yes, and the county line decides where you apply. Harris County charges $131.25 a year for each filter. Fort Bend County charges $175 for each filter system.",
+          "linkLabel": "See Fort Bend County’s fees",
+          "linkHref": "https://www.fortbendcountytx.gov/government/departments/health-and-human-services/environmental-health/permitting/permit-fees"
+        },
+        {
+          "question": "Do I need approval to build an in-ground pool near Katy?",
+          "answer": "Unincorporated Harris County requires plan approval for in-ground home pools. If the pool sits in a floodplain, the county also asks for an as-built certificate when the work is finished.",
+          "linkLabel": "Open the county’s pool permit page",
+          "linkHref": "https://oce.harriscountytx.gov/Services/Permits/Permits-A-to-Z/Swimming-Pool"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "areas",
@@ -104,10 +177,10 @@
     },
     {
       "_template": "callToAction",
-      "label": "Done dealing with your pool?",
-      "title": "Let’s make your",
-      "titleEm": "pool perfect.",
-      "text": "Tell us what your Katy pool needs. A member of our team will follow up to confirm availability and answer your questions.",
+      "label": "Water looking different this year?",
+      "title": "Get your Katy pool",
+      "titleEm": "back in balance.",
+      "text": "Send your address and water district. We’ll follow up about availability and what the pool needs.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"

@@ -1,14 +1,14 @@
 {
-  "seoTitle": "Pool Service in Houston, TX | Island Time Pool Care",
-  "seoDescription": "Reliable weekly pool service, repairs, and renovations for Houston properties. Explore Island Time Pool Care services and request a free quote.",
+  "seoTitle": "Pool Maintenance & Cleaning Houston, TX | Island Time Pool Care",
+  "seoDescription": "Weekly pool cleaning, water balancing, and equipment repair in northwest and west Houston. See how city water affects your pool, then get a free quote.",
   "blocks": [
     {
       "_template": "pageHero",
       "homeLabel": "Home",
       "eyebrow": "Pool service in Houston",
-      "title": "Pool service in",
+      "title": "Pool maintenance in",
       "italicTitle": "Houston, TX",
-      "introduction": "Reliable weekly pool service, repairs, and renovations for Houston properties.",
+      "introduction": "Weekly cleaning, balanced water, and equipment repair for pools in northwest and west Houston, including Spring Branch, Oak Forest, Memorial, and Willowbrook.",
       "ctaLabel": "Get a free quote today",
       "ctaHref": "/#quote",
       "image": "/images/pool-at-dusk-northwest-houston.webp",
@@ -19,16 +19,53 @@
     {
       "_template": "overview",
       "anchor": "overview",
-      "label": "Local pool care",
-      "title": "Pool care for Houston properties.",
-      "lede": "Island Time Pool Care helps Houston pool owners handle routine maintenance, water chemistry, equipment issues, and renovations with reliable service and clear communication. From weekly visits to larger pool projects, our team provides clear recommendations and hands-on service in Houston."
+      "label": "Houston water and your pool",
+      "title": "City tap water sets your starting point.",
+      "lede": "About 90% of the City of Houston’s main supply is surface water from the San Jacinto and Trinity rivers, and the city disinfects it with chloramine. Each time you top off, that water goes into your pool. We test and balance your water on every visit.",
+      "checklist": [
+        "Hardness: 135.5 ppm on average, with a range of 43.5 to 229 ppm",
+        "pH: 7.8 on average",
+        "Disinfectant: chloramine, 2.8 ppm on average",
+        "From the City of Houston 2025 Water Quality Report, main system"
+      ]
+    },
+    {
+      "_template": "prose",
+      "anchor": "local-conditions",
+      "sections": [
+        {
+          "title": "White rings on the tile line",
+          "lines": [
+            "Your pool loses water to evaporation, and the calcium in it stays behind. Refill with Houston water at up to 229 ppm of hardness and you add more. The ring shows up on the tile first.",
+            "We clean the tile line on weekly visits. Our calcium removal service starts at $599 for buildup that has already hardened."
+          ]
+        },
+        {
+          "title": "City water or MUD water",
+          "lines": [
+            "A municipal utility district supplies many northwest Houston homes, so the city’s figures won’t match their taps. Your water bill names your supplier. Include it with your quote request and we’ll know what is going into the pool."
+          ]
+        },
+        {
+          "title": "Pine needles in Oak Forest, leaves in Memorial",
+          "lines": [
+            "The city describes thick pine trees in Oak Forest and Garden Oaks, and it calls Memorial heavily wooded. All of that lands in skimmer baskets, and a packed basket starves the pump. We skim, vacuum, and empty the baskets each week."
+          ]
+        },
+        {
+          "title": "After a freeze",
+          "lines": [
+            "Bush Airport recorded lows of 24, 24, and 23 degrees on January 25, 26, and 27, 2026. Water trapped in a pump or an exposed pipe expands as it freezes and can crack it. If your system drips, gets loud, or loses pressure after a cold night, we’ll inspect it and tell you what needs repair."
+          ]
+        }
+      ]
     },
     {
       "_template": "services",
       "anchor": "services",
       "label": "Our services",
-      "title": "Pool care, handled.",
-      "intro": "Select a service to learn more.",
+      "title": "Pool services for Houston homes and properties.",
+      "intro": "Choose the job your pool needs.",
       "items": [
         {
           "title": "Weekly pool maintenance",
@@ -74,23 +111,62 @@
     {
       "_template": "process",
       "anchor": "how-it-works",
-      "label": "A simple next step",
-      "title": "How to get",
-      "titleEm": "started.",
+      "label": "Start with your address",
+      "title": "Three steps to a",
+      "titleEm": "cleaner pool.",
       "steps": [
         {
-          "title": "Share your location",
-          "description": "Tell us where your pool is and what kind of help it needs."
+          "title": "Send your Houston address",
+          "description": "Add your water supplier and a photo of the pool if you have one."
         },
         {
-          "title": "Confirm the details",
-          "description": "We confirm availability, discuss the work, and provide a clear next step."
+          "title": "Talk through the pool",
+          "description": "We confirm availability and go over the water, the surfaces, and the equipment."
         },
         {
-          "title": "Enjoy your pool",
-          "description": "Our team handles the pool care so you can spend more time enjoying it."
+          "title": "Hand over the weekly work",
+          "description": "We clean, test, and check the system, then tell you what we found."
         }
       ]
+    },
+    {
+      "_template": "faq",
+      "anchor": "faq",
+      "label": "Houston questions",
+      "title": "Pool care in",
+      "titleEm": "Houston.",
+      "questions": [
+        {
+          "question": "Which Houston ZIP codes do you serve?",
+          "answer": "We work across northwest and west Houston, including 77018, 77040, 77041, 77043, 77055, 77064, 77065, 77070, 77079, 77080, 77084, 77092, and 77095. Send us your address and we’ll confirm availability."
+        },
+        {
+          "question": "Does chloramine in Houston tap water affect my pool?",
+          "answer": "Yes. A pool test kit reads chloramine as combined chlorine, so a large refill can raise that reading before anyone swims. Test the water after you add it, then adjust the chlorine.",
+          "linkLabel": "Read Houston’s water quality report",
+          "linkHref": "https://www.houstonpublicworks.org/sites/g/files/nwywnm456/files/doc/003_2025_houston_water_quality_report.pdf"
+        },
+        {
+          "question": "Where should filter backwash go in Houston?",
+          "answer": "The Houston Health Department’s plan requirements for residential pools send backwash from DE and high-rate sand filters to the sanitary sewer through a p-trap.",
+          "linkLabel": "See the city’s residential pool requirements",
+          "linkHref": "https://www.houstonhealth.org/media/191/download"
+        },
+        {
+          "question": "Can my driveway gate be part of the pool fence?",
+          "answer": "No. Houston’s residential plan requirements rule out driveway gates and carports as part of the enclosure. Every pool gate has to close and latch by itself after someone opens it."
+        },
+        {
+          "question": "Who inspects apartment and HOA pools in Houston?",
+          "answer": "The city does, inside city limits. Each pool needs its own permit and gets an unannounced inspection every year. A reinspection costs $196.18 plus an administrative fee. Harris County Public Health handles pools in unincorporated areas.",
+          "linkLabel": "See the city’s pool permit page",
+          "linkHref": "https://www.houstonpermittingcenter.org/hhd1012"
+        }
+      ],
+      "cta": "Get a free quote",
+      "ctaHref": "/#quote",
+      "twoColumns": false,
+      "collapsible": true
     },
     {
       "_template": "areas",
@@ -104,10 +180,10 @@
     },
     {
       "_template": "callToAction",
-      "label": "Done dealing with your pool?",
-      "title": "Let’s make your",
-      "titleEm": "pool perfect.",
-      "text": "Tell us what your Houston pool needs. A member of our team will follow up to confirm availability and answer your questions.",
+      "label": "Ready to hand off the pool?",
+      "title": "Give your Houston pool",
+      "titleEm": "a weekly routine.",
+      "text": "Tell us your ZIP code, who supplies your water, and what the pool looks like today.",
       "button": "Get a free quote today",
       "buttonHref": "/#quote",
       "callLabel": "Or call"
