@@ -1,5 +1,6 @@
 ---
-import { lcpImage } from '../lib/lcpImage';
+import { lcpImage, phoneImage } from '../lib/lcpImage';
+import { phoneMaxWidth } from '../lib/phoneCrop';
 import Icon from '../components/Icon.astro';
 import CallLink from '../components/CallLink.astro';
 import { escapeHtml, reviewUrl } from '../lib/content';
@@ -27,7 +28,12 @@ const poster = video && (videoPoster || image) ? (await lcpImage(videoPoster || 
       <source src={video} type="video/mp4" />
     </video>
   ) : (
-    image && <img class="hero__image" {...heroImage} alt={imageAlt} fetchpriority="high" style="transform: translate3d(0px, 0%, 0px) scale(1.04);" />
+    image && (
+      <picture>
+        <source media={`(max-width: ${phoneMaxWidth}px)`} srcset={phoneImage(image)} type="image/webp" />
+        <img class="hero__image" {...heroImage} alt={imageAlt} fetchpriority="high" style="transform: translate3d(0px, 0%, 0px) scale(1.04);" />
+      </picture>
+    )
   )}
   <div class="hero__veil" aria-hidden="true"></div>
   <div class="hero__content page-shell" style="transform: translate3d(0px, 0px, 0px); opacity: 1;">

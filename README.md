@@ -18,6 +18,7 @@ npm run build
 node scripts/test-site.mjs     # checks the built pages
 node scripts/test-blocks.mjs   # stress-tests the page builder; builds twice
 node scripts/test-forms.mjs    # runs the form endpoints against a stand-in Frappe CRM; needs a build with RECAPTCHA_SITE_KEY set
+node scripts/test-phone-crop.mjs # checks the phone-sized hero crop over random photos and screens
 ```
 
 ## Content
@@ -27,7 +28,7 @@ node scripts/test-forms.mjs    # runs the form endpoints against a stand-in Frap
 - `content/posts/*.json` and `content/blog.json`: blog articles (none yet).
 - `tina/config.ts`: the editor schema. After changing it, run `npx tinacms build --local --skip-cloud-checks` and commit `tina/tina-lock.json` (CI checks this).
 - `src/sections/`: the design of each section type. `src/lib/blocks.ts`, `src/components/Blocks.astro` and `tina/config.ts` must list the same section types (`scripts/test-site.mjs` checks).
-- Images are in `public/images` and served by this site.
+- Images are in `public/images` and served by this site. The build also makes a phone-sized crop of the home hero photo (`src/lib/phoneCrop.ts`), so phones do not download the sides they never show.
 
 A save in Tina rebuilds the site. If the build catches a mistake the live site keeps its previous version and Tina shows no error: read the latest deployment log in Coolify (an unknown section type, a link name used twice on a page, a page file name that is not lowercase letters, numbers and dashes, or a missing `home` page).
 
