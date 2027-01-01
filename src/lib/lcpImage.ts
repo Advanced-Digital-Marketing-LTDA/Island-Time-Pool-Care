@@ -3,3 +3,7 @@
 export async function lcpImage(src: string, _sizes = '100vw') {
   return { src };
 }
+
+// Where a hero photo's phone-sized crop is served ("/images/example.webp" is at "/phone/images/example.webp.webp").
+// src/pages/phone/[...photo].webp.ts makes the file at build time.
+export const phoneImage = (src: string) => `/phone${src}.webp`;

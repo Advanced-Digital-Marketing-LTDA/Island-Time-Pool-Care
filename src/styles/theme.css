@@ -102,6 +102,7 @@ h1, h2, h3 { font-family: var(--head-font); letter-spacing: -0.035em; line-heigh
 .mobile-bar__call { border-color: rgb(255 255 255 / 0.5); border-radius: 999px; color: var(--p-white); font-family: var(--head-font); font-size: 0.88rem; font-weight: 700; }
 
 /* Hero: full-bleed photo with a navy shade, uppercase headline, and a frosted strip of three promises along the bottom. */
+/* src/lib/phoneCrop.ts cuts the phone photo to this minimum height and the object-position below. */
 .hero { min-height: 680px; background: var(--p-navy-deep); color: var(--p-white); }
 @media (min-width: 800px) { .hero { min-height: 720px; } }
 .hero__image { object-position: 58% center; }
